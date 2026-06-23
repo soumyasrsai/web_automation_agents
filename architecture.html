@@ -1,0 +1,970 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise AI Automation — Architecture Diagram</title>
+<style>
+:root {
+  --bg:       #0d1117;
+  --surface:  #161b22;
+  --surface2: #1c2128;
+  --border:   #30363d;
+  --text:     #e6edf3;
+  --muted:    #8b949e;
+  --faint:    #484f58;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+  line-height: 1.4;
+}
+
+/* ═══ HEADER ════════════════════════════════════════════════════════════ */
+.hdr {
+  padding: 44px 56px 36px;
+  background: linear-gradient(160deg, #13161f 0%, #0d1117 60%, #111620 100%);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+}
+.hdr::after {
+  content: '';
+  position: absolute; inset: 0;
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(88,166,255,.09) 0%, transparent 70%);
+  pointer-events: none;
+}
+.hdr-inner { max-width: 1380px; margin: 0 auto; position: relative; z-index: 1; }
+.hdr-badge {
+  display: inline-block;
+  font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase;
+  color: #58a6ff; background: rgba(56,139,253,.12); border: 1px solid rgba(56,139,253,.35);
+  padding: 4px 14px; border-radius: 20px; margin-bottom: 18px;
+}
+.hdr h1 {
+  font-size: 34px; font-weight: 800; letter-spacing: -.6px; color: #fff;
+  margin-bottom: 8px;
+}
+.hdr h1 em { font-style: normal; background: linear-gradient(90deg,#58a6ff,#a371f7); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.hdr-sub { color: var(--muted); font-size: 14px; max-width: 680px; }
+
+/* ═══ STATS BAR ═════════════════════════════════════════════════════════ */
+.stats {
+  display: grid; grid-template-columns: repeat(6,1fr);
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.stat {
+  padding: 18px 20px; border-right: 1px solid var(--border); text-align: center;
+}
+.stat:last-child { border-right: none; }
+.stat-val { font-size: 26px; font-weight: 800; display: block; }
+.stat-lbl { font-size: 11px; color: var(--muted); margin-top: 3px; }
+.c-blue  { color: #58a6ff; } .c-purple { color: #a371f7; } .c-teal   { color: #4db6ac; }
+.c-amber { color: #ffb74d; } .c-green  { color: #81c784; } .c-pink   { color: #f48fb1; }
+
+/* ═══ LEGEND ════════════════════════════════════════════════════════════ */
+.legend {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  padding: 14px 56px; background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.leg-lbl { font-size: 11px; font-weight: 600; color: var(--faint); text-transform: uppercase; letter-spacing: .08em; margin-right: 4px; }
+.leg { display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--muted); }
+.dot { width: 9px; height: 9px; border-radius: 2px; flex-shrink: 0; }
+
+/* ═══ MAIN LAYOUT ═══════════════════════════════════════════════════════ */
+.outer { max-width: 1380px; margin: 0 auto; padding: 36px 56px 0; }
+.columns { display: grid; grid-template-columns: 270px 1fr; gap: 28px; }
+
+/* ═══ TRADITIONAL COLUMN ════════════════════════════════════════════════ */
+.col-head {
+  text-align: center; margin-bottom: 18px;
+}
+.col-badge {
+  display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: .08em;
+  text-transform: uppercase; padding: 6px 18px; border-radius: 6px;
+}
+.cb-red { background: rgba(248,81,73,.12); border: 1px solid rgba(248,81,73,.3); color: #f85149; }
+.cb-blue { background: rgba(56,139,253,.12); border: 1px solid rgba(56,139,253,.35); color: #58a6ff; }
+
+.mstep {
+  background: var(--surface); border: 1px solid #21262d; border-radius: 8px;
+  padding: 12px 15px; margin-bottom: 3px;
+}
+.mstep-num { font-size: 10px; font-weight: 700; color: var(--faint); letter-spacing: .1em; text-transform: uppercase; }
+.mstep-title { font-size: 13px; font-weight: 600; color: #c9d1d9; margin: 3px 0 2px; }
+.mstep-detail { font-size: 11px; color: var(--muted); }
+
+.arr-gray { text-align: center; color: #2d333b; font-size: 18px; line-height: 22px; }
+
+.pain-box {
+  margin-top: 18px; border: 1px dashed rgba(248,81,73,.28);
+  border-radius: 8px; padding: 14px 15px; background: rgba(248,81,73,.04);
+}
+.pain-title { font-size: 10px; font-weight: 700; color: #f85149; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+.pain-row { font-size: 11px; color: var(--muted); margin-bottom: 6px; display: flex; gap: 6px; }
+.ix { flex-shrink: 0; }
+
+.win-box {
+  margin-top: 14px; border: 1px dashed rgba(63,185,80,.28);
+  border-radius: 8px; padding: 14px 15px; background: rgba(63,185,80,.04);
+}
+.win-title { font-size: 10px; font-weight: 700; color: #3fb950; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; }
+
+/* ═══ AGENT NODE ════════════════════════════════════════════════════════ */
+.node {
+  border-radius: 10px; padding: 15px 18px; margin-bottom: 3px;
+  border: 1px solid; position: relative;
+}
+.node-hdr { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 7px; }
+.node-icon {
+  width: 34px; height: 34px; border-radius: 8px; display: flex;
+  align-items: center; justify-content: center; font-size: 17px; flex-shrink: 0;
+}
+.node-title { }
+.node-name { font-size: 14px; font-weight: 700; }
+.node-sub  { font-size: 10px; opacity: .65; margin-top: 1px; font-weight: 500; letter-spacing: .04em; }
+.node-desc { font-size: 11.5px; color: var(--muted); line-height: 1.55; }
+
+.steps { margin-top: 8px; display: flex; flex-direction: column; gap: 3px; }
+.si {
+  font-size: 11px; color: #6e7681; display: flex; gap: 6px; align-items: flex-start;
+}
+.si-dot { color: var(--faint); flex-shrink: 0; line-height: 1.55; }
+
+.tags { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 9px; }
+.tag {
+  font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 4px; border: 1px solid;
+  font-family: 'Cascadia Code','Fira Code',Consolas,monospace;
+}
+.t-blue   { background: rgba(56,139,253,.1);  border-color: rgba(56,139,253,.3);  color: #58a6ff; }
+.t-purple { background: rgba(163,113,247,.1); border-color: rgba(163,113,247,.3); color: #a371f7; }
+.t-teal   { background: rgba(38,166,154,.1);  border-color: rgba(38,166,154,.3);  color: #4db6ac; }
+.t-amber  { background: rgba(255,167,38,.1);  border-color: rgba(255,167,38,.3);  color: #ffb74d; }
+.t-green  { background: rgba(102,187,106,.1); border-color: rgba(102,187,106,.3); color: #81c784; }
+.t-pink   { background: rgba(236,64,122,.1);  border-color: rgba(236,64,122,.3);  color: #f48fb1; }
+.t-yellow { background: rgba(255,193,7,.1);   border-color: rgba(255,193,7,.3);   color: #ffd54f; }
+.t-gray   { background: rgba(120,144,156,.1); border-color: rgba(120,144,156,.3); color: #90a4ae; }
+.t-red    { background: rgba(248,81,73,.1);   border-color: rgba(248,81,73,.3);   color: #f85149; }
+
+/* node themes */
+.n-input   { background: rgba(56,139,253,.06);  border-color: rgba(56,139,253,.25); }
+.n-input .node-name   { color: #58a6ff; }
+.n-input .node-icon   { background: rgba(56,139,253,.18); }
+
+.n-plan    { background: rgba(163,113,247,.06); border-color: rgba(163,113,247,.25); }
+.n-plan .node-name    { color: #a371f7; }
+.n-plan .node-icon    { background: rgba(163,113,247,.18); }
+
+.n-dom     { background: rgba(38,166,154,.06);  border-color: rgba(38,166,154,.25); }
+.n-dom .node-name     { color: #4db6ac; }
+.n-dom .node-icon     { background: rgba(38,166,154,.18); }
+
+.n-classify{ background: rgba(41,182,246,.06);  border-color: rgba(41,182,246,.25); }
+.n-classify .node-name{ color: #4fc3f7; }
+.n-classify .node-icon{ background: rgba(41,182,246,.18); }
+
+.n-data    { background: rgba(255,167,38,.06);  border-color: rgba(255,167,38,.25); }
+.n-data .node-name    { color: #ffb74d; }
+.n-data .node-icon    { background: rgba(255,167,38,.18); }
+
+.n-code    { background: rgba(102,187,106,.06); border-color: rgba(102,187,106,.25); }
+.n-code .node-name    { color: #81c784; }
+.n-code .node-icon    { background: rgba(102,187,106,.18); }
+
+.n-review  { background: rgba(171,71,188,.06);  border-color: rgba(171,71,188,.25); }
+.n-review .node-name  { color: #ce93d8; }
+.n-review .node-icon  { background: rgba(171,71,188,.18); }
+
+.n-test    { background: rgba(239,83,80,.06);   border-color: rgba(239,83,80,.25); }
+.n-test .node-name    { color: #ef9a9a; }
+.n-test .node-icon    { background: rgba(239,83,80,.18); }
+
+.n-debug   { background: rgba(255,193,7,.06);   border-color: rgba(255,193,7,.25); }
+.n-debug .node-name   { color: #ffd54f; }
+.n-debug .node-icon   { background: rgba(255,193,7,.18); }
+
+.n-critic  { background: rgba(255,112,67,.06);  border-color: rgba(255,112,67,.25); }
+.n-critic .node-name  { color: #ff8a65; }
+.n-critic .node-icon  { background: rgba(255,112,67,.18); }
+
+.n-patch   { background: rgba(236,64,122,.06);  border-color: rgba(236,64,122,.25); }
+.n-patch .node-name   { color: #f48fb1; }
+.n-patch .node-icon   { background: rgba(236,64,122,.18); }
+
+.n-valid   { background: rgba(63,185,80,.06);   border-color: rgba(63,185,80,.25); }
+.n-valid .node-name   { color: #3fb950; }
+.n-valid .node-icon   { background: rgba(63,185,80,.18); }
+
+.n-next    { background: rgba(56,139,253,.04);  border-color: rgba(56,139,253,.18); }
+.n-next .node-name    { color: #58a6ff; }
+.n-next .node-icon    { background: rgba(56,139,253,.14); }
+
+.n-report  { background: rgba(66,165,245,.06);  border-color: rgba(66,165,245,.25); }
+.n-report .node-name  { color: #81d4fa; }
+.n-report .node-icon  { background: rgba(66,165,245,.18); }
+
+/* ═══ ARROWS ════════════════════════════════════════════════════════════ */
+.arr { text-align: center; font-size: 20px; line-height: 26px; color: #2d333b; margin: 1px 0; }
+.arr-label { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 2px 0; }
+.arr-label span { font-size: 10px; color: var(--faint); }
+
+/* ═══ DECISION / BRANCH ═════════════════════════════════════════════════ */
+.decision {
+  position: relative; text-align: center; margin: 8px 0;
+}
+.diamond {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 100px; height: 40px;
+  background: #1c2128; border: 1px solid var(--border);
+  transform: perspective(400px) rotateX(12deg);
+  border-radius: 6px;
+  font-size: 11px; font-weight: 700; color: var(--muted);
+}
+
+.branches { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; position: relative; margin: 6px 0; }
+
+.br-label {
+  font-size: 10px; font-weight: 700; padding: 2px 9px; border-radius: 4px;
+  display: inline-block; margin-bottom: 6px;
+}
+.br-green  { background: rgba(63,185,80,.18); border: 1px solid rgba(63,185,80,.3); color: #3fb950; }
+.br-red    { background: rgba(248,81,73,.18); border: 1px solid rgba(248,81,73,.3); color: #f85149; }
+.br-orange { background: rgba(255,167,38,.18); border: 1px solid rgba(255,167,38,.3); color: #ffb74d; }
+
+/* ═══ LOOP BOXES ════════════════════════════════════════════════════════ */
+.loop-box {
+  border-radius: 12px; padding: 14px; position: relative; margin: 6px 0;
+}
+.loop-title {
+  position: absolute; top: -11px; left: 18px; background: var(--bg);
+  padding: 0 10px; font-size: 10px; font-weight: 800; letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.lb-purple { border: 1px solid rgba(163,113,247,.3); background: rgba(163,113,247,.04); }
+.lb-purple .loop-title { color: #a371f7; }
+.lb-pink   { border: 1px solid rgba(236,64,122,.3);  background: rgba(236,64,122,.04); }
+.lb-pink .loop-title   { color: #f48fb1; }
+
+.loop-badge {
+  display: inline-flex; align-items: center; gap: 4px; font-size: 10px; font-weight: 700;
+  padding: 2px 8px; border-radius: 4px;
+  background: rgba(163,113,247,.12); border: 1px solid rgba(163,113,247,.3); color: #a371f7;
+}
+
+/* ═══ RULE BOOK CALLOUT ══════════════════════════════════════════════════ */
+.rb-callout {
+  background: rgba(163,113,247,.06); border: 1px solid rgba(163,113,247,.25);
+  border-radius: 8px; padding: 10px 13px; margin: 6px 0;
+  display: flex; align-items: flex-start; gap: 10px;
+}
+.rb-icon { font-size: 20px; flex-shrink: 0; }
+.rb-text { }
+.rb-head { font-size: 12px; font-weight: 700; color: #a371f7; }
+.rb-body { font-size: 11px; color: var(--muted); margin-top: 3px; }
+
+/* ═══ DB LAYER ══════════════════════════════════════════════════════════ */
+.db-wrap {
+  max-width: 1380px; margin: 0 auto; padding: 0 56px 36px;
+}
+.db-box {
+  border: 1px solid rgba(120,144,156,.25); border-radius: 12px;
+  padding: 18px 22px; background: rgba(120,144,156,.03); position: relative;
+  margin-top: 28px;
+}
+.db-title {
+  position: absolute; top: -11px; left: 20px;
+  background: var(--bg); padding: 0 10px;
+  font-size: 10px; font-weight: 800; color: #90a4ae;
+  letter-spacing: .12em; text-transform: uppercase;
+}
+.db-tables { display: flex; flex-wrap: wrap; gap: 14px; }
+.dbt {
+  background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+  padding: 12px 15px; min-width: 155px;
+}
+.dbt-name { font-size: 12px; font-weight: 700; color: #90a4ae; margin-bottom: 7px; font-family: Consolas,monospace; }
+.dbt-col  { font-size: 10px; color: #484f58; margin-bottom: 2px; font-family: Consolas,monospace; }
+.dbt-col .pk { color: #ffd54f; } .dbt-col .fk { color: #4db6ac; }
+
+/* ═══ PROVIDER BAR ═══════════════════════════════════════════════════════ */
+.prov-bar {
+  max-width: 1380px; margin: 0 auto; padding: 0 56px;
+}
+.prov-box {
+  display: flex; gap: 14px; flex-wrap: wrap;
+  border: 1px solid rgba(56,139,253,.2); border-radius: 10px;
+  padding: 16px 20px; background: rgba(56,139,253,.03); margin-bottom: 28px;
+  align-items: center;
+}
+.prov-lbl { font-size: 11px; font-weight: 700; color: var(--muted); letter-spacing: .08em; text-transform: uppercase; margin-right: 4px; }
+.prov {
+  font-size: 12px; font-weight: 600; padding: 5px 14px; border-radius: 6px; border: 1px solid;
+  display: flex; align-items: center; gap: 6px;
+}
+.prov-gemini { background: rgba(66,165,245,.1); border-color: rgba(66,165,245,.3); color: #81d4fa; }
+.prov-groq   { background: rgba(102,187,106,.1); border-color: rgba(102,187,106,.3); color: #81c784; }
+.prov-ollama { background: rgba(255,167,38,.1); border-color: rgba(255,167,38,.3); color: #ffb74d; }
+.prov-badge  { font-size: 9px; padding: 1px 6px; border-radius: 3px; font-weight: 800; letter-spacing: .08em; }
+.pb-primary  { background: rgba(56,139,253,.2); color: #58a6ff; }
+.pb-fallback { background: rgba(102,187,106,.2); color: #81c784; }
+.pb-corp     { background: rgba(255,167,38,.2); color: #ffb74d; }
+.prov-sep { color: var(--faint); font-size: 16px; }
+
+/* ═══ FOOTER ════════════════════════════════════════════════════════════ */
+footer {
+  background: var(--surface); border-top: 1px solid var(--border);
+  padding: 22px 56px; margin-top: 36px;
+}
+.pipe-row {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px;
+  justify-content: center; margin-bottom: 10px;
+}
+.ps {
+  font-size: 11px; font-weight: 600; padding: 4px 11px; border-radius: 5px;
+  background: var(--bg); border: 1px solid var(--border); color: #58a6ff;
+}
+.pa { color: #2d333b; font-size: 14px; }
+.foot-note { text-align: center; font-size: 11px; color: var(--faint); }
+
+/* responsive */
+@media (max-width: 900px) {
+  .columns { grid-template-columns: 1fr; }
+  .stats { grid-template-columns: repeat(3,1fr); }
+  .outer, .db-wrap, .prov-bar { padding-left: 20px; padding-right: 20px; }
+  .hdr { padding: 28px 20px 24px; }
+  footer { padding: 18px 20px; }
+  .legend { padding: 12px 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════ HEADER ═══════════════════════════════════ -->
+<header class="hdr">
+  <div class="hdr-inner">
+    <div class="hdr-badge">Enterprise Agentic Automation · Full Architecture</div>
+    <h1>AI-Powered Web Automation <em>Framework</em></h1>
+    <p class="hdr-sub">
+      Full data-flow architecture — Traditional manual approach vs. LangGraph multi-agent pipeline
+      with self-healing, rule-book validation, and corporate LLM support.
+    </p>
+  </div>
+</header>
+
+<!-- ═══════════════════════════ STATS ════════════════════════════════════ -->
+<div class="stats">
+  <div class="stat"><span class="stat-val c-blue">11</span><div class="stat-lbl">Pipeline Agents</div></div>
+  <div class="stat"><span class="stat-val c-purple">35</span><div class="stat-lbl">Rule Book Rules</div></div>
+  <div class="stat"><span class="stat-val c-teal">8</span><div class="stat-lbl">Test Scenarios / Page</div></div>
+  <div class="stat"><span class="stat-val c-amber">3</span><div class="stat-lbl">LLM Providers</div></div>
+  <div class="stat"><span class="stat-val c-green">0</span><div class="stat-lbl">Hardcoded Selectors</div></div>
+  <div class="stat"><span class="stat-val c-pink">∞</span><div class="stat-lbl">Apps Supported</div></div>
+</div>
+
+<!-- ═══════════════════════════ LEGEND ═══════════════════════════════════ -->
+<div class="legend">
+  <span class="leg-lbl">Legend</span>
+  <span class="leg"><span class="dot" style="background:#388bfd"></span>User / Input</span>
+  <span class="leg"><span class="dot" style="background:#a371f7"></span>Planning</span>
+  <span class="leg"><span class="dot" style="background:#26a69a"></span>DOM Analysis</span>
+  <span class="leg"><span class="dot" style="background:#29b6f6"></span>Classification</span>
+  <span class="leg"><span class="dot" style="background:#ffa726"></span>Data Generation</span>
+  <span class="leg"><span class="dot" style="background:#66bb6a"></span>Code Generation</span>
+  <span class="leg"><span class="dot" style="background:#ab47bc"></span>Review / Validate</span>
+  <span class="leg"><span class="dot" style="background:#ef5350"></span>Test Execution</span>
+  <span class="leg"><span class="dot" style="background:#ec407a"></span>Self-Healing</span>
+  <span class="leg"><span class="dot" style="background:#42a5f5"></span>Report / Output</span>
+</div>
+
+<!-- ═══════════════════════════ MAIN DIAGRAM ═════════════════════════════ -->
+<div class="outer">
+<div class="columns">
+
+  <!-- ══════════════ LEFT — TRADITIONAL ══════════════════════════════ -->
+  <div class="col-trad">
+    <div class="col-head"><span class="col-badge cb-red">⚠ Traditional Manual</span></div>
+
+    <div class="mstep">
+      <div class="mstep-num">Step 01</div>
+      <div class="mstep-title">📋 Define Requirements</div>
+      <div class="mstep-detail">Manually list pages, flows, and scenarios to test</div>
+    </div>
+    <div class="arr-gray">↓</div>
+    <div class="mstep">
+      <div class="mstep-num">Step 02</div>
+      <div class="mstep-title">🔍 Inspect DOM Manually</div>
+      <div class="mstep-detail">Open DevTools, find element IDs, classes, XPaths by hand</div>
+    </div>
+    <div class="arr-gray">↓</div>
+    <div class="mstep">
+      <div class="mstep-num">Step 03</div>
+      <div class="mstep-title">📝 Write POM Classes</div>
+      <div class="mstep-detail">Hardcode selectors in Python Page Object Model files</div>
+    </div>
+    <div class="arr-gray">↓</div>
+    <div class="mstep">
+      <div class="mstep-num">Step 04</div>
+      <div class="mstep-title">✍️ Write Test Scenarios</div>
+      <div class="mstep-detail">Manually write each test function — happy path only usually</div>
+    </div>
+    <div class="arr-gray">↓</div>
+    <div class="mstep">
+      <div class="mstep-num">Step 05</div>
+      <div class="mstep-title">▶️ Run pytest</div>
+      <div class="mstep-detail">Execute test suite, wait for results</div>
+    </div>
+    <div class="arr-gray">↓</div>
+    <div class="mstep">
+      <div class="mstep-num">Step 06</div>
+      <div class="mstep-title">🐛 Debug Failures</div>
+      <div class="mstep-detail">Read stack traces, re-inspect DOM, trace root cause manually</div>
+    </div>
+    <div class="arr-gray">↓</div>
+    <div class="mstep">
+      <div class="mstep-num">Step 07</div>
+      <div class="mstep-title">🔧 Fix Code Manually</div>
+      <div class="mstep-detail">Edit POM / test files, update selectors, re-run</div>
+    </div>
+    <div class="arr-gray">↓</div>
+    <div class="mstep">
+      <div class="mstep-num">Step 08 ↺</div>
+      <div class="mstep-title">🔁 Repeat Until Passing</div>
+      <div class="mstep-detail">Cycle back to step 5 after every UI change or failure</div>
+    </div>
+
+    <div class="pain-box">
+      <div class="pain-title">Pain Points</div>
+      <div class="pain-row"><span class="ix">❌</span>Days/weeks to write full coverage</div>
+      <div class="pain-row"><span class="ix">❌</span>CSS-special char IDs break selectors</div>
+      <div class="pain-row"><span class="ix">❌</span>Auth flow must be re-implemented per page</div>
+      <div class="pain-row"><span class="ix">❌</span>Single healer has no pattern knowledge</div>
+      <div class="pain-row"><span class="ix">❌</span>No rule enforcement before test runs</div>
+      <div class="pain-row"><span class="ix">❌</span>Breaks silently on UI change — no recovery</div>
+    </div>
+
+    <div class="win-box">
+      <div class="win-title">Agentic Advantages</div>
+      <div class="pain-row"><span class="ix">✅</span>Full suite generated in minutes</div>
+      <div class="pain-row"><span class="ix">✅</span>CSS-safe locators auto-detected (Rule D1)</div>
+      <div class="pain-row"><span class="ix">✅</span>Auth replay built into conftest fixture</div>
+      <div class="pain-row"><span class="ix">✅</span>35-rule knowledge base drives healing</div>
+      <div class="pain-row"><span class="ix">✅</span>ReviewAgent blocks known issues before run</div>
+      <div class="pain-row"><span class="ix">✅</span>Self-heals through up to 6 attempts</div>
+    </div>
+  </div>
+
+  <!-- ══════════════ RIGHT — AGENTIC PIPELINE ═════════════════════════ -->
+  <div class="col-agentic">
+    <div class="col-head"><span class="col-badge cb-blue">⚡ Agentic LangGraph Pipeline</span></div>
+
+    <!-- USER INPUT -->
+    <div class="node n-input">
+      <div class="node-hdr">
+        <div class="node-icon">👤</div>
+        <div class="node-title">
+          <div class="node-name">USER INPUT</div>
+          <div class="node-sub">Entry Point · Session Initialisation</div>
+        </div>
+      </div>
+      <div class="node-desc">User provides start URL, credentials, and optional page hints. A unique session ID is created. All output, locators, and test artifacts are stored under this session.</div>
+      <div class="steps">
+        <div class="si"><span class="si-dot">›</span>Start URL (e.g. https://app.example.com)</div>
+        <div class="si"><span class="si-dot">›</span>Credentials dict: username, password</div>
+        <div class="si"><span class="si-dot">›</span>Session ID generated → SQLite session created</div>
+        <div class="si"><span class="si-dot">›</span>LLM Provider resolved from .env (Gemini / Groq / Ollama)</div>
+      </div>
+      <div class="tags">
+        <span class="tag t-blue">session_id</span>
+        <span class="tag t-blue">start_url</span>
+        <span class="tag t-blue">credentials</span>
+        <span class="tag t-gray">automation.db</span>
+      </div>
+    </div>
+
+    <div class="arr">↓</div>
+
+    <!-- GRAND PLANNER -->
+    <div class="node n-plan">
+      <div class="node-hdr">
+        <div class="node-icon">🗺️</div>
+        <div class="node-title">
+          <div class="node-name">GRAND PLANNER AGENT</div>
+          <div class="node-sub">LangGraph Node: grand_planner · DSA Graph Construction</div>
+        </div>
+      </div>
+      <div class="node-desc">Builds the page dependency graph and agent execution tree using NetworkX. Determines topological execution order. Detects prior session state for resumable runs.</div>
+      <div class="steps">
+        <div class="si"><span class="si-dot">›</span><strong>PageDependencyGraph</strong> — nodes=pages, edges=navigation dependencies</div>
+        <div class="si"><span class="si-dot">›</span><strong>AgentTree</strong> — maps each page to its agent config (DOM, code, test agents)</div>
+        <div class="si"><span class="si-dot">›</span><strong>Topological sort</strong> — determines execution order (login before cart, etc.)</div>
+        <div class="si"><span class="si-dot">›</span><strong>Resume detection</strong> — skips pages already passing from prior run</div>
+      </div>
+      <div class="tags">
+        <span class="tag t-purple">page_graph_desc</span>
+        <span class="tag t-purple">agent_tree_dict</span>
+        <span class="tag t-purple">execution_order[]</span>
+        <span class="tag t-gray">pages table</span>
+      </div>
+    </div>
+
+    <div class="arr">↓</div>
+
+    <!-- PER PAGE LOOP LABEL -->
+    <div style="text-align:center; margin: 4px 0;">
+      <span style="font-size:10px; font-weight:700; color:var(--faint); letter-spacing:.1em; text-transform:uppercase; background:var(--bg); padding: 0 10px; border: 1px solid var(--border); border-radius:12px; display:inline-block; padding:3px 14px;">
+        ↻ &nbsp; Per-Page Loop — repeats for each page in execution_order
+      </span>
+    </div>
+
+    <div class="arr" style="margin-top:4px;">↓</div>
+
+    <!-- DOM SCANNER -->
+    <div class="node n-dom">
+      <div class="node-hdr">
+        <div class="node-icon">🔬</div>
+        <div class="node-title">
+          <div class="node-name">DOM SCANNER AGENT</div>
+          <div class="node-sub">LangGraph Node: dom_scan · Live Browser Analysis</div>
+        </div>
+      </div>
+      <div class="node-desc">Navigates the live page using StepNavigator. Sweeps the full DOM to extract all interactive elements. Runs LocatorOptimizer to rank selectors (tier 1→5). LiveVerifier tests each locator against the real browser.</div>
+      <div class="steps">
+        <div class="si"><span class="si-dot">›</span><strong>StepNavigator</strong> — follows user steps (fill form, click button) to reach target page state</div>
+        <div class="si"><span class="si-dot">›</span><strong>DOM sweep</strong> — extracts inputs, buttons, links, forms, selects, file inputs</div>
+        <div class="si"><span class="si-dot">›</span><strong>LocatorOptimizer</strong> — Tier 1: data-test → Tier 2: aria/role → Tier 3: ID → Tier 4: name → Tier 5: CSS/text</div>
+        <div class="si"><span class="si-dot">›</span><strong>CSS-Safe ID check</strong> — IDs with dots/parens/colons → <code style="font-size:10px;color:#4db6ac">[id="..."]</code> not <code style="font-size:10px;color:#f85149">#id</code> (Rule D1)</div>
+        <div class="si"><span class="si-dot">›</span><strong>LiveVerifier</strong> — each locator tested on live browser, scored 0–100, filtered &lt;40</div>
+        <div class="si"><span class="si-dot">›</span><strong>Fallback lists</strong> — top-5 ranked alternatives stored per element for healing</div>
+      </div>
+      <div class="tags">
+        <span class="tag t-teal">locators[]</span>
+        <span class="tag t-teal">verified ✓/✗</span>
+        <span class="tag t-teal">score 0–100</span>
+        <span class="tag t-teal">fallback_locators[]</span>
+        <span class="tag t-gray">locators table</span>
+      </div>
+    </div>
+
+    <div class="arr">↓</div>
+
+    <!-- TASK CLASSIFIER -->
+    <div class="node n-classify">
+      <div class="node-hdr">
+        <div class="node-icon">🧩</div>
+        <div class="node-title">
+          <div class="node-name">TASK CLASSIFIER AGENT</div>
+          <div class="node-sub">LangGraph Node: task_classify · Atomic Step Decomposition</div>
+        </div>
+      </div>
+      <div class="node-desc">Analyses the user-provided steps and DOM context to decompose complex actions into atomic sub-steps. Identifies field types, interaction patterns, and navigation boundaries.</div>
+      <div class="steps">
+        <div class="si"><span class="si-dot">›</span>Maps each step to DOM element (fill, click, select, upload, check)</div>
+        <div class="si"><span class="si-dot">›</span>Detects navigation boundaries — which actions stay on page vs. navigate away</div>
+        <div class="si"><span class="si-dot">›</span>Identifies auth dependency — does this page need prior login state?</div>
+        <div class="si"><span class="si-dot">›</span>Produces <code style="font-size:10px;color:#4fc3f7">enriched_steps[]</code> for CodeAgent to use directly</div>
+      </div>
+      <div class="tags">
+        <span class="tag t-teal">enriched_steps[]</span>
+        <span class="tag t-teal">nav_boundaries</span>
+        <span class="tag t-teal">auth_required: bool</span>
+      </div>
+    </div>
+
+    <div class="arr">↓</div>
+
+    <!-- TEST DATA GENERATOR -->
+    <div class="node n-data">
+      <div class="node-hdr">
+        <div class="node-icon">🧪</div>
+        <div class="node-title">
+          <div class="node-name">TEST DATA GENERATOR</div>
+          <div class="node-sub">LangGraph Node: test_data · 8-Scenario Coverage Matrix</div>
+        </div>
+      </div>
+      <div class="node-desc">LLM generates a comprehensive JSON test-data matrix covering all 8 standard scenarios for every interactive field on the page. Works for any web application without hardcoding.</div>
+      <div class="steps">
+        <div class="si"><span class="si-dot">①</span><strong>happy_path</strong> — valid, complete, expected-success submission</div>
+        <div class="si"><span class="si-dot">②</span><strong>empty_submit</strong> — blank form, triggers required-field validation</div>
+        <div class="si"><span class="si-dot">③</span><strong>invalid_format</strong> — wrong types (bad email, short password, etc.)</div>
+        <div class="si"><span class="si-dot">④</span><strong>boundary_values</strong> — min/max length, edge numeric values</div>
+        <div class="si"><span class="si-dot">⑤</span><strong>special_characters</strong> — O'Brien, ñoño, résumé, etc.</div>
+        <div class="si"><span class="si-dot">⑥</span><strong>unicode_data</strong> — 你好, العربية, Ελληνικά</div>
+        <div class="si"><span class="si-dot">⑦</span><strong>sql_injection</strong> — ' OR 1=1--, ; DROP TABLE users;</div>
+        <div class="si"><span class="si-dot">⑧</span><strong>xss_payload</strong> — &lt;script&gt;alert(1)&lt;/script&gt;, javascript:</div>
+      </div>
+      <div class="tags">
+        <span class="tag t-amber">test_scenarios{}</span>
+        <span class="tag t-amber">8 scenarios/page</span>
+        <span class="tag t-gray">sessions table</span>
+      </div>
+    </div>
+
+    <div class="arr">↓</div>
+
+    <!-- CODE GENERATOR -->
+    <div class="node n-code">
+      <div class="node-hdr">
+        <div class="node-icon">⚙️</div>
+        <div class="node-title">
+          <div class="node-name">CODE GENERATOR AGENT</div>
+          <div class="node-sub">LangGraph Node: code_gen · POM + Tests + Conftest</div>
+        </div>
+      </div>
+      <div class="node-desc">LLM generates three files using verified DOM locators, test scenarios, enriched steps, and any ReviewAgent violation context from a prior cycle. Zero hardcoded selectors — all from the locator registry.</div>
+      <div class="steps">
+        <div class="si"><span class="si-dot">›</span><strong>pom.py</strong> — Page Object Model class with locator attributes, interaction methods, verify_loaded()</div>
+        <div class="si"><span class="si-dot">›</span><strong>test_page.py</strong> — 8 pytest test functions, one per scenario. Uses auth_page or page fixture based on conftest</div>
+        <div class="si"><span class="si-dot">›</span><strong>conftest.py</strong> — Auth replay fixture (re-navigates through prior POMs to reach authenticated state)</div>
+        <div class="si"><span class="si-dot">›</span>AST syntax validation on both files before accepting output</div>
+        <div class="si"><span class="si-dot">›</span>If review_violations present from prior cycle → violations injected into prompt for correction</div>
+      </div>
+      <div class="tags">
+        <span class="tag t-green">pom.py</span>
+        <span class="tag t-green">test_page.py</span>
+        <span class="tag t-green">conftest.py</span>
+        <span class="tag t-green">ast.parse() ✓</span>
+      </div>
+    </div>
+
+    <div class="arr">↓</div>
+
+    <!-- REVIEW LOOP -->
+    <div class="loop-box lb-purple">
+      <div class="loop-title">⟳ Review Loop — max 2 retries</div>
+
+      <!-- REVIEW AGENT -->
+      <div class="node n-review">
+        <div class="node-hdr">
+          <div class="node-icon">📋</div>
+          <div class="node-title">
+            <div class="node-name">REVIEW AGENT</div>
+            <div class="node-sub">LangGraph Node: review_code · Pre-Test Rule Validation</div>
+          </div>
+        </div>
+        <div class="node-desc">Validates generated code against the 35-rule enterprise rule book BEFORE the first test run. Prevents entire healing cycles caused by known, detectable issues.</div>
+        <div class="steps">
+          <div class="si"><span class="si-dot">①</span><strong>Layer 1 — Static checks</strong> (regex/AST, instant, no LLM): CSS-unsafe IDs (D1), missing verify_loaded (P1), wrong fixture (T2), dynamic locators (L1), URL assertions (T3)</div>
+          <div class="si"><span class="si-dot">②</span><strong>Layer 2 — LLM semantic checks</strong> (only if no critical static violations): post-action assertions (S1), navigation boundaries (S2), CAPTCHA wrapping (T4)</div>
+          <div class="si"><span class="si-dot">›</span>APPROVED (0 critical) → proceed to TestRunner</div>
+          <div class="si"><span class="si-dot">›</span>REJECTED (critical violations) → violation context injected into CodeAgent prompt for retry</div>
+        </div>
+        <div class="tags">
+          <span class="tag t-purple">approved: bool</span>
+          <span class="tag t-purple">violations[]</span>
+          <span class="tag t-purple">violation_ctx (→ CodeAgent)</span>
+          <span class="tag t-gray">review_attempt</span>
+        </div>
+      </div>
+
+      <div style="margin-top:10px;">
+        <div class="rb-callout">
+          <div class="rb-icon">📖</div>
+          <div class="rb-text">
+            <div class="rb-head">Enterprise Rule Book — 35 Rules across 7 Categories</div>
+            <div class="rb-body">
+              <strong style="color:#ef9a9a">D</strong>om (D1–D5) ·
+              <strong style="color:#81c784">P</strong>om (P1–P4) ·
+              <strong style="color:#ffd54f">T</strong>est (T1–T5) ·
+              <strong style="color:#4db6ac">L</strong>ocator (L1–L3) ·
+              <strong style="color:#ffb74d">E</strong>xecution (E1–E2) ·
+              <strong style="color:#f48fb1">H</strong>ealing (H1–H3) ·
+              <strong style="color:#58a6ff">S</strong>tate (S1–S2) ·
+              Maps pytest failure text → relevant rules → fix strategies for LLM
+            </div>
+          </div>
+        </div>
+
+        <div class="branches">
+          <div>
+            <div class="br-label br-red">✗ REJECTED — critical violations found</div>
+            <div class="node n-code" style="border-style:dashed; opacity:.75; padding: 10px 14px;">
+              <div class="node-hdr" style="margin-bottom:4px;">
+                <div class="node-icon" style="width:26px;height:26px;font-size:13px;">⚙️</div>
+                <div class="node-title">
+                  <div class="node-name" style="font-size:12px;">CODE GENERATOR (retry)</div>
+                  <div class="node-sub">Violations injected into prompt</div>
+                </div>
+              </div>
+              <div class="si" style="font-size:11px;"><span class="si-dot">›</span>review_violations context prepended to generation prompt</div>
+              <div class="si" style="font-size:11px;"><span class="si-dot">›</span>LLM corrects specific violations before re-review</div>
+            </div>
+          </div>
+          <div>
+            <div class="br-label br-green">✓ APPROVED — 0 critical violations</div>
+            <div style="display:flex; align-items:center; justify-content:center; height:80px; border: 1px dashed rgba(63,185,80,.25); border-radius:8px; color:#3fb950; font-size:12px; font-weight:600; gap:8px;">
+              <span style="font-size:20px;">↓</span> Proceed to Test Runner
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="arr">↓</div>
+
+    <!-- TEST RUNNER -->
+    <div class="node n-test">
+      <div class="node-hdr">
+        <div class="node-icon">▶️</div>
+        <div class="node-title">
+          <div class="node-name">TEST RUNNER</div>
+          <div class="node-sub">LangGraph Node: run_tests · pytest-playwright Execution</div>
+        </div>
+      </div>
+      <div class="node-desc">Executes the generated test suite using pytest-playwright in a real Chromium browser. Captures screenshots on every failure. Parses results and updates the best-passing snapshot.</div>
+      <div class="steps">
+        <div class="si"><span class="si-dot">›</span>pytest --headed/--headless based on HEADLESS env var</div>
+        <div class="si"><span class="si-dot">›</span>Screenshot captured on failure → saved to session output folder</div>
+        <div class="si"><span class="si-dot">›</span>Parses: passed / failed / skipped / total from pytest output</div>
+        <div class="si"><span class="si-dot">›</span>Best-passing snapshot saved — used by PatchAgent to avoid regression</div>
+        <div class="si"><span class="si-dot">›</span>no_progress_counter incremented if no improvement between healing attempts</div>
+      </div>
+      <div class="tags">
+        <span class="tag t-red">last_passed</span>
+        <span class="tag t-red">last_failed</span>
+        <span class="tag t-red">last_test_output</span>
+        <span class="tag t-red">failure_*.png</span>
+        <span class="tag t-gray">test_results table</span>
+      </div>
+    </div>
+
+    <div class="arr">↓</div>
+
+    <!-- TEST RUNNER BRANCHES -->
+    <div class="branches">
+      <div>
+        <div class="br-label br-green">✓ ALL TESTS PASS</div>
+        <div class="node n-next" style="padding:12px 15px;">
+          <div class="node-hdr" style="margin-bottom:5px;">
+            <div class="node-icon" style="width:28px;height:28px;font-size:14px;">⏭️</div>
+            <div class="node-title">
+              <div class="node-name" style="font-size:13px;">NEXT PAGE</div>
+              <div class="node-sub">Node: next_page</div>
+            </div>
+          </div>
+          <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Advance current_page_index</div>
+          <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Reset per-page state (healing_attempt=0)</div>
+          <div class="si" style="font-size:11px;"><span class="si-dot">›</span>More pages → back to DOM Scanner</div>
+          <div class="si" style="font-size:11px;"><span class="si-dot">›</span>All done → Report Generator</div>
+        </div>
+        <div class="arr" style="margin:4px 0;">↓</div>
+        <div class="node n-report" style="padding:12px 15px;">
+          <div class="node-hdr" style="margin-bottom:5px;">
+            <div class="node-icon" style="width:28px;height:28px;font-size:14px;">📊</div>
+            <div class="node-title">
+              <div class="node-name" style="font-size:13px;">REPORT GENERATOR</div>
+              <div class="node-sub">Node: report</div>
+            </div>
+          </div>
+          <div class="si" style="font-size:11px;"><span class="si-dot">›</span>HTML report with pass/fail summary per page</div>
+          <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Embedded screenshots for every failed test</div>
+          <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Healing history — attempts, fixes, outcomes</div>
+          <div class="tags" style="margin-top:7px;">
+            <span class="tag t-blue">report.html</span>
+            <span class="tag t-blue">session_summary{}</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="br-label br-red">✗ FAILURES REMAIN</div>
+        <!-- HEALING LOOP -->
+        <div class="loop-box lb-pink" style="margin:0;">
+          <div class="loop-title">🔁 Self-Healing Loop — max 6 attempts</div>
+
+          <!-- DEBUG INJECT -->
+          <div class="node n-debug" style="padding:11px 14px; margin-bottom:3px;">
+            <div class="node-hdr" style="margin-bottom:4px;">
+              <div class="node-icon" style="width:28px;height:28px;font-size:13px;">🐛</div>
+              <div class="node-title">
+                <div class="node-name" style="font-size:12px;">DEBUG INJECT</div>
+                <div class="node-sub">Node: debug_inject</div>
+              </div>
+            </div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Injects print() statements into test to expose runtime state</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>URL, page title, element visibility logged before each assertion</div>
+          </div>
+          <div class="arr" style="font-size:16px;line-height:20px;color:#2d333b;">↓</div>
+
+          <!-- CRITIC AGENT -->
+          <div class="node n-critic" style="padding:11px 14px; margin-bottom:3px;">
+            <div class="node-hdr" style="margin-bottom:4px;">
+              <div class="node-icon" style="width:28px;height:28px;font-size:13px;">🔎</div>
+              <div class="node-title">
+                <div class="node-name" style="font-size:12px;">CRITIC AGENT</div>
+                <div class="node-sub">Node: critic · Rule-Driven Analysis</div>
+              </div>
+            </div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Maps pytest error text → relevant Rule Book rules (get_rules_for_failure)</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Extracts failed locators, AttributeErrors, ImportErrors from traceback</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Builds full context: failure + history + rules + locator registry</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Returns structured analysis: FAILURE_ID / ERROR_TYPE / ROOT_CAUSE / FIX_STRATEGY</div>
+            <div class="tags" style="margin-top:6px;">
+              <span class="tag t-amber">critic_analysis</span>
+              <span class="tag t-purple" style="font-size:9px;">📖 Rule Book</span>
+            </div>
+          </div>
+          <div class="arr" style="font-size:16px;line-height:20px;color:#2d333b;">↓</div>
+
+          <!-- PATCH AGENT -->
+          <div class="node n-patch" style="padding:11px 14px; margin-bottom:3px;">
+            <div class="node-hdr" style="margin-bottom:4px;">
+              <div class="node-icon" style="width:28px;height:28px;font-size:13px;">🩹</div>
+              <div class="node-title">
+                <div class="node-name" style="font-size:12px;">PATCH AGENT</div>
+                <div class="node-sub">Node: patch · Rule-Guided Fix</div>
+              </div>
+            </div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Receives: critic_analysis + Rule Book fix strategies + review_violations + best_snap</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Selectively fixes POM only, test only, or both (based on error classification)</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Extracts POM API via AST → test prompt always uses actual pom.method() signatures</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Deterministic sanitizer removes URL assertion lines (Rule T3) regardless of LLM output</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>Safety guard: strips auth_page if conftest doesn't define it</div>
+          </div>
+          <div class="arr" style="font-size:16px;line-height:20px;color:#2d333b;">↓</div>
+
+          <!-- PATCH VALIDATOR -->
+          <div class="node n-valid" style="padding:11px 14px; margin-bottom:3px;">
+            <div class="node-hdr" style="margin-bottom:4px;">
+              <div class="node-icon" style="width:28px;height:28px;font-size:13px;">✅</div>
+              <div class="node-title">
+                <div class="node-name" style="font-size:12px;">PATCH VALIDATOR (Rule H3)</div>
+                <div class="node-sub">Gated write — patch accepted only if all 3 gates pass</div>
+              </div>
+            </div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">①</span><strong>Syntax gate</strong> — ast.parse() on both POM and test files</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">②</span><strong>Contract gate</strong> — no public methods removed vs. original POM (Rule H2)</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">③</span><strong>Static rule gate</strong> — CSS-safe IDs, no dynamic locators, verify_loaded present</div>
+            <div class="si" style="font-size:11px;"><span class="si-dot">›</span>INVALID → keep original files, let TestRunner retry with unchanged code</div>
+          </div>
+          <div class="arr" style="font-size:16px;line-height:20px;color:#ec407a;">↓</div>
+          <div style="text-align:center; font-size:11px; color:#f48fb1; font-weight:600; margin: 2px 0 4px;">
+            ↺ &nbsp;Back to TEST RUNNER (retry)
+          </div>
+        </div>
+        <!-- END HEALING LOOP -->
+      </div>
+    </div>
+    <!-- END TEST RUNNER BRANCHES -->
+
+  </div>
+  <!-- END AGENTIC COLUMN -->
+
+</div><!-- end .columns -->
+</div><!-- end .outer -->
+
+<!-- ═══════════════════════════ LLM PROVIDER BAR ═════════════════════════ -->
+<div class="prov-bar" style="margin-top:28px;">
+  <div class="prov-box">
+    <span class="prov-lbl">LLM Provider</span>
+    <span class="prov prov-gemini">
+      <span>🟦</span> Google Gemini
+      <span class="prov-badge pb-primary">PRIMARY</span>
+      <span style="font-size:10px;color:var(--muted);">gemini-2.0-flash · cloud · free tier</span>
+    </span>
+    <span class="prov-sep">|</span>
+    <span class="prov prov-groq">
+      <span>🟩</span> Groq Cloud
+      <span class="prov-badge pb-fallback">FALLBACK</span>
+      <span style="font-size:10px;color:var(--muted);">llama-3.3-70b-versatile · cloud · free tier</span>
+    </span>
+    <span class="prov-sep">|</span>
+    <span class="prov prov-ollama">
+      <span>🟧</span> Ollama GPU
+      <span class="prov-badge pb-corp">CORPORATE</span>
+      <span style="font-size:10px;color:var(--muted);">http://gpu-server:11434 · self-hosted · proxy-aware</span>
+    </span>
+    <span style="font-size:11px;color:var(--muted);margin-left:auto;">
+      Switch via <code style="font-size:10px;color:#ffb74d;background:rgba(255,167,38,.1);padding:1px 6px;border-radius:3px;">LLM_PROVIDER=</code> in .env
+    </span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ DATABASE LAYER ═══════════════════════════ -->
+<div class="db-wrap">
+  <div class="db-box">
+    <div class="db-title">🗄️ SQLite Persistence Layer — automation.db</div>
+    <div class="db-tables">
+      <div class="dbt">
+        <div class="dbt-name">sessions</div>
+        <div class="dbt-col"><span class="pk">PK</span> session_id</div>
+        <div class="dbt-col">start_url</div>
+        <div class="dbt-col">created_at</div>
+        <div class="dbt-col">status</div>
+      </div>
+      <div class="dbt">
+        <div class="dbt-name">pages</div>
+        <div class="dbt-col"><span class="pk">PK</span> id</div>
+        <div class="dbt-col"><span class="fk">FK</span> session_id</div>
+        <div class="dbt-col">page_name</div>
+        <div class="dbt-col">url, steps[]</div>
+      </div>
+      <div class="dbt">
+        <div class="dbt-name">locators</div>
+        <div class="dbt-col"><span class="pk">PK</span> id</div>
+        <div class="dbt-col"><span class="fk">FK</span> session_id</div>
+        <div class="dbt-col">label, locator</div>
+        <div class="dbt-col">score, verified</div>
+        <div class="dbt-col">all_locators[]</div>
+      </div>
+      <div class="dbt">
+        <div class="dbt-name">test_results</div>
+        <div class="dbt-col"><span class="pk">PK</span> id</div>
+        <div class="dbt-col"><span class="fk">FK</span> session_id</div>
+        <div class="dbt-col">passed / failed</div>
+        <div class="dbt-col">output (full text)</div>
+        <div class="dbt-col">attempt</div>
+      </div>
+      <div class="dbt">
+        <div class="dbt-name">healing_log</div>
+        <div class="dbt-col"><span class="pk">PK</span> id</div>
+        <div class="dbt-col"><span class="fk">FK</span> session_id</div>
+        <div class="dbt-col">errors_found[]</div>
+        <div class="dbt-col">fixes_applied[]</div>
+        <div class="dbt-col">attempt</div>
+      </div>
+      <div class="dbt">
+        <div class="dbt-name">best_code_snaps</div>
+        <div class="dbt-col"><span class="pk">PK</span> id</div>
+        <div class="dbt-col"><span class="fk">FK</span> session_id</div>
+        <div class="dbt-col">pom_code</div>
+        <div class="dbt-col">test_code</div>
+        <div class="dbt-col">passed_count</div>
+      </div>
+      <div class="dbt">
+        <div class="dbt-name">output/&lt;session&gt;/</div>
+        <div class="dbt-col">📁 &lt;PageName&gt;/</div>
+        <div class="dbt-col">&nbsp;&nbsp;pom.py</div>
+        <div class="dbt-col">&nbsp;&nbsp;test_page.py</div>
+        <div class="dbt-col">&nbsp;&nbsp;conftest.py</div>
+        <div class="dbt-col">&nbsp;&nbsp;failure_*.png</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════ FOOTER ═══════════════════════════════════ -->
+<footer>
+  <div class="pipe-row">
+    <span class="ps">👤 User Input</span><span class="pa">→</span>
+    <span class="ps">🗺️ Grand Planner</span><span class="pa">→</span>
+    <span class="ps">🔬 DOM Scanner</span><span class="pa">→</span>
+    <span class="ps">🧩 Task Classifier</span><span class="pa">→</span>
+    <span class="ps">🧪 Test Data</span><span class="pa">→</span>
+    <span class="ps">⚙️ Code Generator</span><span class="pa">→</span>
+    <span class="ps">📋 Review Agent</span><span class="pa">→</span>
+    <span class="ps">▶️ Test Runner</span><span class="pa">→</span>
+    <span class="ps">🐛 Debug Inject</span><span class="pa">→</span>
+    <span class="ps">🔎 Critic Agent</span><span class="pa">→</span>
+    <span class="ps">🩹 Patch Agent</span><span class="pa">→</span>
+    <span class="ps">✅ Patch Validator</span><span class="pa">→</span>
+    <span class="ps">📊 Report</span>
+  </div>
+  <p class="foot-note">
+    Enterprise Agentic Web Automation Framework · LangGraph StateGraph · pytest-playwright · SQLite · Gemini / Groq / Ollama
+  </p>
+</footer>
+
+</body>
+</html>

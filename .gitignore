@@ -1,0 +1,26 @@
+# Environment
+.env
+.venv/
+venv/
+
+# Logs and output
+backend/logs/
+backend/output/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Database
+*.db
+
+# IDE / OS
+.claude/
+.idea/
+.vscode/
+*.DS_Store
+Thumbs.db
+
+# Reports (optional — remove this line if you want reports tracked)
+backend/reports/

@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Enterprise UI Automation Framework</title>
+<link rel="stylesheet" href="css/app.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-brand">
+      <div class="brand-icon">🤖</div>
+      <div>
+        <div class="brand-name">AutoAgent</div>
+        <div class="brand-sub">Enterprise UI Automation</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a class="nav-item active" data-view="compose" onclick="showView('compose')">
+        <span class="nav-icon">✦</span> New Pipeline
+      </a>
+      <a class="nav-item" data-view="sessions" onclick="showView('sessions')">
+        <span class="nav-icon">◈</span> Sessions
+      </a>
+      <a class="nav-item" data-view="monitor" onclick="showView('monitor')">
+        <span class="nav-icon">◉</span> Live Monitor
+      </a>
+      <a class="nav-item" data-view="reports" onclick="showView('reports')">
+        <span class="nav-icon">▣</span> Reports
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="llm-indicator" id="llmBadge">
+        <span class="llm-dot"></span>
+        <span id="llmStatus">Checking...</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- ── VIEW: COMPOSE ───────────────────────────────────────────────── -->
+    <div id="view-compose" class="view active">
+      <div class="view-header">
+        <h1 class="view-title">New Automation Pipeline</h1>
+        <p class="view-sub">Fill in the structured form or paste a description for AI parsing</p>
+      </div>
+
+      <!-- ── EXECUTION MODE SELECTOR ──────────────────────────────────── -->
+      <div class="mode-selector-card" id="modeSelectorCard">
+        <div class="mode-selector-header">
+          <span class="mode-selector-title">Execution Mode</span>
+          <span class="mode-selector-sub">Select how the pipeline will run your tests</span>
+        </div>
+        <div class="mode-options">
+
+          <label class="mode-option" for="modeTraditional">
+            <input type="checkbox" id="modeTraditional" onchange="handleModeChange()">
+            <div class="mode-card" id="modeCardTraditional">
+              <div class="mode-card-top">
+                <span class="mode-badge badge-enterprise">ENTERPRISE</span>
+                <div class="mode-check-icon">✓</div>
+              </div>
+              <div class="mode-card-icon">⚙</div>
+              <div class="mode-card-name">Traditional QA Suite</div>
+              <div class="mode-card-desc">
+                Structured POM&nbsp;+ pytest. Define pages, steps, and
+                test data explicitly. Full self-healing loop with critic &amp; patch agents.
+              </div>
+              <ul class="mode-feature-list">
+                <li>Page Object Model generation</li>
+                <li>8-scenario parameterized tests</li>
+                <li>Self-healing locator engine</li>
+                <li>Playwright trace on failure</li>
+              </ul>
+            </div>
+          </label>
+
+          <label class="mode-option" for="modeAgentic">
+            <input type="checkbox" id="modeAgentic" onchange="handleModeChange()">
+            <div class="mode-card" id="modeCardAgentic">
+              <div class="mode-card-top">
+                <span class="mode-badge badge-ai">AI-POWERED</span>
+                <div class="mode-check-icon">✓</div>
+              </div>
+              <div class="mode-card-icon">🤖</div>
+              <div class="mode-card-name">Autonomous Agent QA</div>
+              <div class="mode-card-desc">
+                Goal-based autonomous testing. Just provide a URL and a goal in plain
+                English — AI plans, executes, validates, and reports defects automatically.
+              </div>
+              <ul class="mode-feature-list">
+                <li>Zero selectors — goal-driven</li>
+                <li>Multi-source element matching</li>
+                <li>Self-recovery on step failure</li>
+                <li>Evidence-backed defect reports</li>
+              </ul>
+            </div>
+          </label>
+
+        </div>
+
+        <div class="hybrid-banner" id="hybridBanner" style="display:none">
+          <span class="hybrid-icon">⚡</span>
+          <span>
+            <strong>Hybrid Mode active</strong> — Traditional QA Suite runs first with
+            full POM&nbsp;+ pytest. If any page hits max healing attempts, the Autonomous
+            Agent automatically takes over that page and continues.
+          </span>
+        </div>
+
+        <div class="mode-none-hint" id="modeNoneHint">
+          ← Select at least one execution mode to continue
+        </div>
+      </div>
+
+      <div class="compose-layout">
+
+        <!-- ── INPUT CARD ─────────────────────────────────────────────── -->
+        <div class="card input-card">
+          <div class="card-header">
+            <span class="card-title">Input</span>
+            <div class="input-mode-tabs">
+              <button class="tab-btn active" onclick="setMode('natural')">Natural Language</button>
+              <button class="tab-btn" onclick="setMode('json')">JSON</button>
+            </div>
+          </div>
+
+          <!-- ── NATURAL LANGUAGE MODE ─────────────────────────────────── -->
+          <div id="mode-natural">
+
+            <!-- Sub-mode toggle -->
+            <div class="input-type-selector">
+              <button class="input-type-btn active" id="inputTypeForm" onclick="setInputType('form')">
+                ◈ Structured Form
+              </button>
+              <button class="input-type-btn" id="inputTypeAI" onclick="setInputType('ai')">
+                ✦ AI Text Parse
+              </button>
+            </div>
+
+            <!-- STRUCTURED FORM -->
+            <div id="input-form-mode">
+              <div class="field-group">
+                <label class="field-label">Start URL <span class="required-star">*</span></label>
+                <input type="url" id="formUrl" class="input-sm input-full"
+                       placeholder="https://demoqa.com/register">
+              </div>
+              <div class="cred-row">
+                <div class="field-group">
+                  <label class="field-label">Username <span class="field-hint">optional</span></label>
+                  <input type="text" id="formUsername" class="input-sm input-full" placeholder="admin">
+                </div>
+                <div class="field-group">
+                  <label class="field-label">Password <span class="field-hint">optional</span></label>
+                  <input type="password" id="formPassword" class="input-sm input-full" placeholder="••••••">
+                </div>
+              </div>
+              <div id="formPages"></div>
+              <button class="btn-add-page" onclick="addFormPage()">+ Add Another Page</button>
+            </div>
+
+            <!-- AI TEXT PARSE -->
+            <div id="input-ai-mode" style="display:none">
+              <div class="ai-parse-note">
+                ✦ AI will extract URL, steps, test data and credentials automatically — paste your full test description
+              </div>
+              <div class="field-group">
+                <label class="field-label">Describe your automation flow</label>
+                <textarea id="naturalInput" class="textarea-main" rows="10"
+                  placeholder="Examples:&#10;Go to https://demoqa.com/login, enter username tomsmith and password SuperSecretPassword!, click Login button, verify dashboard loads.&#10;&#10;Navigate to https://the-internet.herokuapp.com/login. Enter username tomsmith, password SuperSecretPassword!. Click the Login button. Verify success message."></textarea>
+              </div>
+            </div>
+
+            <!-- ── Run Options — always visible in traditional mode ──────── -->
+            <div class="trad-run-options" id="tradRunOptions">
+              <div class="trad-run-options-title">Run Options</div>
+              <div class="trad-run-options-grid">
+                <label class="fp-run-opt-label" title="Record video on test failure">
+                  <input type="checkbox" id="tradOptVideo"> Record video on failure
+                </label>
+                <label class="fp-run-opt-label" title="Open a visible browser window">
+                  <input type="checkbox" id="tradOptHeaded"> Headed browser
+                </label>
+                <label class="fp-run-opt-label" title="Run only the happy-path (E2E golden path) scenario">
+                  <input type="checkbox" id="tradOptE2E"> E2E golden path only
+                </label>
+                <label class="fp-run-opt-label" title="Hide navigator.webdriver and use human-like UA">
+                  <input type="checkbox" id="tradOptStealth"> Stealth browser mode
+                </label>
+              </div>
+            </div>
+
+            <!-- ── Save as Template ───────────────────────────────────────── -->
+            <div style="margin-top:0.5rem">
+              <button class="btn-secondary btn-sm" onclick="saveCurrentAsTemplate()" title="Save this config as a reusable template">
+                ☆ Save as Template
+              </button>
+            </div>
+
+            <div class="example-chips">
+              <span class="chip-label">Quick examples:</span>
+              <button class="chip" onclick="fillExample('demoqa')">DemoQA Login</button>
+              <button class="chip" onclick="fillExample('internet')">The Internet</button>
+              <button class="chip" onclick="fillExample('multipage')">Multi-page Flow</button>
+            </div>
+          </div>
+
+          <!-- ── AUTONOMOUS AGENT MODE ─────────────────────────────────── -->
+          <div id="mode-agent" style="display:none">
+            <div class="agent-mode-note">
+              🤖 Autonomous Agent — describe your goal in plain English, no selectors needed
+            </div>
+            <div class="field-group">
+              <label class="field-label">Start URL <span class="required-star">*</span></label>
+              <input type="url" id="agentUrl" class="input-sm input-full"
+                     placeholder="https://app.example.com">
+            </div>
+            <div class="cred-row">
+              <div class="field-group">
+                <label class="field-label">Username <span class="field-hint">optional</span></label>
+                <input type="text" id="agentUsername" class="input-sm input-full" placeholder="admin">
+              </div>
+              <div class="field-group">
+                <label class="field-label">Password <span class="field-hint">optional</span></label>
+                <input type="password" id="agentPassword" class="input-sm input-full" placeholder="••••••">
+              </div>
+            </div>
+            <div class="field-group">
+              <label class="field-label">
+                Goal <span class="required-star">*</span>
+                <span class="field-hint">— what should the agent achieve?</span>
+              </label>
+              <textarea id="agentGoal" class="textarea-main" rows="5"
+                placeholder="Examples:&#10;Login with admin credentials and verify the dashboard loads&#10;&#10;Register a new user, then navigate to the profile page and update the display name&#10;&#10;Login → Create Order → Verify order appears in Order History"></textarea>
+            </div>
+            <div class="field-group">
+              <label class="field-label">
+                Test Data <span class="field-hint">— JSON key-value pairs (optional)</span>
+              </label>
+              <textarea id="agentTestData" class="textarea-main mono" rows="3"
+                placeholder='{"username": "admin", "password": "secret123", "email": "test@example.com"}'></textarea>
+            </div>
+            <div class="example-chips">
+              <span class="chip-label">Quick examples:</span>
+              <button class="chip" onclick="fillAgentExample('login')">Login Flow</button>
+              <button class="chip" onclick="fillAgentExample('register')">Register</button>
+              <button class="chip" onclick="fillAgentExample('ecommerce')">E-Commerce</button>
+            </div>
+          </div>
+
+          <!-- ── JSON MODE ──────────────────────────────────────────────── -->
+          <div id="mode-json" style="display:none">
+            <div class="field-group">
+              <label class="field-label">JSON Configuration</label>
+              <textarea id="jsonInput" class="textarea-main mono" rows="14"
+                placeholder='{&#10;  "start_url": "https://example.com",&#10;  "credentials": {"username": "admin", "password": "pass123"},&#10;  "pages": [&#10;    {&#10;      "name": "LoginPage",&#10;      "url_pattern": "/login",&#10;      "steps": ["enter username", "enter password", "click Login"]&#10;    }&#10;  ]&#10;}'></textarea>
+            </div>
+          </div>
+
+          <button class="btn-primary btn-full" onclick="parseInput()">
+            <span>Analyze Input</span> <span>→</span>
+          </button>
+        </div>
+
+        <!-- ── CONFIG PREVIEW CARD ───────────────────────────────────────── -->
+        <div class="card config-card" id="configCard" style="display:none">
+          <div class="card-header">
+            <span class="card-title">Configuration Preview</span>
+            <div class="card-header-actions">
+              <button class="btn-edit-cfg" id="editConfigBtn" style="display:none"
+                      onclick="toggleConfigEdit()">✎ Edit</button>
+              <span class="badge-success" id="configStatus">✓ Complete</span>
+            </div>
+          </div>
+
+          <!-- Read-only preview -->
+          <div id="configPreview"></div>
+
+          <!-- Inline edit form (hidden until Edit clicked) -->
+          <div id="configEditSection" style="display:none"></div>
+
+          <!-- Missing fields -->
+          <div id="missingFieldsSection" style="display:none">
+            <div class="alert-warning">
+              <strong>Missing required fields</strong>
+              <div id="missingList"></div>
+            </div>
+            <div id="missingForm"></div>
+            <button class="btn-secondary btn-full" onclick="fillMissing()">Update &amp; Validate</button>
+          </div>
+
+          <!-- Actions (session id + start button) -->
+          <div id="configActions" style="display:none">
+            <div class="session-id-row">
+              <label class="field-label">Session ID</label>
+              <input type="text" id="sessionIdInput" class="input-sm mono" placeholder="auto-generated">
+            </div>
+            <button class="btn-primary btn-full" onclick="startPipeline()">
+              🚀 Start Automation Pipeline
+            </button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- ── VIEW: SESSIONS ──────────────────────────────────────────────── -->
+    <div id="view-sessions" class="view">
+      <div class="view-header">
+        <h1 class="view-title">Sessions</h1>
+        <button class="btn-secondary" onclick="loadSessions();loadSavedFlows()">↺ Refresh</button>
+      </div>
+      <!-- Tab bar -->
+      <div class="sessions-tabs">
+        <button class="stab active" id="stab-history" onclick="showSessionsTab('history')">◈ Run History</button>
+        <button class="stab" id="stab-flows" onclick="showSessionsTab('flows')">⚡ Saved Flows</button>
+        <button class="stab" id="stab-templates" onclick="showSessionsTab('templates')">☆ Templates</button>
+      </div>
+      <div id="sessionsList" class="sessions-grid stab-panel active">
+        <div class="loading-state">Loading sessions...</div>
+      </div>
+      <div id="savedFlowsList" class="sessions-grid stab-panel">
+        <div class="loading-state">Loading saved flows...</div>
+      </div>
+      <div id="templatesList" class="sessions-grid stab-panel">
+        <div class="loading-state">Loading templates...</div>
+      </div>
+    </div>
+
+    <!-- ── VIEW: MONITOR ───────────────────────────────────────────────── -->
+    <div id="view-monitor" class="view">
+      <div class="view-header">
+        <h1 class="view-title">Live Monitor</h1>
+        <div class="monitor-controls">
+          <input type="text" id="monitorSessionId" class="input-sm mono" placeholder="Session ID">
+          <button class="btn-secondary" onclick="connectMonitor()">Connect</button>
+        </div>
+      </div>
+
+      <div class="monitor-layout" id="monitorLayout" style="display:none">
+        <div class="monitor-left">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Pipeline Progress</span>
+              <span class="live-badge">● LIVE</span>
+            </div>
+            <div id="pageProgressList"></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Agent Feed</span>
+              <button class="btn-xs" onclick="clearFeed()">Clear</button>
+            </div>
+            <div id="agentFeed" class="agent-feed"></div>
+          </div>
+        </div>
+        <div class="monitor-right">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Test Results</span></div>
+            <div id="testResultsPanel"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Session Stats</span></div>
+            <div id="sessionStatsPanel" class="stats-grid"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><span class="card-title">Actions</span></div>
+            <div class="actions-list" id="monitorActions">
+              <button class="btn-secondary btn-full" onclick="resumeSession()">⏩ Resume Session</button>
+              <button class="btn-secondary btn-full" onclick="exportSession()">⬇ Export ZIP</button>
+              <button class="btn-secondary btn-full" onclick="viewReport()">📊 View Report</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="monitorEmpty" class="empty-state">
+        <div class="empty-icon">◉</div>
+        <div class="empty-text">Enter a Session ID to connect to live updates</div>
+      </div>
+
+      <div id="downloadPanel" style="display:none;margin-top:1.25rem"></div>
+    </div>
+
+    <!-- ── VIEW: REPORTS ───────────────────────────────────────────────── -->
+    <div id="view-reports" class="view">
+      <div class="view-header">
+        <h1 class="view-title">Reports</h1>
+        <button class="btn-secondary" onclick="loadSessions()">↺ Refresh</button>
+      </div>
+      <div id="reportsList" class="sessions-grid">
+        <div class="loading-state">Loading reports...</div>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<!-- TOAST -->
+<div id="toast" class="toast"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
