@@ -1,0 +1,2411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AgentUI Studio — Visual Workflow Designer</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.29.0/dist/tabler-icons.min.css">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0F1117;--surface1:#161B27;--surface2:#1E2535;--surface3:#252D3D;
+  --border:#2A3347;--border2:#364055;
+  --text:#E8ECF4;--text2:#9BA5BB;--text3:#6B7A96;
+  --blue:#378ADD;--blue-bg:#1A2840;
+  --green:#1D9E75;--green-bg:#0D2B21;
+  --amber:#BA7517;--amber-bg:#2A1E06;
+  --red:#E24B4A;--red-bg:#2A1010;
+  --purple:#7F77DD;--purple-bg:#1A1840;
+  --orange:#D85A30;--orange-bg:#2A1208;
+  --teal:#1BB8A8;--teal-bg:#0A2220;
+  --radius:6px;--font:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono','Fira Code',monospace;
+}
+body{font-family:var(--font);background:var(--bg);color:var(--text);height:100vh;display:flex;flex-direction:column;overflow:hidden;font-size:13px}
+
+/* ── HEADER ── */
+#header{height:44px;background:var(--surface1);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 14px;gap:8px;flex-shrink:0;z-index:100}
+.logo{font-size:14px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:7px;margin-right:10px}
+.logo i{color:var(--blue);font-size:16px}
+.hdr-btn{font-size:12px;padding:4px 10px;border:1px solid var(--border);border-radius:var(--radius);cursor:pointer;color:var(--text2);background:transparent;display:flex;align-items:center;gap:4px;white-space:nowrap}
+.hdr-btn:hover{border-color:var(--border2);color:var(--text);background:var(--surface2)}
+.hdr-btn.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hdr-btn.primary:hover{background:#2a6db0}
+.hdr-btn.run{background:var(--green);color:#fff;border-color:var(--green)}
+.hdr-btn.run:hover{background:#157a5a}
+.wf-name{font-size:12px;color:var(--text2);padding:4px 10px;border:1px solid var(--border2);border-radius:var(--radius);background:var(--surface2);cursor:text;outline:none}
+.wf-name:focus{border-color:var(--blue)}
+.hdr-sep{width:1px;height:20px;background:var(--border);margin:0 4px}
+.status-badge{font-size:11px;padding:3px 9px;border-radius:20px;background:var(--green-bg);color:var(--green);border:1px solid var(--green);display:flex;align-items:center;gap:5px}
+.dot-live{width:6px;height:6px;border-radius:50%;background:var(--green);animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:0.3}}
+
+/* ── WORKSPACE ── */
+#workspace{flex:1;display:flex;overflow:hidden}
+
+/* ── PALETTE ── */
+#palette{width:210px;flex-shrink:0;background:var(--surface1);border-right:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.pal-search{padding:8px;border-bottom:1px solid var(--border)}
+.pal-search input{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:5px 8px;color:var(--text);font-size:12px}
+.pal-search input:focus{outline:none;border-color:var(--blue)}
+.pal-scroll{flex:1;overflow-y:auto}
+.pal-scroll::-webkit-scrollbar{width:4px}
+.pal-scroll::-webkit-scrollbar-track{background:transparent}
+.pal-scroll::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.cat-header{padding:8px 10px 4px;font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;font-weight:600;cursor:pointer;display:flex;align-items:center;justify-content:space-between}
+.cat-header:hover{color:var(--text2)}
+.cat-body{overflow:hidden;max-height:999px;transition:max-height .2s}
+.cat-body.collapsed{max-height:0}
+.pal-item{display:flex;align-items:center;gap:8px;padding:6px 10px;cursor:pointer;border-radius:6px;margin:1px 5px;transition:background .1s}
+.pal-item:hover{background:var(--surface2)}
+.pal-item:active{background:var(--surface3)}
+.pal-icon{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.pal-text{flex:1}
+.pal-name{font-size:12px;color:var(--text);font-weight:500}
+.pal-desc{font-size:10px;color:var(--text3)}
+.pal-add{font-size:13px;color:var(--text3);opacity:0;transition:opacity .15s}
+.pal-item:hover .pal-add{opacity:1}
+
+/* ── CANVAS ── */
+#canvas{flex:1;display:flex;flex-direction:column;overflow:hidden;background:var(--bg)}
+.page-tabs-bar{display:flex;align-items:center;padding:0 8px;background:var(--surface1);border-bottom:1px solid var(--border);height:38px;gap:2px;overflow-x:auto;flex-shrink:0}
+.page-tabs-bar::-webkit-scrollbar{height:0}
+.page-tab{padding:6px 12px;font-size:12px;color:var(--text2);cursor:pointer;border-radius:6px 6px 0 0;border:1px solid transparent;border-bottom:none;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.page-tab:hover{color:var(--text);background:var(--surface2)}
+.page-tab.active{color:var(--text);background:var(--bg);border-color:var(--border);border-bottom-color:var(--bg)}
+.page-tab.main-page i{color:var(--blue)}
+.page-tab-add{padding:4px 10px;font-size:12px;color:var(--text3);cursor:pointer;border-radius:var(--radius);white-space:nowrap;display:flex;align-items:center;gap:4px;margin-left:4px}
+.page-tab-add:hover{color:var(--text);background:var(--surface2)}
+.flow-overview{display:flex;align-items:center;gap:4px;padding:8px 16px;background:var(--surface1);border-bottom:1px solid var(--border);overflow-x:auto;flex-shrink:0}
+.flow-overview::-webkit-scrollbar{height:0}
+.fo-node{font-size:11px;padding:3px 10px;border:1px solid var(--border);border-radius:var(--radius);color:var(--text2);cursor:pointer;white-space:nowrap;display:flex;align-items:center;gap:4px;background:var(--surface2)}
+.fo-node:hover{border-color:var(--blue);color:var(--blue)}
+.fo-node.current{border-color:var(--blue);color:var(--blue);background:var(--blue-bg)}
+.fo-arrow{color:var(--text3);font-size:11px;flex-shrink:0}
+.designer{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:0}
+.designer::-webkit-scrollbar{width:6px}
+.designer::-webkit-scrollbar-track{background:transparent}
+.designer::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── STEPS ── */
+.step-wrapper{position:relative}
+.step-insert-btn{display:flex;justify-content:center;align-items:center;height:20px;cursor:pointer;opacity:0;transition:opacity .15s}
+.step-insert-btn:hover{opacity:1!important}
+.step-wrapper:hover + .step-wrapper .step-insert-btn,
+.step-insert-btn:hover{opacity:1}
+.step-insert-inner{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text3);padding:2px 10px;border-radius:20px;border:1px dashed var(--border)}
+.step-insert-inner:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-bg)}
+.step-connector{display:flex;justify-content:center;padding:0;position:relative;height:20px}
+.step-connector::before{content:'';position:absolute;left:50%;top:0;width:2px;height:100%;background:var(--border);transform:translateX(-50%)}
+.step-connector-arrow{position:absolute;bottom:0;left:50%;transform:translateX(-50%);color:var(--border2);font-size:10px}
+
+.step-card{background:var(--surface2);border:1px solid var(--border);border-radius:10px;cursor:pointer;transition:border-color .15s,background .15s;position:relative}
+.step-card:hover{border-color:var(--border2);background:var(--surface3)}
+.step-card.selected{border-color:var(--blue);background:var(--blue-bg)}
+.step-card.selected .step-header{background:transparent}
+.step-header{display:flex;align-items:center;gap:8px;padding:10px 12px;border-radius:10px}
+.step-num{width:20px;height:20px;border-radius:50%;background:var(--surface3);border:1px solid var(--border);font-size:10px;font-weight:600;display:flex;align-items:center;justify-content:center;color:var(--text3);flex-shrink:0}
+.step-card.selected .step-num{background:var(--blue-bg);border-color:var(--blue);color:var(--blue)}
+.step-icon-box{width:30px;height:30px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.step-info{flex:1;min-width:0}
+.step-title{font-size:13px;font-weight:500;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.step-sub{font-size:11px;color:var(--text3);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-family:var(--mono)}
+.step-badge{font-size:10px;padding:2px 7px;border-radius:10px;font-weight:500;flex-shrink:0;white-space:nowrap}
+.step-actions{display:flex;gap:3px;align-items:center;opacity:0;transition:opacity .15s;flex-shrink:0}
+.step-card:hover .step-actions,.step-card.selected .step-actions{opacity:1}
+.sa-btn{width:24px;height:24px;display:flex;align-items:center;justify-content:center;border-radius:5px;border:1px solid var(--border);background:transparent;cursor:pointer;color:var(--text3);font-size:12px}
+.sa-btn:hover{border-color:var(--border2);color:var(--text);background:var(--surface1)}
+.sa-btn.open-page{border-color:var(--blue);color:var(--blue);font-size:11px;width:auto;padding:0 7px;gap:3px}
+.sa-btn.open-page:hover{background:var(--blue-bg)}
+.sa-btn.del:hover{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+
+/* ── CONTAINERS (Loop, Branch) ── */
+.container-body{margin:0 10px 10px;border:1px dashed var(--border2);border-radius:8px;padding:8px;background:rgba(0,0,0,.2)}
+.container-label{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px;display:flex;align-items:center;gap:5px}
+.branch-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 10px 10px}
+.branch-col{border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.branch-col-header{padding:6px 10px;font-size:11px;font-weight:500;display:flex;align-items:center;gap:5px}
+.branch-col-body{padding:8px;min-height:60px;display:flex;flex-direction:column;gap:6px}
+.branch-add{font-size:11px;color:var(--text3);padding:4px 8px;border:1px dashed var(--border);border-radius:6px;cursor:pointer;text-align:center}
+.branch-add:hover{border-color:var(--blue);color:var(--blue)}
+.container-add-inside{display:flex;align-items:center;justify-content:center;gap:5px;font-size:11px;color:var(--text3);padding:5px;border:1px dashed var(--border);border-radius:6px;cursor:pointer;margin:4px 10px 10px}
+.container-add-inside:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-bg)}
+
+/* ── ADD STEP BAR ── */
+.add-step-bar{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px;margin-top:8px;border:1.5px dashed var(--border);border-radius:10px;cursor:pointer;color:var(--text3);font-size:12px}
+.add-step-bar:hover{border-color:var(--blue);color:var(--blue);background:var(--blue-bg)}
+
+/* ── PROPERTIES ── */
+#properties{width:250px;flex-shrink:0;background:var(--surface1);border-left:1px solid var(--border);display:flex;flex-direction:column;overflow:hidden}
+.pp-header{padding:10px 14px;border-bottom:1px solid var(--border);font-size:13px;font-weight:500;display:flex;align-items:center;gap:7px;flex-shrink:0}
+.pp-scroll{flex:1;overflow-y:auto}
+.pp-scroll::-webkit-scrollbar{width:4px}
+.pp-scroll::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.pp-section{padding:10px 12px;border-bottom:1px solid var(--border)}
+.pp-section-title{font-size:10px;font-weight:600;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:8px}
+.field-row{margin-bottom:8px}
+.field-label{font-size:11px;color:var(--text2);margin-bottom:3px;display:flex;align-items:center;justify-content:space-between}
+.field-hint{font-size:10px;color:var(--text3);margin-top:2px;line-height:1.3}
+.fld{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:5px 8px;color:var(--text);font-size:12px}
+.fld:focus{outline:none;border-color:var(--blue)}
+select.fld option{background:var(--surface2)}
+textarea.fld{height:56px;resize:vertical;font-family:var(--mono)}
+.pp-empty{padding:24px 14px;text-align:center;color:var(--text3);font-size:12px;line-height:1.6}
+.pp-empty i{font-size:28px;display:block;margin-bottom:8px;opacity:.4}
+
+/* ── VARIABLES TABLE ── */
+.var-table{width:100%;font-size:11px;border-collapse:collapse}
+.var-table th{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;padding:3px 4px;text-align:left;border-bottom:1px solid var(--border)}
+.var-table td{padding:4px;color:var(--text2);border-bottom:1px solid var(--border)}
+.var-table td:first-child{color:var(--green);font-family:var(--mono)}
+.var-type{font-size:10px;padding:1px 5px;border-radius:4px;background:var(--surface3);color:var(--text3)}
+.var-add-btn{font-size:11px;color:var(--text3);padding:4px 8px;border:1px dashed var(--border);border-radius:var(--radius);cursor:pointer;margin-top:6px;display:flex;align-items:center;justify-content:center;gap:4px}
+.var-add-btn:hover{border-color:var(--blue);color:var(--blue)}
+
+/* ── VARIABLE PAGE-GROUPS (Properties panel) ── */
+.var-pg-group{margin-top:8px}
+.var-pg-group--nested{margin-left:10px;margin-top:4px}
+.var-pg-hdr{display:flex;align-items:center;gap:5px;font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--text2);padding:4px 6px;background:var(--surface2);border-radius:4px;margin-bottom:4px;border-left:2px solid var(--blue)}
+.var-pg-hdr span{font-size:12px;line-height:1}
+.var-pg-app-hdr{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:var(--blue);padding:6px 0 2px;margin-top:8px}
+
+/* ── RUN DRAWER PAGE-GROUPS ── */
+.rdr-pg-group{margin-bottom:4px}
+.rdr-pg-group--nested{margin-left:12px}
+.rdr-pg-hdr{display:flex;align-items:center;gap:7px;padding:7px 10px;background:var(--surface2);border-radius:6px;margin-bottom:4px;border-left:3px solid var(--blue)}
+.rdr-pg-icon{font-size:14px;line-height:1;flex-shrink:0}
+.rdr-pg-name{font-size:12px;font-weight:600;color:var(--text)}
+.rdr-pg-step{font-size:10px;color:var(--text3);margin-left:auto;font-family:var(--mono)}
+.rdr-app-group{margin-bottom:8px}
+.rdr-app-hdr{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--blue);padding:4px 2px;margin-bottom:4px;display:flex;align-items:center;gap:6px}
+
+/* ── CONSOLE ── */
+#console{height:160px;border-top:1px solid var(--border);background:var(--surface1);display:flex;flex-direction:column;flex-shrink:0;transition:height .2s}
+#console.collapsed{height:32px}
+.console-header{height:32px;display:flex;align-items:center;padding:0 12px;gap:8px;border-bottom:1px solid var(--border);cursor:pointer;flex-shrink:0}
+.console-header:hover{background:var(--surface2)}
+.console-title{font-size:12px;font-weight:500;color:var(--text2)}
+.console-badge{font-size:10px;padding:1px 7px;border-radius:10px}
+.console-body{flex:1;overflow-y:auto;padding:6px 10px}
+.console-body::-webkit-scrollbar{width:4px}
+.console-body::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+.log-line{font-size:11px;padding:2px 0;display:flex;align-items:flex-start;gap:8px;font-family:var(--mono);line-height:1.4}
+.log-time{color:var(--text3);flex-shrink:0;width:72px}
+.log-tag{font-size:10px;padding:1px 5px;border-radius:3px;font-weight:600;flex-shrink:0;font-family:var(--font)}
+.log-msg{color:var(--text2);flex:1}
+
+/* ── NOTIFICATIONS ── */
+#notif{position:fixed;bottom:180px;left:50%;transform:translateX(-50%);background:var(--surface3);border:1px solid var(--border2);border-radius:8px;padding:8px 16px;font-size:12px;color:var(--text);display:flex;align-items:center;gap:6px;z-index:9999;opacity:0;transition:opacity .25s;pointer-events:none}
+#notif.show{opacity:1}
+
+/* ── SCROLLBARS ── */
+::-webkit-scrollbar{width:6px;height:6px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:3px}
+
+/* ── AI PROMPT PANEL ── */
+#ai-panel{position:fixed;top:44px;left:0;right:0;bottom:0;z-index:500;display:flex;flex-direction:column;pointer-events:none;opacity:0;transition:opacity .2s}
+#ai-panel.open{pointer-events:all;opacity:1}
+#ai-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(2px)}
+#ai-drawer{position:absolute;top:0;left:50%;transform:translateX(-50%);width:700px;max-width:96vw;background:var(--surface1);border:1px solid var(--border2);border-top:none;border-radius:0 0 16px 16px;padding:20px 24px;display:flex;flex-direction:column;gap:14px;max-height:calc(100vh - 100px);overflow-y:auto;box-shadow:0 20px 60px rgba(0,0,0,.5)}
+.ai-title{font-size:15px;font-weight:600;color:var(--text);display:flex;align-items:center;gap:8px}
+.ai-title i{color:var(--purple);font-size:18px}
+.ai-chips{display:flex;flex-wrap:wrap;gap:6px}
+.ai-chip{font-size:11px;padding:4px 10px;border:1px solid var(--border2);border-radius:20px;cursor:pointer;color:var(--text2);background:var(--surface2);white-space:nowrap;transition:all .15s}
+.ai-chip:hover{border-color:var(--purple);color:var(--purple);background:var(--purple-bg)}
+.ai-textarea{width:100%;background:var(--surface2);border:1px solid var(--border2);border-radius:8px;padding:12px;color:var(--text);font-size:13px;font-family:var(--font);resize:vertical;min-height:90px;outline:none;line-height:1.5}
+.ai-textarea:focus{border-color:var(--purple)}
+.ai-footer{display:flex;gap:8px;align-items:center}
+.ai-gen-btn{background:var(--purple);color:#fff;border:none;border-radius:8px;padding:9px 20px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .15s}
+.ai-gen-btn:hover{background:#6a62c0}
+.ai-gen-btn:disabled{opacity:.5;cursor:not-allowed}
+.ai-cancel-btn{background:transparent;border:1px solid var(--border);border-radius:8px;padding:8px 16px;color:var(--text2);font-size:13px;cursor:pointer}
+.ai-cancel-btn:hover{background:var(--surface2);color:var(--text)}
+.ai-refine-check{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text2);margin-left:auto;cursor:pointer}
+.ai-spinner{display:inline-block;width:14px;height:14px;border:2px solid rgba(255,255,255,.3);border-top-color:#fff;border-radius:50%;animation:spin .6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.ai-progress{font-size:12px;color:var(--text2);padding:6px 0;display:none}
+.ai-progress.show{display:block}
+.ai-progress-steps{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+.ai-exec-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.ai-exec-label{font-size:11px;color:var(--text3);white-space:nowrap;font-weight:500}
+.ai-exec-group{display:flex;border:1px solid var(--border2);border-radius:8px;overflow:hidden;flex-shrink:0}
+.exec-mode-btn{background:var(--surface2);border:none;border-right:1px solid var(--border2);padding:7px 15px;color:var(--text3);font-size:12px;cursor:pointer;display:flex;align-items:center;gap:5px;transition:background .15s,color .15s;font-family:var(--font);white-space:nowrap}
+.exec-mode-btn:last-child{border-right:none}
+.exec-mode-btn:hover{background:var(--surface3);color:var(--text)}
+.exec-mode-btn.active[data-mode="dom"]{background:var(--blue-bg);color:var(--blue);font-weight:600}
+.exec-mode-btn.active[data-mode="vision"]{background:var(--purple-bg);color:var(--purple);font-weight:600}
+.exec-mode-btn.active[data-mode="hybrid"]{background:var(--teal-bg);color:var(--teal);font-weight:600}
+.ai-exec-hint{font-size:10px;color:var(--text3);line-height:1.4;flex:1}
+.ai-error-panel{background:var(--red-bg);border:1px solid var(--red);border-radius:8px;padding:10px 14px;font-size:12px;display:none;flex-direction:column;gap:6px}
+.ai-error-panel.show{display:flex}
+.ai-error-title{color:var(--red);font-weight:600;display:flex;align-items:center;gap:6px}
+.ai-error-body{font-family:var(--mono);font-size:11px;color:var(--text2);background:var(--surface2);padding:8px 10px;border-radius:4px;white-space:pre-wrap;word-break:break-all;max-height:160px;overflow-y:auto}
+.ai-raw-snippet{font-family:var(--mono);font-size:10px;color:var(--text3);background:var(--surface3);padding:6px 10px;border-radius:4px;white-space:pre-wrap;word-break:break-all;max-height:120px;overflow-y:auto;margin-top:2px}
+.ai-raw-label{font-size:10px;color:var(--text3);margin-top:4px}
+.ai-prog-step{font-size:11px;padding:2px 8px;border-radius:4px;background:var(--surface3);color:var(--text3)}
+.ai-prog-step.done{background:var(--green-bg);color:var(--green)}
+.ai-prog-step.active{background:var(--blue-bg);color:var(--blue);animation:pulse 1s infinite}
+.ai-result-bar{background:var(--green-bg);border:1px solid var(--green);border-radius:8px;padding:10px 14px;font-size:12px;color:var(--green);display:none;align-items:center;gap:8px}
+.ai-result-bar.show{display:flex}
+
+/* ── UNDO/REDO buttons ── */
+.hdr-btn.undo-redo{padding:4px 8px;min-width:32px;justify-content:center}
+.hdr-btn.undo-redo:disabled{opacity:.35;cursor:not-allowed}
+
+/* ── RUN CONFIGURATION DRAWER ── */
+#run-drawer-overlay{position:fixed;inset:0;background:rgba(0,0,0,.65);backdrop-filter:blur(3px);z-index:600;display:none;align-items:flex-start;justify-content:center;padding-top:54px}
+#run-drawer-overlay.open{display:flex}
+#run-drawer{background:var(--surface1);border:1px solid var(--border2);border-radius:14px;width:580px;max-width:95vw;max-height:78vh;display:flex;flex-direction:column;box-shadow:0 24px 70px rgba(0,0,0,.55);overflow:hidden}
+.rdr-header{padding:14px 18px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:10px;flex-shrink:0}
+.rdr-title{font-size:14px;font-weight:600;color:var(--text);flex:1}
+.rdr-mode-btn{font-size:11px;color:var(--text3);cursor:pointer;padding:3px 9px;border:1px solid var(--border);border-radius:4px;background:transparent;white-space:nowrap}
+.rdr-mode-btn:hover{color:var(--blue);border-color:var(--blue);background:var(--blue-bg)}
+.rdr-body{flex:1;overflow-y:auto;padding:14px 18px;display:flex;flex-direction:column;gap:8px}
+.rdr-body::-webkit-scrollbar{width:4px}
+.rdr-section-label{font-size:10px;color:var(--text3);text-transform:uppercase;letter-spacing:.07em;margin-bottom:2px;font-weight:600}
+.rdr-var-row{display:flex;gap:8px;align-items:center;padding:5px 0;border-bottom:1px solid var(--border)}
+.rdr-var-name{width:140px;font-size:12px;font-family:var(--mono);color:var(--green);flex-shrink:0;overflow:hidden;text-overflow:ellipsis}
+.rdr-var-type{width:56px;font-size:10px;color:var(--text3);flex-shrink:0}
+.rdr-var-input{flex:1;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:5px 8px;color:var(--text);font-size:12px;font-family:var(--mono)}
+.rdr-var-input:focus{outline:none;border-color:var(--blue)}
+.rdr-json-area{width:100%;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);padding:10px;color:var(--text);font-size:12px;font-family:var(--mono);resize:vertical;min-height:100px;outline:none;line-height:1.5}
+.rdr-json-area:focus{border-color:var(--blue)}
+.rdr-footer{padding:12px 18px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-shrink:0}
+.rdr-run-btn{background:var(--green);color:#fff;border:none;border-radius:8px;padding:9px 22px;font-size:13px;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:7px;transition:background .15s}
+.rdr-run-btn:hover{background:#157a5a}
+.rdr-run-btn:disabled{opacity:.5;cursor:not-allowed}
+.rdr-cancel-btn{background:transparent;border:1px solid var(--border);border-radius:8px;padding:8px 16px;color:var(--text2);font-size:13px;cursor:pointer}
+.rdr-cancel-btn:hover{background:var(--surface2)}
+
+/* ── EXECUTION STATE INDICATORS ── */
+.fo-node.ex-running{border-color:var(--blue)!important;color:var(--blue)!important;background:var(--blue-bg)!important;animation:pulse 1.2s infinite}
+.fo-node.ex-done{border-color:var(--green)!important;color:var(--green)!important;background:var(--green-bg)!important}
+.fo-node.ex-error{border-color:var(--red)!important;color:var(--red)!important;background:var(--red-bg)!important}
+
+/* ── PAGE GOAL IN PROPERTIES ── */
+.page-goal-box{background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:12px;color:var(--text2);margin-bottom:8px;line-height:1.5}
+.page-goal-box strong{color:var(--text);display:block;margin-bottom:4px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--text3)}
+</style>
+</head>
+<body>
+
+<div id="header">
+  <div class="logo"><i class="ti ti-topology-star-ring"></i>AgentUI Studio</div>
+  <div class="hdr-sep"></div>
+  <input class="wf-name" id="wf-name-input" value="Nested Modal Extraction" spellcheck="false">
+  <div class="hdr-sep"></div>
+  <button class="hdr-btn" style="background:var(--purple);color:#fff;border-color:var(--purple)" onclick="openAIPanel()"><i class="ti ti-sparkles"></i>AI Generate</button>
+  <div class="hdr-sep"></div>
+  <button class="hdr-btn undo-redo" id="btn-undo" title="Undo (Ctrl+Z)" onclick="undo()" disabled><i class="ti ti-arrow-back-up"></i></button>
+  <button class="hdr-btn undo-redo" id="btn-redo" title="Redo (Ctrl+Y)" onclick="redo()" disabled><i class="ti ti-arrow-forward-up"></i></button>
+  <div class="hdr-sep"></div>
+  <button class="hdr-btn" onclick="saveWorkflow()"><i class="ti ti-device-floppy"></i>Save</button>
+  <button class="hdr-btn" onclick="exportWorkflow()"><i class="ti ti-download"></i>Export</button>
+  <button class="hdr-btn" onclick="showImport()"><i class="ti ti-upload"></i>Import</button>
+  <div class="hdr-sep"></div>
+  <button class="hdr-btn" onclick="testRun()"><i class="ti ti-bug"></i>Debug</button>
+  <button class="hdr-btn run" id="run-btn" onclick="runWorkflow()"><i class="ti ti-player-play"></i>Run</button>
+  <div style="margin-left:auto;display:flex;align-items:center;gap:8px">
+    <div class="status-badge" id="status-badge"><div class="dot-live"></div><span id="status-text">Ready</span></div>
+    <button class="hdr-btn" onclick="toggleTheme()" title="Toggle theme"><i class="ti ti-sun" id="theme-icon"></i></button>
+    <button class="hdr-btn" onclick="window.open('../index.html')"><i class="ti ti-layout-dashboard"></i>Dashboard</button>
+  </div>
+</div>
+
+<div id="workspace">
+  <aside id="palette">
+    <div style="padding:7px 10px;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border);background:var(--surface2);line-height:1.55">
+      <span style="color:var(--purple);font-weight:600">Agentic Mode</span> — Use <strong style="color:var(--text)">AI Generate</strong> to build workflows. Each <em>Invoke Page</em> step carries a NL Goal for full autonomous execution.
+    </div>
+    <div class="pal-search"><input id="pal-search" placeholder="Search activities…" oninput="filterPalette(this.value)"></div>
+    <div class="pal-scroll" id="pal-scroll"></div>
+  </aside>
+  <main id="canvas">
+    <div class="page-tabs-bar" id="page-tabs-bar"></div>
+    <div class="flow-overview" id="flow-overview"></div>
+    <div class="designer" id="designer"></div>
+  </main>
+  <aside id="properties">
+    <div class="pp-header" id="pp-header"><i class="ti ti-settings" style="color:var(--text3)"></i><span>Properties</span></div>
+    <div class="pp-scroll" id="pp-scroll"><div class="pp-empty"><i class="ti ti-hand-click"></i>Click a step to configure it</div></div>
+  </aside>
+</div>
+
+<div id="console">
+  <div class="console-header" onclick="toggleConsole()">
+    <i class="ti ti-terminal" style="font-size:13px;color:var(--text3)"></i>
+    <span class="console-title">Console</span>
+    <span class="console-badge" id="console-badge" style="background:var(--green-bg);color:var(--green)">Ready</span>
+    <span style="margin-left:auto;font-size:12px;color:var(--text3)" id="console-chevron"><i class="ti ti-chevron-down"></i></span>
+  </div>
+  <div class="console-body" id="console-body"></div>
+</div>
+
+<!-- ═══ AI PROMPT PANEL ═══ -->
+<div id="ai-panel">
+  <div id="ai-backdrop" onclick="closeAIPanel()"></div>
+  <div id="ai-drawer">
+    <div class="ai-title"><i class="ti ti-sparkles"></i>AI Workflow Generator <span style="font-size:11px;font-weight:400;color:var(--text3);margin-left:8px">Describe your automation in plain English</span><span id="ai-provider-badge" style="margin-left:auto;font-size:10px;padding:2px 9px;border-radius:12px;background:var(--surface3);color:var(--text3)">LLM: detecting…</span></div>
+    <div>
+      <div style="font-size:11px;color:var(--text3);margin-bottom:6px">Quick examples — click to use:</div>
+      <div class="ai-chips" id="ai-chips"></div>
+    </div>
+    <textarea class="ai-textarea" id="ai-prompt-input" placeholder="Example: Go to company portal, click Reports menu, open the invoice list overlay, search for vendor ABC, click the first matching row, then go through each line item (3-4 rows dynamically), collect item name, quantity, price, and save everything to Excel with a summary sheet..."></textarea>
+    <div class="ai-exec-row">
+      <div class="ai-exec-label">Execution Mode:</div>
+      <div class="ai-exec-group">
+        <button class="exec-mode-btn active" data-mode="dom" onclick="setExecMode('dom')"><i class="ti ti-layout"></i> DOM</button>
+        <button class="exec-mode-btn" data-mode="vision" onclick="setExecMode('vision')"><i class="ti ti-eye"></i> Vision AI</button>
+        <button class="exec-mode-btn" data-mode="hybrid" onclick="setExecMode('hybrid')"><i class="ti ti-bolt"></i> Hybrid</button>
+      </div>
+      <div id="ai-exec-hint" class="ai-exec-hint">CSS selectors — fast, precise, reads HTML DOM directly</div>
+    </div>
+    <div class="ai-progress" id="ai-progress">
+      <div style="color:var(--text2);margin-bottom:4px" id="ai-progress-msg">Generating workflow...</div>
+      <div class="ai-progress-steps" id="ai-progress-steps"></div>
+    </div>
+    <div class="ai-result-bar" id="ai-result-bar">
+      <i class="ti ti-circle-check" style="font-size:16px"></i>
+      <span id="ai-result-msg">Workflow generated successfully!</span>
+      <button style="margin-left:auto;background:var(--green);color:#fff;border:none;border-radius:6px;padding:5px 12px;font-size:12px;cursor:pointer" onclick="closeAIPanel()">Apply & Close</button>
+    </div>
+    <div class="ai-error-panel" id="ai-error-panel">
+      <div class="ai-error-title"><i class="ti ti-alert-triangle"></i>Generation Failed</div>
+      <div class="ai-error-body" id="ai-error-body"></div>
+      <div class="ai-raw-label">LLM raw response snippet:</div>
+      <div class="ai-raw-snippet" id="ai-raw-snippet">(none)</div>
+    </div>
+    <div class="ai-footer">
+      <button class="ai-gen-btn" id="ai-gen-btn" onclick="generateWorkflow()"><i class="ti ti-sparkles"></i>Generate Workflow</button>
+      <button class="ai-cancel-btn" onclick="closeAIPanel()">Cancel</button>
+      <label class="ai-refine-check" title="Refine the current workflow instead of replacing it">
+        <input type="checkbox" id="ai-refine-mode"> Refine existing
+      </label>
+    </div>
+    <div style="font-size:11px;color:var(--text3);border-top:1px solid var(--border);padding-top:10px;line-height:1.7">
+      <strong style="color:var(--text2)">How generation works:</strong>
+      3-pass LLM pipeline: <em>Generate → Verify completeness → Refine gaps</em>. Each page gets a <code style="background:var(--surface3);padding:1px 4px;border-radius:3px">goal</code> field (NL description) + full visual steps.
+      <br><strong style="color:var(--text2)">How execution works:</strong>
+      Each page's NL goal runs as one autonomous agent task (LangGraph orchestrator with 7-layer element detection, self-healing, HITL). Pages chain sequentially; child pages called via <em>Invoke Page</em> steps. Variables flow between pages automatically.
+      <br><strong>Backend:</strong> <code style="background:var(--surface3);padding:1px 5px;border-radius:3px">uv run uvicorn api.main:app --reload --port 8000</code>
+    </div>
+  </div>
+</div>
+
+<div id="notif"></div>
+
+<!-- ═══ RUN CONFIGURATION DRAWER ═══ -->
+<div id="run-drawer-overlay">
+  <div id="run-drawer">
+    <div class="rdr-header">
+      <i class="ti ti-player-play" style="color:var(--green);font-size:16px"></i>
+      <div class="rdr-title">Run: <span id="rdr-wf-name" style="color:var(--blue)">Workflow</span></div>
+      <button class="rdr-mode-btn" id="rdr-mode-btn" onclick="toggleRunJsonMode()"><i class="ti ti-code"></i> JSON mode</button>
+      <button style="background:transparent;border:none;cursor:pointer;color:var(--text3);font-size:18px;padding:2px 4px;margin-left:2px" onclick="closeRunDrawer()"><i class="ti ti-x"></i></button>
+    </div>
+    <div class="rdr-body" id="rdr-body"></div>
+    <div class="rdr-footer">
+      <button class="rdr-run-btn" id="rdr-execute-btn" onclick="executeWorkflow()">
+        <i class="ti ti-player-play"></i>Execute Workflow
+      </button>
+      <button class="rdr-cancel-btn" onclick="closeRunDrawer()">Cancel</button>
+      <span style="margin-left:auto;font-size:11px;color:var(--text3)" id="rdr-stats"></span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════
+// STEP TYPE REGISTRY
+// ═══════════════════════════════════════════════════════════════
+const T = {
+  trigger_manual:   {icon:'ti-player-play',  c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Manual Start',       cat:'Triggers',     sub:'Manually triggered'},
+  trigger_email:    {icon:'ti-mail',         c:'#BA7517', bg:'var(--amber-bg)',  lbl:'Email Trigger',      cat:'Triggers',     sub:'IMAP IDLE / M365'},
+  trigger_schedule: {icon:'ti-clock',        c:'#378ADD', bg:'var(--blue-bg)',   lbl:'Schedule',           cat:'Triggers',     sub:'Cron expression'},
+  trigger_webhook:  {icon:'ti-webhook',      c:'#7F77DD', bg:'var(--purple-bg)', lbl:'Webhook',            cat:'Triggers',     sub:'HTTP POST'},
+  trigger_file:     {icon:'ti-file-signal',  c:'#BA7517', bg:'var(--amber-bg)',  lbl:'File Watch',         cat:'Triggers',     sub:'Folder monitor'},
+  navigate:         {icon:'ti-world',        c:'#378ADD', bg:'var(--blue-bg)',   lbl:'Navigate',           cat:'Browser',      sub:'Go to URL'},
+  click:            {icon:'ti-click',        c:'#D85A30', bg:'var(--orange-bg)', lbl:'Click',              cat:'Browser',      sub:'Click element'},
+  type_text:        {icon:'ti-keyboard',     c:'#D85A30', bg:'var(--orange-bg)', lbl:'Type Text',          cat:'Browser',      sub:'Type into field'},
+  select_option:    {icon:'ti-list-check',   c:'#D85A30', bg:'var(--orange-bg)', lbl:'Select Option',      cat:'Browser',      sub:'Dropdown/listbox'},
+  scroll:           {icon:'ti-arrows-move',  c:'#378ADD', bg:'var(--blue-bg)',   lbl:'Scroll',             cat:'Browser',      sub:'Scroll container'},
+  wait_element:     {icon:'ti-eye',          c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Wait for Element',   cat:'Browser',      sub:'Waits until visible'},
+  wait_overlay:     {icon:'ti-layout-2',     c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Wait for Overlay',   cat:'Browser',      sub:'Modal / dialog'},
+  hover:            {icon:'ti-pointer',      c:'#D85A30', bg:'var(--orange-bg)', lbl:'Hover',              cat:'Browser',      sub:'Mouse over element'},
+  close_overlay:    {icon:'ti-x',            c:'#6B7A96', bg:'var(--surface3)',  lbl:'Close Overlay',      cat:'Browser',      sub:'Dismiss modal'},
+  screenshot:       {icon:'ti-camera',       c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Screenshot',         cat:'Browser',      sub:'Capture page'},
+  get_text:         {icon:'ti-text-size',    c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Get Text',           cat:'Extract',      sub:'Read element text'},
+  get_attribute:    {icon:'ti-code',         c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Get Attribute',      cat:'Extract',      sub:'Read HTML attribute'},
+  get_table:        {icon:'ti-table',        c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Get Table Data',     cat:'Extract',      sub:'Extract table rows'},
+  count_elements:   {icon:'ti-list-numbers', c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Count Elements',     cat:'Extract',      sub:'Count matching nodes'},
+  extract_llm:      {icon:'ti-brain',        c:'#7F77DD', bg:'var(--purple-bg)', lbl:'AI Extract Fields',  cat:'Extract',      sub:'LLM field extraction'},
+  if_branch:        {icon:'ti-arrows-split', c:'#7F77DD', bg:'var(--purple-bg)', lbl:'If / Branch',        cat:'Logic',        sub:'Condition routing',  container:true, branch:true},
+  loop_for_each:    {icon:'ti-repeat',       c:'#7F77DD', bg:'var(--purple-bg)', lbl:'For Each',           cat:'Logic',        sub:'Loop over collection',container:true},
+  loop_count:       {icon:'ti-refresh',      c:'#7F77DD', bg:'var(--purple-bg)', lbl:'Loop N Times',       cat:'Logic',        sub:'Repeat N iterations', container:true},
+  try_catch:        {icon:'ti-shield',       c:'#E24B4A', bg:'var(--red-bg)',    lbl:'Try / Catch',        cat:'Logic',        sub:'Error handling',      container:true},
+  invoke_workflow:  {icon:'ti-arrow-right-circle', c:'#378ADD', bg:'var(--blue-bg)', lbl:'Invoke Page',   cat:'Logic',        sub:'Call sub-workflow'},
+  set_variable:     {icon:'ti-variable',     c:'#1BB8A8', bg:'var(--teal-bg)',   lbl:'Set Variable',       cat:'Data',         sub:'Assign value'},
+  append_list:      {icon:'ti-list-plus',    c:'#1BB8A8', bg:'var(--teal-bg)',   lbl:'Append to List',     cat:'Data',         sub:'Add item to list'},
+  excel_read:       {icon:'ti-table-export', c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Read Excel',         cat:'Data',         sub:'Import spreadsheet'},
+  excel_write:      {icon:'ti-table-import', c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Write to Excel',     cat:'Data',         sub:'Export data to sheet'},
+  excel_save:       {icon:'ti-device-floppy',c:'#1D9E75', bg:'var(--green-bg)',  lbl:'Save Excel',         cat:'Data',         sub:'Save .xlsx file'},
+  db_query:         {icon:'ti-database',     c:'#D4537E', bg:'#2A0E1A',          lbl:'Database Query',     cat:'Data',         sub:'SQL / NoSQL'},
+  api_call:         {icon:'ti-api',          c:'#378ADD', bg:'var(--blue-bg)',   lbl:'API Call',           cat:'Integration',  sub:'REST / GraphQL'},
+  send_email:       {icon:'ti-send',         c:'#BA7517', bg:'var(--amber-bg)',  lbl:'Send Email',         cat:'Integration',  sub:'SMTP / M365'},
+  sap_action:       {icon:'ti-building',     c:'#BA7517', bg:'var(--amber-bg)',  lbl:'SAP Action',         cat:'Integration',  sub:'Transaction / BAPI'},
+  hitl_review:      {icon:'ti-user-question',c:'#E24B4A', bg:'var(--red-bg)',    lbl:'HITL Review',        cat:'Control',      sub:'Human checkpoint'},
+  log_message:      {icon:'ti-terminal',     c:'#6B7A96', bg:'var(--surface3)',  lbl:'Log Message',        cat:'Control',      sub:'Write to console'},
+  end_workflow:     {icon:'ti-flag',         c:'#1D9E75', bg:'var(--green-bg)',  lbl:'End / Return',       cat:'Control',      sub:'Complete workflow'},
+};
+
+// ═══════════════════════════════════════════════════════════════
+// INITIAL WORKFLOW — Nested Modal Use Case
+// ═══════════════════════════════════════════════════════════════
+let WF = {
+  name: "Nested Modal Extraction",
+  pages: {
+    main: {
+      id:'main', name:'Main', isMain:true,
+      steps:[
+        {id:'m1',type:'trigger_manual',name:'Start Workflow',config:{}},
+        {id:'m2',type:'invoke_workflow',name:'Step 1 — Navigate & Open Overlays',config:{target_page:'navigate',in_args:'site_url, search_term',out_args:''}},
+        {id:'m3',type:'invoke_workflow',name:'Step 2 — Search + Select Row',config:{target_page:'overlay1',in_args:'search_term',out_args:'selected_row'}},
+        {id:'m4',type:'invoke_workflow',name:'Step 3 — Extract Dynamic Rows',config:{target_page:'overlay2',in_args:'selected_row',out_args:'collected_data, row_count'}},
+        {id:'m5',type:'invoke_workflow',name:'Step 4 — Export to Excel',config:{target_page:'excel_export',in_args:'collected_data',out_args:'excel_path'}},
+        {id:'m6',type:'end_workflow',name:'Complete — Return excel_path',config:{return_vars:'excel_path'}},
+      ]
+    },
+    navigate: {
+      id:'navigate', name:'Navigate & Login',
+      steps:[
+        {id:'n1',type:'navigate',name:'Open Target Site',config:{url:'{site_url}',wait_for:'networkidle'}},
+        {id:'n2',type:'wait_element',name:'Wait for Page Ready',config:{selector:'body',timeout:'8000',state:'visible'}},
+        {id:'n3',type:'click',name:'Click Menu Trigger',config:{selector:'nav a.menu-trigger',timeout:'10000'}},
+        {id:'n4',type:'wait_element',name:'Wait for Dropdown Menu',config:{selector:'div.dropdown-menu, ul.menu-dropdown',timeout:'5000',state:'visible'}},
+        {id:'n5',type:'click',name:'Click Action Item',config:{selector:'li.action-item',timeout:'5000'}},
+        {id:'n6',type:'wait_overlay',name:'Wait for Overlay 1',config:{selector:"div.modal, div[role='dialog']",timeout:'10000'}},
+        {id:'n7',type:'screenshot',name:'Screenshot — Overlay 1 Opened',config:{path:'./output/screenshots/step_overlay1.png',full_page:'false'}},
+      ]
+    },
+    overlay1: {
+      id:'overlay1', name:'Overlay 1: Search',
+      steps:[
+        {id:'o1a',type:'scroll',name:'Scroll Down Inside Overlay',config:{container:"div[role='dialog']",direction:'down',amount:'50%'}},
+        {id:'o1b',type:'wait_element',name:'Wait for Search Box',config:{selector:"input[placeholder*='Search'], input[placeholder*='search']",timeout:'8000',state:'visible'}},
+        {id:'o1c',type:'type_text',name:'Enter Search Term',config:{selector:"input[placeholder*='Search']",text:'{search_term}',clear_first:'true'}},
+        {id:'o1d',type:'wait_element',name:'Wait for Results Table',config:{selector:'table.results tbody tr, div.result-row',timeout:'8000',state:'visible'}},
+        {id:'o1e',type:'count_elements',name:'Count Results → total_rows',config:{selector:'table.results tbody tr',variable:'total_rows'}},
+        {id:'o1f',type:'click',name:'Click First Matching Row',config:{selector:'table.results tbody tr:first-child',timeout:'5000'}},
+        {id:'o1g',type:'get_text',name:'Capture Selected Row ID → selected_row',config:{selector:'tr.selected td.id-col, tr.active td:first-child',variable:'selected_row',trim:'true'}},
+        {id:'o1h',type:'screenshot',name:'Screenshot — Row Selected',config:{path:'./output/screenshots/step_row_selected.png',full_page:'false'}},
+      ]
+    },
+    overlay2: {
+      id:'overlay2', name:'Overlay 2: Dynamic Rows',
+      steps:[
+        {id:'o2a',type:'wait_overlay',name:'Wait for Overlay 2',config:{selector:"div.detail-modal, div.overlay-2, div[role='dialog']:last-of-type",timeout:'10000'}},
+        {id:'o2b',type:'scroll',name:'Scroll to Load All Rows',config:{container:'div.detail-modal',direction:'down',amount:'100%'}},
+        {id:'o2c',type:'wait_element',name:'Wait for Dynamic Rows (3–4)',config:{selector:'div.item-row, tr.detail-row',timeout:'5000',state:'visible'}},
+        {id:'o2d',type:'count_elements',name:'Count Rows → row_count  (expects 3–4)',config:{selector:'div.item-row, tr.detail-row',variable:'row_count'}},
+        {id:'o2e',type:'loop_for_each',name:'For Each Row (1 to row_count)',
+          config:{collection:'{row_count}',item_var:'current_row',index_var:'row_idx'},
+          children:[
+            {id:'o2e1',type:'get_text',name:'Extract: Column 1 → field_1',config:{selector:'div.item-row:nth-child({row_idx}) .col-1',variable:'field_1',trim:'true'}},
+            {id:'o2e2',type:'get_text',name:'Extract: Column 2 → field_2',config:{selector:'div.item-row:nth-child({row_idx}) .col-2',variable:'field_2',trim:'true'}},
+            {id:'o2e3',type:'get_text',name:'Extract: Amount → amount',config:{selector:'div.item-row:nth-child({row_idx}) .amount',variable:'amount',trim:'true'}},
+            {id:'o2e4',type:'get_text',name:'Extract: Status → status',config:{selector:'div.item-row:nth-child({row_idx}) .status',variable:'status',trim:'true'}},
+            {id:'o2e5',type:'set_variable',name:'Build row_obj from extracted fields',config:{name:'row_obj',value:'{field_1, field_2, amount, status, row_idx}',type:'Object'}},
+            {id:'o2e6',type:'append_list',name:'Append row_obj → collected_data',config:{list_var:'collected_data',item:'{row_obj}'}},
+          ]
+        },
+        {id:'o2f',type:'screenshot',name:'Screenshot — All Rows Collected',config:{path:'./output/screenshots/step_rows_done.png',full_page:'false'}},
+        {id:'o2g',type:'close_overlay',name:'Close Overlay 2',config:{selector:"button.close, [aria-label='Close']",method:'click_or_escape'}},
+        {id:'o2h',type:'close_overlay',name:'Close Overlay 1',config:{selector:"button.close, [aria-label='Close']",method:'click_or_escape'}},
+      ]
+    },
+    excel_export: {
+      id:'excel_export', name:'Excel Export',
+      steps:[
+        {id:'e1',type:'excel_write',name:'Write All Rows to Sheet',config:{path:'{excel_path}',sheet:'Extracted Data',data_var:'collected_data',start_row:'2'}},
+        {id:'e2',type:'excel_save',name:'Save Excel File',config:{path:'{excel_path}'}},
+        {id:'e3',type:'send_email',name:'Email Report (optional)',config:{to:'{notify_email}',subject:'Extraction Complete — {row_count} rows',body:'Excel report attached.',attachments:'{excel_path}'}},
+        {id:'e4',type:'end_workflow',name:'Return excel_path to Main',config:{return_vars:'excel_path'}},
+      ]
+    }
+  },
+  variables: [
+    {name:'site_url',     type:'String',  value:'https://abc.com',                  scope:'Global'},
+    {name:'search_term',  type:'String',  value:'PROJECT-001',                       scope:'Input'},
+    {name:'selected_row', type:'String',  value:'',                                  scope:'Output'},
+    {name:'total_rows',   type:'Integer', value:'0',                                 scope:'Local'},
+    {name:'row_count',    type:'Integer', value:'0',                                 scope:'Output'},
+    {name:'row_idx',      type:'Integer', value:'0',                                 scope:'Loop'},
+    {name:'row_obj',      type:'Object',  value:'{}',                                scope:'Loop'},
+    {name:'collected_data',type:'List',   value:'[]',                                scope:'Output'},
+    {name:'excel_path',   type:'String',  value:'./output/extracted_{date}.xlsx',    scope:'Global'},
+    {name:'notify_email', type:'String',  value:'',                                  scope:'Global'},
+  ]
+};
+
+// ═══════════════════════════════════════════════════════════════
+// STATE
+// ═══════════════════════════════════════════════════════════════
+let S = {
+  currentPage: 'main',
+  selectedStep: null,
+  consoleClosed: false,
+  stepCounter: 1000,
+  runLog: [],
+};
+
+// ═══════════════════════════════════════════════════════════════
+// HELPERS
+// ═══════════════════════════════════════════════════════════════
+function uid() { return 'step_' + (++S.stepCounter); }
+
+function getStepPreview(step) {
+  const cfg = step.config || {};
+  if (step.type === 'navigate')       return cfg.url || '—';
+  if (step.type === 'click')          return cfg.selector || '—';
+  if (step.type === 'type_text')      return (cfg.selector||'') + (cfg.text ? ' → "'+cfg.text+'"' : '');
+  if (step.type === 'get_text')       return (cfg.selector||'') + (cfg.variable ? ' → $'+cfg.variable : '');
+  if (step.type === 'count_elements') return (cfg.selector||'') + (cfg.variable ? ' → $'+cfg.variable : '');
+  if (step.type === 'set_variable')   return '$'+(cfg.name||'') + ' = ' + (cfg.value||'');
+  if (step.type === 'append_list')    return '$'+(cfg.list_var||'') + '.push('+(cfg.item||'')+')';
+  if (step.type === 'invoke_workflow') {
+    if (cfg.goal) return cfg.goal.slice(0,80) + (cfg.goal.length>80?'…':'');
+    return 'Page: ' + (WF.pages[cfg.target_page]?.name || cfg.target_page || '—');
+  }
+  if (step.type === 'loop_for_each')  return 'each item in ' + (cfg.collection || '—') + ' as $'+(cfg.item_var||'item');
+  if (step.type === 'loop_count')     return 'repeat ' + (cfg.count||'N') + ' times';
+  if (step.type === 'if_branch')      return 'if: ' + (cfg.condition || '—');
+  if (step.type === 'wait_element')   return cfg.selector || '—';
+  if (step.type === 'wait_overlay')   return cfg.selector || '—';
+  if (step.type === 'scroll')         return (cfg.container||'page') + ' ↓ ' + (cfg.amount||'50%');
+  if (step.type === 'send_email')     return 'to: ' + (cfg.to || '—');
+  if (step.type === 'excel_write')    return (cfg.path||'—') + ' sheet: ' + (cfg.sheet||'Sheet1');
+  if (step.type === 'excel_save')     return cfg.path || '—';
+  if (step.type === 'api_call')       return (cfg.method||'GET') + ' ' + (cfg.url||'—');
+  if (step.type === 'end_workflow')   return 'returns: ' + (cfg.return_vars || 'void');
+  if (step.type === 'log_message')    return cfg.message || '—';
+  if (step.type === 'screenshot')     return cfg.path || '—';
+  if (step.type === 'close_overlay')  return cfg.selector || '—';
+  if (step.type === 'db_query')       return (cfg.query||'').substring(0,40) || '—';
+  if (step.type === 'sap_action')     return cfg.transaction || '—';
+  if (step.type === 'hitl_review')    return cfg.prompt || 'Awaiting human decision';
+  if (step.type === 'trigger_email')  return cfg.email || 'IMAP monitor';
+  if (step.type === 'trigger_schedule') return cfg.cron || '0 9 * * 1-5';
+  return '';
+}
+
+function findStep(stepId, steps) {
+  for (const s of steps) {
+    if (s.id === stepId) return s;
+    if (s.children) { const f = findStep(stepId, s.children); if (f) return f; }
+    if (s.yes_steps) { const f = findStep(stepId, s.yes_steps); if (f) return f; }
+    if (s.no_steps)  { const f = findStep(stepId, s.no_steps);  if (f) return f; }
+  }
+  return null;
+}
+
+function currentPageSteps() { return WF.pages[S.currentPage].steps; }
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER PALETTE
+// ═══════════════════════════════════════════════════════════════
+// Browser and Extract are generated by LLM/agents automatically — not shown in palette
+const PAL_ORDER = ['Triggers','Logic','Data','Integration','Control'];
+const _catOpen = {};
+PAL_ORDER.forEach(c => _catOpen[c] = true);
+
+function renderPalette(filter='') {
+  const cats = {};
+  PAL_ORDER.forEach(c => cats[c] = []);
+  Object.entries(T).forEach(([key, t]) => { if (cats[t.cat]) cats[t.cat].push({key, ...t}); });
+  let html = '';
+  PAL_ORDER.forEach(cat => {
+    const items = cats[cat].filter(i => !filter || i.lbl.toLowerCase().includes(filter.toLowerCase()) || i.sub.toLowerCase().includes(filter.toLowerCase()));
+    if (!items.length) return;
+    html += `<div class="cat-header" onclick="toggleCat('${cat}')"><span>${cat}</span><i class="ti ${_catOpen[cat]?'ti-chevron-down':'ti-chevron-right'}" style="font-size:11px"></i></div>`;
+    html += `<div class="cat-body ${_catOpen[cat]?'':'collapsed'}" id="cat-${cat}">`;
+    items.forEach(item => {
+      html += `<div class="pal-item" onclick="addStepFromPalette('${item.key}')" title="${item.sub}">
+        <div class="pal-icon" style="background:${item.bg};color:${item.c}"><i class="ti ${item.icon}"></i></div>
+        <div class="pal-text"><div class="pal-name">${item.lbl}</div><div class="pal-desc">${item.sub}</div></div>
+        <i class="ti ti-plus pal-add"></i>
+      </div>`;
+    });
+    html += `</div>`;
+  });
+  document.getElementById('pal-scroll').innerHTML = html;
+}
+
+function toggleCat(cat) { _catOpen[cat] = !_catOpen[cat]; renderPalette(document.getElementById('pal-search').value); }
+function filterPalette(val) { renderPalette(val); }
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER PAGE TABS + OVERVIEW
+// ═══════════════════════════════════════════════════════════════
+function renderPageTabs() {
+  let html = '';
+  Object.values(WF.pages).forEach(p => {
+    const active = p.id === S.currentPage;
+    html += `<div class="page-tab ${active?'active':''} ${p.isMain?'main-page':''}" onclick="switchPage('${p.id}')">
+      <i class="ti ${p.isMain?'ti-home':'ti-file-code'}" style="font-size:12px"></i>${p.name}
+      ${!p.isMain ? `<i class="ti ti-x" style="font-size:11px;margin-left:2px;color:var(--text3)" onclick="deletePage('${p.id}',event)"></i>` : ''}
+    </div>`;
+  });
+  html += `<div class="page-tab-add" onclick="addPage()"><i class="ti ti-plus"></i>New Page</div>`;
+  document.getElementById('page-tabs-bar').innerHTML = html;
+}
+
+function renderFlowOverview() {
+  const pages = Object.values(WF.pages);
+  let html = `<span style="font-size:11px;color:var(--text3);margin-right:4px;flex-shrink:0">Flow:</span>`;
+  pages.forEach((p,i) => {
+    html += `<div class="fo-node ${p.id===S.currentPage?'current':''}" onclick="switchPage('${p.id}')">
+      <i class="ti ${p.isMain?'ti-home':'ti-file-code'}" style="font-size:11px"></i>${p.name}
+    </div>`;
+    html += `<span class="fo-arrow"><i class="ti ti-arrow-right"></i></span>`;
+  });
+  html += `<div class="fo-node" onclick="addPageToChain()" style="border-style:dashed;gap:3px"><i class="ti ti-plus" style="font-size:11px"></i>Add Page</div>`;
+  document.getElementById('flow-overview').innerHTML = html;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER STEPS
+// ═══════════════════════════════════════════════════════════════
+let _stepNum = 0;
+
+function renderStepCard(step, depth, parentId, parentType) {
+  const t = T[step.type] || T['log_message'];
+  const sel = S.selectedStep === step.id;
+  const num = ++_stepNum;
+  const isInvoke = step.type === 'invoke_workflow';
+  const isContainer = t.container;
+  const isBranch = t.branch;
+
+  let actionsHtml = '';
+  if (depth === 0) {
+    actionsHtml += `<button class="sa-btn" title="Move Up" onclick="moveStep('${step.id}',-1,event)"><i class="ti ti-arrow-up"></i></button>`;
+    actionsHtml += `<button class="sa-btn" title="Move Down" onclick="moveStep('${step.id}',1,event)"><i class="ti ti-arrow-down"></i></button>`;
+  }
+  if (isInvoke && step.config.target_page) {
+    actionsHtml += `<button class="sa-btn open-page" onclick="switchPage('${step.config.target_page}');event.stopPropagation()"><i class="ti ti-arrow-right"></i>Open</button>`;
+  }
+  actionsHtml += `<button class="sa-btn" title="Duplicate" onclick="duplicateStep('${step.id}',event)"><i class="ti ti-copy"></i></button>`;
+  actionsHtml += `<button class="sa-btn del" title="Delete" onclick="deleteStep('${step.id}',event)"><i class="ti ti-trash"></i></button>`;
+
+  let containerHtml = '';
+  if (isContainer && !isBranch) {
+    const children = step.children || [];
+    containerHtml = `<div class="container-body">
+      <div class="container-label"><i class="ti ti-arrow-loop-left" style="font-size:11px"></i>Loop body — runs for each item in ${step.config.collection||'collection'}</div>
+      ${children.map(c => renderStepCard(c, depth+1, step.id, 'loop')).join('')}
+      <div class="container-add-inside" onclick="addChildStep('${step.id}')"><i class="ti ti-plus"></i>Add step inside loop</div>
+    </div>`;
+  }
+  if (isBranch) {
+    const yes = step.yes_steps || [];
+    const no  = step.no_steps  || [];
+    containerHtml = `<div class="branch-grid">
+      <div class="branch-col">
+        <div class="branch-col-header" style="background:var(--green-bg)"><i class="ti ti-check" style="color:var(--green)"></i><span style="color:var(--green)">Yes — ${step.config.condition||'condition true'}</span></div>
+        <div class="branch-col-body">
+          ${yes.map(c => renderStepCard(c, depth+1, step.id, 'yes')).join('')}
+          <div class="branch-add" onclick="addBranchStep('${step.id}','yes')"><i class="ti ti-plus"></i> Add step (Yes)</div>
+        </div>
+      </div>
+      <div class="branch-col">
+        <div class="branch-col-header" style="background:var(--red-bg)"><i class="ti ti-x" style="color:var(--red)"></i><span style="color:var(--red)">No — else path</span></div>
+        <div class="branch-col-body">
+          ${no.map(c => renderStepCard(c, depth+1, step.id, 'no')).join('')}
+          <div class="branch-add" onclick="addBranchStep('${step.id}','no')"><i class="ti ti-plus"></i> Add step (No)</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  return `<div class="step-wrapper" data-step="${step.id}">
+    <div class="step-card ${sel?'selected':''}" onclick="selectStep('${step.id}')">
+      <div class="step-header">
+        <div class="step-num">${num}</div>
+        <div class="step-icon-box" style="background:${t.bg};color:${t.c}"><i class="ti ${t.icon}"></i></div>
+        <div class="step-info">
+          <div class="step-title">${step.name}</div>
+          <div class="step-sub">${getStepPreview(step) || t.sub}</div>
+        </div>
+        <div class="step-badge" style="background:${t.bg};color:${t.c}">${t.lbl}</div>
+        <div class="step-actions">${actionsHtml}</div>
+      </div>
+      ${containerHtml}
+    </div>
+    ${depth===0 ? `<div class="step-connector"><i class="ti ti-caret-down step-connector-arrow"></i></div>` : ''}
+  </div>`;
+}
+
+function renderDesigner() {
+  const page = WF.pages[S.currentPage];
+  if (!page) return;
+  _stepNum = 0;
+  const stepsHtml = page.steps.map(s => renderStepCard(s, 0, null, null)).join('');
+  const addBar = `<div class="add-step-bar" onclick="promptAddStep()"><i class="ti ti-plus" style="font-size:14px"></i>Add Step (click activity in palette or click here)</div>`;
+  document.getElementById('designer').innerHTML = stepsHtml + addBar;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER PROPERTIES
+// ═══════════════════════════════════════════════════════════════
+const FIELD_DEFS = {
+  url:          {label:'URL',              type:'text',   placeholder:'https://...'},
+  wait_for:     {label:'Wait For',         type:'select', opts:['networkidle','load','domcontentloaded']},
+  selector:     {label:'Selector (CSS)',   type:'text',   placeholder:'div.class, input[name=...]',mono:true},
+  timeout:      {label:'Timeout (ms)',     type:'number', placeholder:'10000'},
+  state:        {label:'Element State',   type:'select', opts:['visible','hidden','attached','detached']},
+  text:         {label:'Text / Value',    type:'text',   placeholder:'Enter text or {variable}'},
+  clear_first:  {label:'Clear First',     type:'select', opts:['true','false']},
+  variable:     {label:'Output Variable →',type:'text',  placeholder:'my_variable'},
+  path:         {label:'File Path',       type:'text',   placeholder:'./output/report.xlsx'},
+  full_page:    {label:'Full Page',       type:'select', opts:['true','false']},
+  container:    {label:'Scroll Container',type:'text',   placeholder:'div.modal or leave blank for page'},
+  direction:    {label:'Direction',       type:'select', opts:['down','up','left','right']},
+  amount:       {label:'Amount',          type:'text',   placeholder:'50%, 300px, or bottom'},
+  collection:   {label:'Collection / Count',type:'text', placeholder:'{my_list} or {row_count}'},
+  item_var:     {label:'Item Variable',   type:'text',   placeholder:'item'},
+  index_var:    {label:'Index Variable',  type:'text',   placeholder:'idx'},
+  condition:    {label:'Condition',       type:'text',   placeholder:'{amount} > 50000'},
+  target_page:  {label:'Target Page',     type:'page_sel'},
+  goal:         {label:'Page Goal (NL)',  type:'textarea',placeholder:'Describe what this page should accomplish. The autonomous agent will execute this. Variables like {username} are substituted at runtime.\n\nExample: "Log in to {site_url} with {username} and {password}, then wait for the dashboard to load."'},
+  input_data_json:{label:'Input Data (JSON)',type:'textarea',placeholder:'{"username": "admin", "order_id": "{order_id}", "items": [1, 2, 3]}',mono:true},
+  in_args:      {label:'Input Vars',      type:'text',   placeholder:'var1, var2'},
+  out_args:     {label:'Output Vars',     type:'text',   placeholder:'var1, var2'},
+  return_vars:  {label:'Return Variables',type:'text',   placeholder:'var1, var2'},
+  name:         {label:'Variable Name',   type:'text',   placeholder:'my_var'},
+  value:        {label:'Value / Expression',type:'text', placeholder:'{other_var} or literal'},
+  type:         {label:'Data Type',       type:'select', opts:['String','Integer','Float','Boolean','List','Object','Any']},
+  list_var:     {label:'List Variable',   type:'text',   placeholder:'{my_list}'},
+  item:         {label:'Item to Append',  type:'text',   placeholder:'{row_obj}'},
+  sheet:        {label:'Sheet Name',      type:'text',   placeholder:'Sheet1'},
+  data_var:     {label:'Data Variable',   type:'text',   placeholder:'{collected_data}'},
+  start_row:    {label:'Start Row',       type:'number', placeholder:'2'},
+  query:        {label:'SQL Query',       type:'textarea',placeholder:'SELECT * FROM table WHERE ...'},
+  method:       {label:'HTTP Method',     type:'select', opts:['GET','POST','PUT','PATCH','DELETE']},
+  headers:      {label:'Headers (JSON)',  type:'textarea',placeholder:'{"Content-Type":"application/json"}'},
+  body:         {label:'Request Body',    type:'textarea',placeholder:'{"key":"{value}"}'},
+  to:           {label:'To (email)',       type:'text',   placeholder:'user@company.com or {email_var}'},
+  subject:      {label:'Subject',         type:'text',   placeholder:'Report: {date}'},
+  attachments:  {label:'Attachments',     type:'text',   placeholder:'{excel_path}'},
+  transaction:  {label:'SAP Transaction', type:'text',   placeholder:'FB60'},
+  prompt:       {label:'HITL Prompt',     type:'textarea',placeholder:'Please review and approve...'},
+  message:      {label:'Message',         type:'text',   placeholder:'Step complete: {variable}'},
+  level:        {label:'Log Level',       type:'select', opts:['INFO','DEBUG','WARNING','ERROR']},
+  cron:         {label:'Cron Expression', type:'text',   placeholder:'0 9 * * 1-5'},
+  email:        {label:'Email / Mailbox', type:'text',   placeholder:'inbox@company.com'},
+  folder:       {label:'IMAP Folder',     type:'text',   placeholder:'INBOX'},
+  attribute:    {label:'Attribute Name',  type:'text',   placeholder:'href, value, src...'},
+  on_exception: {label:'On Exception',    type:'select', opts:['self_heal','escalate_hitl','retry','skip','abort']},
+  retry:        {label:'Retry Count',     type:'number', placeholder:'3'},
+  count:        {label:'Repeat Count',    type:'text',   placeholder:'5 or {n}'},
+};
+
+// Which fields to show per step type
+const STEP_FIELDS = {
+  navigate:       ['url','wait_for'],
+  click:          ['selector','timeout'],
+  type_text:      ['selector','text','clear_first'],
+  select_option:  ['selector','text','timeout'],
+  scroll:         ['container','direction','amount'],
+  wait_element:   ['selector','timeout','state'],
+  wait_overlay:   ['selector','timeout'],
+  hover:          ['selector','timeout'],
+  close_overlay:  ['selector'],
+  screenshot:     ['path','full_page'],
+  get_text:       ['selector','variable','timeout'],
+  get_attribute:  ['selector','attribute','variable'],
+  get_table:      ['selector','variable'],
+  count_elements: ['selector','variable'],
+  extract_llm:    ['selector','prompt','variable'],
+  if_branch:      ['condition'],
+  loop_for_each:  ['collection','item_var','index_var'],
+  loop_count:     ['count','index_var'],
+  try_catch:      ['retry','on_exception'],
+  invoke_workflow:['target_page','goal','input_data_json','in_args','out_args'],
+  set_variable:   ['name','value','type'],
+  append_list:    ['list_var','item'],
+  excel_read:     ['path','sheet','variable'],
+  excel_write:    ['path','sheet','data_var','start_row'],
+  excel_save:     ['path'],
+  db_query:       ['query','variable'],
+  api_call:       ['url','method','headers','body','variable'],
+  send_email:     ['to','subject','body','attachments'],
+  sap_action:     ['transaction'],
+  hitl_review:    ['prompt'],
+  log_message:    ['message','level'],
+  end_workflow:   ['return_vars'],
+  trigger_manual: [],
+  trigger_email:  ['email','folder'],
+  trigger_schedule:['cron'],
+  trigger_webhook:[],
+  trigger_file:   ['path'],
+};
+
+function renderProperties() {
+  const ppScroll = document.getElementById('pp-scroll');
+  const ppHeader = document.getElementById('pp-header');
+
+  if (!S.selectedStep) {
+    ppHeader.innerHTML = `<i class="ti ti-settings" style="color:var(--text3)"></i><span>Properties</span>`;
+    const cp = WF.pages[S.currentPage];
+    let pageConfigHtml = '';
+    if (cp && !cp.isMain) {
+      const escGoal = (cp.goal || '').replace(/"/g, '&quot;');
+      pageConfigHtml = `<div class="pp-section">
+        <div class="pp-section-title" style="display:flex;align-items:center;gap:6px"><i class="ti ti-brain" style="font-size:12px;color:var(--purple)"></i>Page Configuration</div>
+        <div class="field-row" style="flex-direction:column;align-items:flex-start;gap:4px">
+          <div class="field-label">Page Goal (NL Agent Mode)</div>
+          <textarea class="fld" style="min-height:80px;width:100%;margin-top:2px" placeholder="Describe what this page should accomplish in plain English. The autonomous agent will execute this goal. Leave blank to auto-generate from steps below.&#10;&#10;Example: 'Navigate to {site_url} and log in using {username} and {password}, then wait for the products page to load.'" onchange="updatePageGoal('${cp.id}',this.value)">${escGoal}</textarea>
+        </div>
+        <div class="field-row">
+          <div class="field-label">App Type</div>
+          <select class="fld" onchange="updatePageAppType('${cp.id}',this.value)">
+            ${['browser','sap','excel','email','desktop','api','database'].map(a=>`<option value="${a}" ${(cp.app_type||'browser')===a?'selected':''}>${a}</option>`).join('')}
+          </select>
+        </div>
+        <div class="field-row" title="How the agent finds and interacts with UI elements on this page">
+          <div class="field-label">Execution Mode</div>
+          <select class="fld" onchange="updatePageField('${cp.id}','execution_mode',this.value)" style="font-size:11px">
+            ${[
+              ['dom',    '🖥  DOM / CSS Selectors (default)'],
+              ['vision', '👁  Vision AI — no selectors (see screen like human)'],
+              ['hybrid', '⚡  Hybrid — DOM first, Vision AI fallback'],
+            ].map(([v,l])=>`<option value="${v}" ${(cp.execution_mode||'dom')===v?'selected':''}>${l}</option>`).join('')}
+          </select>
+        </div>
+        ${(cp.execution_mode||'dom')==='vision'?`<div style="font-size:10px;color:var(--amber);padding:2px 0 4px 0;margin-top:-4px;line-height:1.5">
+          ⚠ Vision AI: Claude sees each screenshot and decides actions — works on any app including SAP, Citrix, and desktop GUIs. No CSS selectors needed. Set max steps below if needed.
+        </div>
+        <div class="field-row">
+          <div class="field-label">Vision Max Steps</div>
+          <input class="fld" type="number" min="5" max="100" style="width:80px"
+            value="${cp.vision_max_steps||30}"
+            onchange="updatePageField('${cp.id}','vision_max_steps',parseInt(this.value)||30)">
+        </div>`:''}
+        <div class="field-row">
+          <div class="field-label">Input Vars</div>
+          <input class="fld" style="font-family:var(--mono)" value="${(cp.input_vars||[]).join(', ')}" placeholder="var1, var2" onchange="updatePageVarList('${cp.id}','input_vars',this.value)">
+        </div>
+        <div class="field-row">
+          <div class="field-label">Output Vars</div>
+          <input class="fld" style="font-family:var(--mono)" value="${(cp.output_vars||[]).join(', ')}" placeholder="result_var, data_list" onchange="updatePageVarList('${cp.id}','output_vars',this.value)">
+        </div>
+      </div>`;
+    }
+    ppScroll.innerHTML = pageConfigHtml + `<div class="pp-empty" style="padding:12px 14px"><i class="ti ti-hand-click"></i>Click a step below to configure it</div>` + renderVariablesSection();
+    return;
+  }
+
+  const step = findStep(S.selectedStep, currentPageSteps());
+  if (!step) { S.selectedStep = null; renderProperties(); return; }
+
+  const t = T[step.type] || T['log_message'];
+  ppHeader.innerHTML = `<div class="step-icon-box" style="background:${t.bg};color:${t.c};width:24px;height:24px;border-radius:5px;font-size:12px;display:flex;align-items:center;justify-content:center"><i class="ti ${t.icon}"></i></div><span>${t.lbl}</span>`;
+
+  const fields = STEP_FIELDS[step.type] || [];
+
+  let html = `<div class="pp-section">
+    <div class="pp-section-title">Step Identity</div>
+    <div class="field-row">
+      <div class="field-label">Step Name</div>
+      <input class="fld" value="${step.name}" onchange="updateStepProp('${step.id}','name',this.value)">
+    </div>
+  </div>`;
+
+  if (fields.length) {
+    html += `<div class="pp-section"><div class="pp-section-title">Configuration</div>`;
+    fields.forEach(fk => {
+      const fd = FIELD_DEFS[fk];
+      if (!fd) return;
+      const val = step.config[fk] || '';
+      html += `<div class="field-row"><div class="field-label">${fd.label}</div>`;
+      if (fd.type === 'page_sel') {
+        html += `<select class="fld" onchange="updateStepProp('${step.id}','config.${fk}',this.value)">
+          <option value="">— Select page —</option>
+          ${Object.values(WF.pages).map(p=>`<option value="${p.id}" ${val===p.id?'selected':''}>${p.name}</option>`).join('')}
+        </select>`;
+      } else if (fd.type === 'select') {
+        html += `<select class="fld" onchange="updateStepProp('${step.id}','config.${fk}',this.value)">
+          ${fd.opts.map(o=>`<option value="${o}" ${val===o?'selected':''}>${o}</option>`).join('')}
+        </select>`;
+      } else if (fd.type === 'textarea') {
+        // For invoke_workflow goal: show target page goal as default, sync changes to page too
+        let taVal = val;
+        let taExtra = '';
+        if (fk === 'goal' && step.type === 'invoke_workflow' && step.config.target_page) {
+          if (!taVal) taVal = WF.pages[step.config.target_page]?.goal || '';
+          taExtra = `updatePageGoal('${step.config.target_page}',this.value);`;
+        }
+        const monoStyle = fd.mono ? 'style="font-family:var(--mono)"' : '';
+        html += `<textarea class="fld" ${monoStyle} placeholder="${fd.placeholder||''}" onchange="${taExtra}updateStepProp('${step.id}','config.${fk}',this.value)">${taVal}</textarea>`;
+      } else {
+        html += `<input class="fld" type="${fd.type}" value="${val}" placeholder="${fd.placeholder||''}" ${fd.mono?'style="font-family:var(--mono)"':''} onchange="updateStepProp('${step.id}','config.${fk}',this.value)">`;
+      }
+      html += `</div>`;
+    });
+    html += `</div>`;
+  }
+
+  html += `<div class="pp-section">
+    <div class="pp-section-title">Reliability</div>
+    <div class="field-row"><div class="field-label">On Failure</div>
+      <select class="fld" onchange="updateStepProp('${step.id}','config.on_failure',this.value)">
+        ${['self_heal (7-layer)','retry 3×','escalate HITL','skip item','abort workflow'].map(o=>`<option value="${o}" ${(step.config.on_failure||'self_heal (7-layer)')===o?'selected':''}>${o}</option>`).join('')}
+      </select>
+    </div>
+    <div class="field-row"><div class="field-label">Max Retries</div>
+      <input class="fld" type="number" value="${step.config.max_retries||'3'}" min="0" max="10" onchange="updateStepProp('${step.id}','config.max_retries',this.value)">
+    </div>
+    <div class="field-row"><div class="field-label">Screenshot on Error</div>
+      <select class="fld" onchange="updateStepProp('${step.id}','config.screenshot_on_error',this.value)">
+        <option value="true" ${(step.config.screenshot_on_error||'true')==='true'?'selected':''}>Yes</option>
+        <option value="false" ${step.config.screenshot_on_error==='false'?'selected':''}>No</option>
+      </select>
+    </div>
+  </div>`;
+
+  ppScroll.innerHTML = html + renderVariablesSection();
+}
+
+// ── Variable page-map helper ────────────────────────────────────────────────
+// Returns { groups, globalVars, multiApp }
+// groups: [{pageId, pageName, appType, icon, vars}] in main execution order
+// globalVars: variables not assigned to any page via input_vars
+// multiApp: true when the workflow spans >1 distinct app_type
+function _buildPageVarMap() {
+  const pages = WF.pages || {};
+  const allVars = WF.variables || [];
+  const varByName = {};
+  allVars.forEach(v => { varByName[v.name] = v; });
+
+  // Collect invoked sub-pages in main execution order (deduplicated)
+  const invokedPages = [];
+  const seen = new Set();
+  const gatherInvokes = (steps) => {
+    for (const s of (steps || [])) {
+      if (s.type === 'invoke_workflow') {
+        const tid = s.config && s.config.target_page;
+        if (tid && pages[tid] && !seen.has(tid)) {
+          seen.add(tid);
+          invokedPages.push({ id: tid, page: pages[tid] });
+        }
+      }
+    }
+  };
+  gatherInvokes((pages.main || {}).steps);
+
+  // Build page groups
+  const claimed = new Set();
+  const appTypes = new Set();
+  const groups = [];
+  for (const { id, page } of invokedPages) {
+    const varNames = page.input_vars || [];
+    const vars = varNames.map(n => varByName[n]).filter(Boolean);
+    if (!vars.length) continue;
+    const appType = page.app_type || 'browser';
+    appTypes.add(appType);
+    groups.push({ pageId: id, pageName: page.name || id, appType, icon: _appIcon(appType), vars });
+    vars.forEach(v => claimed.add(v.name));
+  }
+
+  const globalVars = allVars.filter(v => !claimed.has(v.name));
+  return { groups, globalVars, multiApp: appTypes.size > 1 };
+}
+
+function _appIcon(t) {
+  return ({browser:'🌐',sap:'🏢',excel:'📊',email:'📧',api:'⚙️',database:'🗄️',desktop:'🖥️'})[t] || '📄';
+}
+
+function renderVariablesSection() {
+  const { groups, globalVars, multiApp } = _buildPageVarMap();
+  const total = WF.variables.length;
+
+  const varRow = (v) => `
+    <tr>
+      <td style="cursor:pointer" onclick="insertVarRef('${v.name}')">{${v.name}}</td>
+      <td><span class="var-type">${v.type}</span></td>
+      <td style="font-size:10px;color:var(--text3)">${v.scope}</td>
+    </tr>`;
+
+  let html = `<div class="pp-section">
+    <div class="pp-section-title">Variables (${total})</div>`;
+
+  if (groups.length === 0) {
+    // No page assignments yet — flat table
+    html += `<table class="var-table">
+      <tr><th>Name</th><th>Type</th><th>Scope</th></tr>
+      ${WF.variables.map(varRow).join('')}
+    </table>`;
+  } else {
+    // Page-wise grouped display
+    if (globalVars.length > 0) {
+      html += `<div class="var-pg-group">
+        <div class="var-pg-hdr"><span>⚙️</span>Global</div>
+        <table class="var-table"><tr><th>Name</th><th>Type</th><th>Scope</th></tr>
+          ${globalVars.map(varRow).join('')}
+        </table></div>`;
+    }
+    if (multiApp) {
+      // Group by application type, then by page inside each app
+      const byApp = {};
+      groups.forEach(g => { (byApp[g.appType] = byApp[g.appType] || []).push(g); });
+      Object.entries(byApp).forEach(([appType, appGroups]) => {
+        html += `<div class="var-pg-app-hdr">${_appIcon(appType)} ${appType.toUpperCase()}</div>`;
+        appGroups.forEach(g => {
+          html += `<div class="var-pg-group var-pg-group--nested">
+            <div class="var-pg-hdr"><span>📄</span>${g.pageName}</div>
+            <table class="var-table"><tr><th>Name</th><th>Type</th><th>Scope</th></tr>
+              ${g.vars.map(varRow).join('')}
+            </table></div>`;
+        });
+      });
+    } else {
+      groups.forEach(g => {
+        html += `<div class="var-pg-group">
+          <div class="var-pg-hdr"><span>${g.icon}</span>${g.pageName}</div>
+          <table class="var-table"><tr><th>Name</th><th>Type</th><th>Scope</th></tr>
+            ${g.vars.map(varRow).join('')}
+          </table></div>`;
+      });
+    }
+  }
+
+  html += `<div class="var-add-btn" onclick="addVariable()"><i class="ti ti-plus"></i>Add Variable</div>
+  </div>`;
+  return html;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// RENDER ALL
+// ═══════════════════════════════════════════════════════════════
+function renderAll() {
+  renderPageTabs();
+  renderFlowOverview();
+  renderDesigner();
+  renderProperties();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ACTIONS
+// ═══════════════════════════════════════════════════════════════
+function switchPage(pageId) {
+  if (!WF.pages[pageId]) return;
+  S.currentPage = pageId;
+  S.selectedStep = null;
+  renderAll();
+  log('INFO', `Switched to page: ${WF.pages[pageId].name}`);
+}
+
+function selectStep(stepId) {
+  S.selectedStep = stepId;
+  renderDesigner();
+  renderProperties();
+}
+
+function addStepFromPalette(typeKey) {
+  const t = T[typeKey];
+  if (!t) return;
+  pushHistory();
+  const step = {
+    id: uid(),
+    type: typeKey,
+    name: t.lbl,
+    config: {},
+  };
+  if (t.container && !t.branch) step.children = [];
+  if (t.branch) { step.yes_steps = []; step.no_steps = []; }
+
+  const steps = currentPageSteps();
+  if (S.selectedStep) {
+    const idx = steps.findIndex(s => s.id === S.selectedStep);
+    if (idx >= 0) steps.splice(idx + 1, 0, step);
+    else steps.push(step);
+  } else {
+    steps.push(step);
+  }
+  S.selectedStep = step.id;
+  renderAll();
+  notify(`${t.lbl} added`);
+  log('INFO', `Added step: ${t.lbl}`);
+}
+
+function promptAddStep() {
+  notify('Click an activity in the left palette to add it here');
+  document.getElementById('pal-search').focus();
+}
+
+function addChildStep(parentId) {
+  const page = WF.pages[S.currentPage];
+  const parent = findStep(parentId, page.steps);
+  if (!parent) return;
+  const typeKey = 'log_message';
+  const step = { id: uid(), type: typeKey, name: T[typeKey].lbl, config: {} };
+  parent.children = parent.children || [];
+  parent.children.push(step);
+  S.selectedStep = step.id;
+  renderAll();
+  notify('Step added inside loop — click to configure');
+}
+
+function addBranchStep(parentId, branch) {
+  const page = WF.pages[S.currentPage];
+  const parent = findStep(parentId, page.steps);
+  if (!parent) return;
+  const typeKey = 'log_message';
+  const step = { id: uid(), type: typeKey, name: T[typeKey].lbl, config: {} };
+  const arr = branch === 'yes' ? (parent.yes_steps || []) : (parent.no_steps || []);
+  arr.push(step);
+  if (branch === 'yes') parent.yes_steps = arr;
+  else parent.no_steps = arr;
+  S.selectedStep = step.id;
+  renderAll();
+}
+
+function deleteStep(stepId, event) {
+  event.stopPropagation();
+  pushHistory();
+  const steps = currentPageSteps();
+  const removeFrom = (arr) => {
+    const i = arr.findIndex(s => s.id === stepId);
+    if (i >= 0) { arr.splice(i, 1); return true; }
+    for (const s of arr) {
+      if (s.children && removeFrom(s.children)) return true;
+      if (s.yes_steps && removeFrom(s.yes_steps)) return true;
+      if (s.no_steps  && removeFrom(s.no_steps))  return true;
+    }
+    return false;
+  };
+  removeFrom(steps);
+  if (S.selectedStep === stepId) S.selectedStep = null;
+  renderAll();
+  notify('Step deleted');
+}
+
+function duplicateStep(stepId, event) {
+  event.stopPropagation();
+  pushHistory();
+  const steps = currentPageSteps();
+  const step = findStep(stepId, steps);
+  if (!step) return;
+  const clone = JSON.parse(JSON.stringify(step));
+  clone.id = uid();
+  clone.name = step.name + ' (copy)';
+  const relabelIds = (s) => { s.id = uid(); (s.children||[]).forEach(relabelIds); (s.yes_steps||[]).forEach(relabelIds); (s.no_steps||[]).forEach(relabelIds); };
+  (clone.children||[]).forEach(relabelIds);
+  const idx = steps.findIndex(s => s.id === stepId);
+  if (idx >= 0) steps.splice(idx + 1, 0, clone);
+  else steps.push(clone);
+  S.selectedStep = clone.id;
+  renderAll();
+  notify('Step duplicated');
+}
+
+function updateStepProp(stepId, key, value) {
+  const step = findStep(stepId, currentPageSteps());
+  if (!step) return;
+  if (key.startsWith('config.')) {
+    step.config = step.config || {};
+    step.config[key.slice(7)] = value;
+    if (key === 'config.target_page') { renderDesigner(); renderFlowOverview(); }
+  } else {
+    step[key] = value;
+  }
+  renderDesigner();
+}
+
+function addPage() {
+  const name = prompt('Page name:', 'New Page');
+  if (!name) return;
+  const id = name.toLowerCase().replace(/[^a-z0-9]/g,'_') + '_' + Date.now().toString(36);
+  WF.pages[id] = { id, name, steps: [{ id: uid(), type: 'trigger_manual', name: 'Start', config: {} }] };
+  switchPage(id);
+  notify(`Page "${name}" created`);
+}
+
+function deletePage(pageId, event) {
+  event.stopPropagation();
+  if (WF.pages[pageId]?.isMain) { notify('Cannot delete Main page'); return; }
+  if (!confirm(`Delete page "${WF.pages[pageId]?.name}"?`)) return;
+  delete WF.pages[pageId];
+  if (S.currentPage === pageId) S.currentPage = 'main';
+  renderAll();
+  notify('Page deleted');
+}
+
+function addVariable() {
+  const name = prompt('Variable name:', 'new_variable');
+  if (!name) return;
+  WF.variables.push({ name, type: 'String', value: '', scope: 'Global' });
+  renderProperties();
+  notify(`Variable "${name}" added`);
+}
+
+// ── Page-level property setters (used by Properties panel) ──────────────────
+function updatePageGoal(pageId, value) {
+  if (WF.pages[pageId]) WF.pages[pageId].goal = value;
+}
+function updatePageAppType(pageId, value) {
+  if (WF.pages[pageId]) WF.pages[pageId].app_type = value;
+}
+function updatePageVarList(pageId, key, value) {
+  if (WF.pages[pageId]) {
+    WF.pages[pageId][key] = value.split(',').map(s => s.trim()).filter(Boolean);
+  }
+}
+function updatePageField(pageId, key, value) {
+  if (WF.pages[pageId]) {
+    WF.pages[pageId][key] = value;
+    // Re-render properties so conditional sections (e.g. Vision max steps) appear/disappear
+    renderProperties();
+  }
+}
+
+function insertVarRef(varName) {
+  const focused = document.activeElement;
+  if (focused && focused.tagName === 'INPUT' && focused.classList.contains('fld')) {
+    const pos = focused.selectionStart;
+    const val = focused.value;
+    focused.value = val.slice(0, pos) + '{' + varName + '}' + val.slice(pos);
+    focused.dispatchEvent(new Event('change'));
+    notify(`Inserted {${varName}}`);
+  } else {
+    notify(`{${varName}} — click a text field first, then click a variable to insert it`);
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// WORKFLOW EXECUTION — Run Drawer + WebSocket Streaming
+// ═══════════════════════════════════════════════════════════════
+
+let _runJsonMode = false;
+let _activeWS = null;
+let _activeTaskId = null;
+let _execPageStates = {};  // page_id → 'running'|'done'|'error'
+
+function runWorkflow() {
+  openRunDrawer();
+}
+
+function openRunDrawer() {
+  _runJsonMode = false;
+  document.getElementById('rdr-mode-btn').innerHTML = '<i class="ti ti-code"></i> JSON mode';
+  document.getElementById('rdr-wf-name').textContent = WF.name;
+  const pages = Object.keys(WF.pages).length;
+  document.getElementById('rdr-stats').textContent = `${pages} pages · ${countAllSteps()} steps`;
+  _renderRunForm();
+  document.getElementById('run-drawer-overlay').classList.add('open');
+}
+
+function closeRunDrawer() {
+  document.getElementById('run-drawer-overlay').classList.remove('open');
+}
+
+function toggleRunJsonMode() {
+  _runJsonMode = !_runJsonMode;
+  const btn = document.getElementById('rdr-mode-btn');
+  if (_runJsonMode) {
+    btn.innerHTML = '<i class="ti ti-list"></i> Form mode';
+    const vals = _collectFormVars();
+    document.getElementById('rdr-body').innerHTML = `
+      <div class="rdr-section-label">Input Variables — JSON</div>
+      <textarea class="rdr-json-area" id="rdr-json-area" spellcheck="false">${JSON.stringify(vals, null, 2)}</textarea>
+      <div style="font-size:11px;color:var(--text3)">Edit any variable values. Non-input variables will use their workflow defaults.</div>`;
+  } else {
+    btn.innerHTML = '<i class="ti ti-code"></i> JSON mode';
+    _renderRunForm();
+  }
+}
+
+function _renderRunForm() {
+  const { groups, globalVars, multiApp } = _buildPageVarMap();
+  const body = document.getElementById('rdr-body');
+  const inputVars = WF.variables.filter(v => ['Input','Global'].includes(v.scope));
+
+  if (!inputVars.length) {
+    body.innerHTML = `<div style="color:var(--text3);font-size:12px;padding:4px 0;line-height:1.7">
+      <i class="ti ti-info-circle" style="color:var(--blue)"></i>
+      No <strong style="color:var(--text)">Input</strong> or <strong style="color:var(--text)">Global</strong> variables defined.
+      Workflow will run with its default values.<br>
+      To provide runtime inputs, add variables with scope = <em>Input</em> in the Properties panel.</div>`;
+    return;
+  }
+
+  const inputSet = new Set(inputVars.map(v => v.name));
+
+  const varRow = (v) => `
+    <div class="rdr-var-row">
+      <div class="rdr-var-name" title="{${v.name}}">{${v.name}}</div>
+      <div class="rdr-var-type">${v.type}</div>
+      <input class="rdr-var-input" id="rdr-var-${_esc(v.name)}"
+        type="${v.type==='Password'?'password':'text'}"
+        value="${_esc(v.value||'')}"
+        placeholder="${_esc(v.value||'(empty)')}"
+        autocomplete="off">
+    </div>`;
+
+  const hasPageGroups = groups.some(g => g.vars.some(v => inputSet.has(v.name)));
+  let html = '';
+
+  if (hasPageGroups) {
+    // ── Global vars (not assigned to any page) ──────────────────────
+    const gVars = globalVars.filter(v => inputSet.has(v.name));
+    if (gVars.length) {
+      html += `<div class="rdr-pg-group">
+        <div class="rdr-pg-hdr">
+          <span class="rdr-pg-icon">⚙️</span>
+          <span class="rdr-pg-name">Global Variables</span>
+        </div>
+        ${gVars.map(varRow).join('')}
+      </div>`;
+    }
+
+    if (multiApp) {
+      // ── Multi-app: group by app type, then by page ───────────────
+      const byApp = {};
+      groups.forEach(g => {
+        const pv = g.vars.filter(v => inputSet.has(v.name));
+        if (!pv.length) return;
+        (byApp[g.appType] = byApp[g.appType] || []).push({ ...g, vars: pv });
+      });
+      Object.entries(byApp).forEach(([appType, appGroups]) => {
+        html += `<div class="rdr-app-group">
+          <div class="rdr-app-hdr">${_appIcon(appType)} ${appType.charAt(0).toUpperCase() + appType.slice(1)}</div>`;
+        appGroups.forEach(g => {
+          html += `<div class="rdr-pg-group rdr-pg-group--nested">
+            <div class="rdr-pg-hdr">
+              <span class="rdr-pg-icon">📄</span>
+              <span class="rdr-pg-name">${g.pageName}</span>
+            </div>
+            ${g.vars.map(varRow).join('')}
+          </div>`;
+        });
+        html += `</div>`;
+      });
+    } else {
+      // ── Single app: page groups only ────────────────────────────
+      groups.forEach((g, idx) => {
+        const pv = g.vars.filter(v => inputSet.has(v.name));
+        if (!pv.length) return;
+        html += `<div class="rdr-pg-group">
+          <div class="rdr-pg-hdr">
+            <span class="rdr-pg-icon">${g.icon}</span>
+            <span class="rdr-pg-name">${g.pageName}</span>
+            <span class="rdr-pg-step">Step ${idx + 1}</span>
+          </div>
+          ${pv.map(varRow).join('')}
+        </div>`;
+      });
+    }
+  } else {
+    // ── Fallback: no page assignments — flat list ─────────────────
+    html = `<div class="rdr-section-label">Input Variables</div>` + inputVars.map(varRow).join('');
+  }
+
+  html += `<div style="font-size:11px;color:var(--text3);margin-top:6px">Non-input variables use workflow defaults.</div>`;
+  body.innerHTML = html;
+}
+
+function _esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+function _collectFormVars() {
+  const all = {};
+  WF.variables.forEach(v => { if (v.value !== '') all[v.name] = v.value; });
+  if (_runJsonMode) {
+    try {
+      const area = document.getElementById('rdr-json-area');
+      if (area) Object.assign(all, JSON.parse(area.value));
+    } catch(_) {}
+  } else {
+    WF.variables.filter(v => ['Input','Global'].includes(v.scope)).forEach(v => {
+      const el = document.getElementById('rdr-var-' + _esc(v.name));
+      if (el) all[v.name] = el.value;
+    });
+  }
+  return all;
+}
+
+async function executeWorkflow() {
+  const vars = _collectFormVars();
+  closeRunDrawer();
+  _execPageStates = {};
+
+  const btn = document.getElementById('run-btn');
+  const badge = document.getElementById('status-badge');
+  const statusText = document.getElementById('status-text');
+
+  btn.innerHTML = '<i class="ti ti-player-stop"></i>Stop';
+  btn.className = 'hdr-btn';
+  btn.style.background = 'var(--red)';
+  btn.onclick = stopWorkflow;
+
+  badge.style.cssText = 'background:var(--blue-bg);color:var(--blue);border-color:var(--blue)';
+  statusText.textContent = 'Running…';
+
+  if (S.consoleClosed) toggleConsole();
+  clearConsole();
+
+  const pageCount = Object.keys(WF.pages).length;
+  const stepCount = countAllSteps();
+  log('INFO', `▶ Workflow: "${WF.name}" — ${pageCount} pages · ${stepCount} steps`);
+  const inputVarLog = Object.entries(vars).filter(([,v])=>v).map(([k,v])=>`${k}=${String(v).slice(0,40)}`).join(', ');
+  if (inputVarLog) log('INFO', `Variables: ${inputVarLog}`);
+
+  try {
+    const resp = await fetch('http://localhost:8000/api/workflow/run', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ workflow: WF, variables: vars }),
+    });
+
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
+    const data = await resp.json();
+    if (!data.success) throw new Error(data.error || 'Submission failed');
+
+    _activeTaskId = data.task_id;
+    log('OK', `Task queued: ${_activeTaskId}`);
+    log('INFO', 'Connecting to live execution stream…');
+    _connectExecutionWS(_activeTaskId);
+
+  } catch(e) {
+    log('WARN', `Backend not reachable (${e.message}) — running demo simulation`);
+    await _simulateDemoRun();
+    _resetRunBtn();
+  }
+}
+
+function stopWorkflow() {
+  if (_activeWS) { _activeWS.close(); _activeWS = null; }
+  log('WARN', '⏹ Workflow stopped by user');
+  _resetRunBtn();
+}
+
+// ── WebSocket live execution stream ────────────────────────────
+
+function _connectExecutionWS(taskId) {
+  if (_activeWS) { try { _activeWS.close(); } catch(_) {} _activeWS = null; }
+
+  const clientId = 'studio_' + taskId.slice(0, 8) + '_' + Date.now().toString(36);
+  let wsUrl;
+  try { wsUrl = `ws://${location.hostname || 'localhost'}:8000/ws/${clientId}`; }
+  catch(_) { wsUrl = `ws://localhost:8000/ws/${clientId}`; }
+
+  try {
+    _activeWS = new WebSocket(wsUrl);
+  } catch(e) {
+    log('WARN', `WebSocket unavailable — execution running in background (${e.message})`);
+    _monitorTaskPoll(taskId);
+    return;
+  }
+
+  _activeWS.onopen = () => {
+    log('INFO', `WebSocket connected`);
+    _activeWS.send(JSON.stringify({ action: 'subscribe', task_id: taskId }));
+  };
+
+  _activeWS.onmessage = (evt) => {
+    try {
+      const msg = JSON.parse(evt.data);
+      if (msg.task_id && !msg.task_id.startsWith(taskId)) return;
+      _handleExecMsg(msg, taskId);
+    } catch(_) {}
+  };
+
+  _activeWS.onerror = () => log('WARN', 'WebSocket error — execution continues in background');
+
+  _activeWS.onclose = () => { _activeWS = null; };
+
+  // Safety timeout: close WS after 30 min
+  setTimeout(() => { if (_activeWS) { _activeWS.close(); _activeWS = null; } }, 30 * 60 * 1000);
+}
+
+// Polling fallback when WebSocket not available
+function _monitorTaskPoll(taskId) {
+  let attempts = 0;
+  const poll = async () => {
+    attempts++;
+    try {
+      const r = await fetch(`http://localhost:8000/api/tasks/${taskId}/status`);
+      if (r.ok) {
+        const d = await r.json();
+        if (d.status === 'completed' || d.status === 'failed') {
+          log(d.status === 'completed' ? 'OK' : 'ERROR', `Task ${d.status}: ${d.status === 'completed' ? '✓' : '✗'}`);
+          _resetRunBtn();
+          return;
+        }
+      }
+    } catch(_) {}
+    if (attempts < 180) setTimeout(poll, 5000);
+    else { log('WARN', 'Polling timeout — check dashboard for result'); _resetRunBtn(); }
+  };
+  setTimeout(poll, 3000);
+}
+
+const _MSG_LEVEL = {
+  log:'INFO', page_start:'INFO', page_executing:'INFO', data:'OK',
+  page_done:'OK', warn:'WARN', error:'ERROR', workflow_done:'OK', task_complete:'OK',
+};
+
+function _handleExecMsg(msg, taskId) {
+  const level = _MSG_LEVEL[msg.type] || 'INFO';
+  if (msg.message) log(level, msg.message);
+
+  if (msg.type === 'page_start' && msg.page_id) _markPage(msg.page_id, 'running');
+  if (msg.type === 'page_done' && msg.page_id)  _markPage(msg.page_id, msg.success ? 'done' : 'error');
+
+  if (msg.type === 'task_complete' || msg.type === 'workflow_done') {
+    const res = msg.result || msg;
+    const ok = res.success !== false;
+    if (!msg.message) log(ok ? 'OK' : 'ERROR', ok ? '✓ Workflow complete' : `✗ Workflow failed: ${res.error || ''}`);
+    if (res.extracted_data && Object.keys(res.extracted_data).length) {
+      const preview = JSON.stringify(res.extracted_data).slice(0, 300);
+      log('OK', `Extracted data: ${preview}`);
+    }
+    if (_activeWS) { try { _activeWS.close(); } catch(_) {} _activeWS = null; }
+    _resetRunBtn(ok);
+  }
+}
+
+function _markPage(pageId, state) {
+  _execPageStates[pageId] = state;
+  // Find and update the flow overview node for this page
+  const pageKeys = Object.keys(WF.pages);
+  const idx = pageKeys.indexOf(pageId);
+  if (idx < 0) return;
+  const nodes = document.querySelectorAll('.fo-node');
+  if (!nodes[idx]) return;
+  const node = nodes[idx];
+  node.classList.remove('ex-running', 'ex-done', 'ex-error');
+  node.classList.add(`ex-${state}`);
+}
+
+function _resetRunBtn(success) {
+  const btn = document.getElementById('run-btn');
+  btn.innerHTML = '<i class="ti ti-player-play"></i>Run';
+  btn.className = 'hdr-btn run';
+  btn.style.background = '';
+  btn.onclick = runWorkflow;
+  const badge = document.getElementById('status-badge');
+  const statusText = document.getElementById('status-text');
+  if (success === false) {
+    badge.style.cssText = 'background:var(--red-bg);color:var(--red);border-color:var(--red)';
+    statusText.textContent = 'Error';
+  } else {
+    badge.style.cssText = 'background:var(--green-bg);color:var(--green);border-color:var(--green)';
+    statusText.textContent = success === true ? 'Done' : 'Ready';
+  }
+}
+
+// ── Demo simulation (backend offline) ─────────────────────────
+
+async function _simulateDemoRun() {
+  const pages = Object.values(WF.pages).filter(p => !p.isMain);
+  for (const [i, page] of pages.entries()) {
+    log('INFO', `▶ Page: ${page.name}`);
+    _markPage(page.id, 'running');
+    const steps = page.steps.filter(s => !['trigger_manual','invoke_workflow','end_workflow'].includes(s.type));
+    for (const step of steps.slice(0, 8)) {
+      await delay(120 + Math.random() * 180);
+      log('INFO', `  ⚙ ${step.type}: ${step.name}`);
+    }
+    await delay(300);
+    log('OK', `  ✓ ${page.name} complete`);
+    _markPage(page.id, 'done');
+  }
+  log('OK', `✓ Demo complete (${pages.length} pages) — connect backend for real execution`);
+  log('WARN', 'Start backend: uv run uvicorn api.main:app --reload --port 8000');
+}
+
+function delay(ms) { return new Promise(r => setTimeout(r, ms)); }
+
+function testRun() {
+  notify('Debug mode: step through workflow one step at a time');
+  log('DEBUG', 'Debug mode — use Run to execute; step-through coming soon');
+}
+
+function countAllSteps() {
+  let n = 0;
+  const count = (steps) => steps.forEach(s => { n++; if (s.children) count(s.children); if (s.yes_steps) count(s.yes_steps); if (s.no_steps) count(s.no_steps); });
+  Object.values(WF.pages).forEach(p => count(p.steps));
+  return n;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// SAVE / EXPORT / IMPORT
+// ═══════════════════════════════════════════════════════════════
+function saveWorkflow() {
+  const json = JSON.stringify(WF, null, 2);
+  localStorage.setItem('agentui_workflow_' + WF.name, json);
+  localStorage.setItem('agentui_current_workflow', json);
+  log('INFO', `Workflow saved to local storage: ${WF.name}`);
+  notify('Workflow saved ✓');
+}
+
+function exportWorkflow() {
+  const json = JSON.stringify(WF, null, 2);
+  const blob = new Blob([json], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = WF.name.replace(/\s+/g,'_') + '.workflow.json';
+  a.click();
+  log('INFO', `Exported: ${a.download}`);
+  notify('Workflow exported as JSON');
+}
+
+function showImport() {
+  const input = document.createElement('input');
+  input.type = 'file'; input.accept = '.json';
+  input.onchange = e => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = ev => {
+      try {
+        WF = JSON.parse(ev.target.result);
+        S.currentPage = Object.keys(WF.pages)[0];
+        S.selectedStep = null;
+        document.getElementById('wf-name-input').value = WF.name;
+        renderAll();
+        notify('Workflow imported successfully');
+        log('INFO', `Imported: ${WF.name} · ${Object.keys(WF.pages).length} pages`);
+      } catch(err) { notify('Invalid workflow file'); }
+    };
+    reader.readAsText(file);
+  };
+  input.click();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// CONSOLE
+// ═══════════════════════════════════════════════════════════════
+const TAG_STYLES = {
+  INFO:  'background:#1A2840;color:var(--blue)',
+  OK:    'background:var(--green-bg);color:var(--green)',
+  WARN:  'background:var(--amber-bg);color:var(--amber)',
+  ERROR: 'background:var(--red-bg);color:var(--red)',
+  DEBUG: 'background:var(--surface3);color:var(--text3)',
+};
+
+function log(level, msg) {
+  const now = new Date().toLocaleTimeString('en-GB', {hour12:false}) + '.' + String(Date.now()%1000).padStart(3,'0');
+  const body = document.getElementById('console-body');
+  const line = document.createElement('div');
+  line.className = 'log-line';
+  line.innerHTML = `<span class="log-time">${now}</span><span class="log-tag" style="${TAG_STYLES[level]||TAG_STYLES.INFO}">${level}</span><span class="log-msg">${msg}</span>`;
+  body.appendChild(line);
+  body.scrollTop = body.scrollHeight;
+}
+
+function clearConsole() { document.getElementById('console-body').innerHTML = ''; }
+
+// ═══════════════════════════════════════════════════════════════
+// UNDO / REDO
+// ═══════════════════════════════════════════════════════════════
+let _history = [], _histPos = -1;
+
+function pushHistory() {
+  _history = _history.slice(0, _histPos + 1);
+  _history.push(JSON.stringify(WF));
+  if (_history.length > 50) _history.shift();
+  _histPos = _history.length - 1;
+  updateUndoRedoBtns();
+}
+
+function undo() {
+  if (_histPos <= 0) return;
+  _histPos--;
+  WF = JSON.parse(_history[_histPos]);
+  S.currentPage = Object.keys(WF.pages)[0];
+  S.selectedStep = null;
+  document.getElementById('wf-name-input').value = WF.name;
+  renderAll();
+  notify('Undo');
+  updateUndoRedoBtns();
+}
+
+function redo() {
+  if (_histPos >= _history.length - 1) return;
+  _histPos++;
+  WF = JSON.parse(_history[_histPos]);
+  S.currentPage = Object.keys(WF.pages)[0];
+  S.selectedStep = null;
+  document.getElementById('wf-name-input').value = WF.name;
+  renderAll();
+  notify('Redo');
+  updateUndoRedoBtns();
+}
+
+function updateUndoRedoBtns() {
+  const u = document.getElementById('btn-undo');
+  const r = document.getElementById('btn-redo');
+  if (u) u.disabled = _histPos <= 0;
+  if (r) r.disabled = _histPos >= _history.length - 1;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// STEP REORDERING
+// ═══════════════════════════════════════════════════════════════
+function moveStep(stepId, dir, event) {
+  event.stopPropagation();
+  pushHistory();
+  const steps = currentPageSteps();
+  const idx = steps.findIndex(s => s.id === stepId);
+  if (idx < 0) return;
+  const newIdx = idx + dir;
+  if (newIdx < 0 || newIdx >= steps.length) return;
+  const tmp = steps[idx];
+  steps[idx] = steps[newIdx];
+  steps[newIdx] = tmp;
+  S.selectedStep = stepId;
+  renderAll();
+  notify(dir < 0 ? 'Step moved up' : 'Step moved down');
+}
+
+// ═══════════════════════════════════════════════════════════════
+// ADD PAGE TO CHAIN (flow overview button)
+// ═══════════════════════════════════════════════════════════════
+function addPageToChain() {
+  const name = prompt('New page name:', 'Process Page');
+  if (!name) return;
+  pushHistory();
+  const id = name.toLowerCase().replace(/[^a-z0-9]/g,'_') + '_' + Date.now().toString(36);
+  WF.pages[id] = {
+    id, name,
+    steps: [
+      { id: uid(), type: 'trigger_manual', name: 'Start: ' + name, config: {} },
+      { id: uid(), type: 'end_workflow', name: 'Return results', config: { return_vars: '' } },
+    ]
+  };
+  // Auto-link from main by adding invoke_workflow at end (before end_workflow)
+  const mainSteps = WF.pages.main.steps;
+  const endIdx = mainSteps.findIndex(s => s.type === 'end_workflow');
+  const invokeStep = { id: uid(), type: 'invoke_workflow', name: `Invoke: ${name}`, config: { target_page: id, in_args: '', out_args: '' } };
+  if (endIdx >= 0) mainSteps.splice(endIdx, 0, invokeStep);
+  else mainSteps.push(invokeStep);
+  switchPage(id);
+  notify(`Page "${name}" added and linked to Main`);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// AI WORKFLOW GENERATION
+// ═══════════════════════════════════════════════════════════════
+const AI_EXAMPLES = [
+  { label: '🌐 Web Scrape → Excel', prompt: 'Go to a product listing website, scrape all products across multiple pages (name, price, rating, category), use AI to classify each product, then export everything to a formatted Excel file with charts and a summary sheet.' },
+  { label: '📧 Email → SAP Invoice', prompt: 'Monitor inbox for emails with PDF invoice attachments. For each email, extract the PDF, use AI to read invoice number, vendor, date, amount, and line items. Validate data, then post the invoice to SAP transaction FB60. Send confirmation email when done.' },
+  { label: '🔍 Nested Modal Extraction', prompt: 'Go to company portal, click the Reports menu, open the data overlay, scroll down, search for a project code, click the first matching row which opens a detail overlay, scroll down to see 3-4 dynamic line items, extract all fields from each row, close both overlays, save everything to Excel.' },
+  { label: '🔄 API → Database Pipeline', prompt: 'Every hour, poll a REST API endpoint for new orders. For each order, validate required fields, enrich with customer data from a second API, insert validated records into a PostgreSQL database, flag any errors for human review, and send a daily summary email.' },
+  { label: '🏢 REFramework Queue', prompt: 'Enterprise queue processing: initialize environment and credentials, get next item from Orchestrator queue, process each transaction with full error handling and self-healing, retry on business exceptions, escalate system exceptions to HITL, and close environment gracefully at the end.' },
+  { label: '🤖 Multi-App Bot (1000+ pages)', prompt: 'Fully autonomous bot that processes 500 customer accounts across 3 applications: (1) Log into CRM at crm.company.com, find each customer by ID, extract account details, (2) Open SAP transaction MM60, look up order history for each customer, capture order IDs and amounts, (3) Open the Excel report template, write one row per customer with all extracted data, calculate totals, save with date in filename. Input: customer_ids list from queue. Output: completed Excel report and SAP confirmation numbers.' },
+];
+
+function setExecMode(mode) {
+  document.querySelectorAll('.exec-mode-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.querySelector(`.exec-mode-btn[data-mode="${mode}"]`);
+  if (btn) btn.classList.add('active');
+  const hints = {
+    dom:    'CSS selectors — fast, precise, reads HTML DOM directly',
+    vision: 'Screenshot-based — works on any UI, no selectors needed (2-4s/step via LLM vision)',
+    hybrid: 'DOM first, automatically falls back to Vision AI if a selector is not found',
+  };
+  const hint = document.getElementById('ai-exec-hint');
+  if (hint) hint.textContent = hints[mode] || '';
+}
+
+function openAIPanel() {
+  const panel = document.getElementById('ai-panel');
+  panel.classList.add('open');
+  document.getElementById('ai-result-bar').classList.remove('show');
+  document.getElementById('ai-error-panel')?.classList.remove('show');
+  document.getElementById('ai-progress').classList.remove('show');
+  // Render chips
+  const chips = document.getElementById('ai-chips');
+  chips.innerHTML = AI_EXAMPLES.map((e,i) => `<div class="ai-chip" onclick="useExample(${i})">${e.label}</div>`).join('');
+  setTimeout(() => document.getElementById('ai-prompt-input').focus(), 100);
+  // Fetch active LLM provider from backend
+  fetch('http://localhost:8000/api/workflow/info')
+    .then(r => r.json())
+    .then(d => {
+      const badge = document.getElementById('ai-provider-badge');
+      if (d.success && badge) {
+        const prov = (d.provider || 'unknown').toUpperCase();
+        const model = d.model || '';
+        badge.textContent = `${prov}: ${model}`;
+        badge.style.background = prov === 'GROQ' ? 'rgba(56,189,248,.15)' : prov === 'ANTHROPIC' ? 'rgba(99,102,241,.15)' : 'rgba(34,197,94,.15)';
+        badge.style.color = prov === 'GROQ' ? 'var(--info)' : prov === 'ANTHROPIC' ? 'var(--purple)' : 'var(--green)';
+      }
+    })
+    .catch(() => {
+      const badge = document.getElementById('ai-provider-badge');
+      if (badge) { badge.textContent = 'Backend offline'; badge.style.color = 'var(--amber)'; }
+    });
+}
+
+function closeAIPanel() {
+  document.getElementById('ai-panel').classList.remove('open');
+}
+
+function useExample(idx) {
+  document.getElementById('ai-prompt-input').value = AI_EXAMPLES[idx].prompt;
+  document.getElementById('ai-prompt-input').focus();
+}
+
+// ═══════════════════════════════════════════════════════════════
+// MULTI-PHASE AI WORKFLOW GENERATION
+// Three passes: Generate → Verify → (Refine if needed)
+// Backend uses whichever LLM provider is set in .env (Groq/Anthropic/Gemini)
+// ═══════════════════════════════════════════════════════════════
+
+// Progress phase helper
+function _showPhase(label, steps) {
+  const progressMsg = document.getElementById('ai-progress-msg');
+  const progressSteps = document.getElementById('ai-progress-steps');
+  if (progressMsg) progressMsg.textContent = label;
+  if (progressSteps) progressSteps.innerHTML = steps.map((s, i) => `<span class="ai-prog-step" id="prog-${i}">${s}</span>`).join('');
+}
+
+function _animatePhase(steps, msPerStep) {
+  let i = 0;
+  return setInterval(() => {
+    if (i > 0) document.getElementById(`prog-${i-1}`)?.classList.replace('active','done');
+    if (i < steps.length) { document.getElementById(`prog-${i}`)?.classList.add('active'); i++; }
+  }, msPerStep);
+}
+
+function _stopPhase(timer, steps) {
+  clearInterval(timer);
+  steps.forEach((_, i) => document.getElementById(`prog-${i}`)?.classList.replace('active','done'));
+}
+
+async function generateWorkflow() {
+  const prompt = document.getElementById('ai-prompt-input').value.trim();
+  if (!prompt) { notify('Please describe your automation first'); return; }
+
+  const btn       = document.getElementById('ai-gen-btn');
+  const progDiv   = document.getElementById('ai-progress');
+  const resultBar = document.getElementById('ai-result-bar');
+  const isRefine  = document.getElementById('ai-refine-mode').checked;
+
+  btn.disabled = true;
+  btn.innerHTML = `<div class="ai-spinner"></div>Generating…`;
+  progDiv.classList.add('show');
+  resultBar.classList.remove('show');
+  document.getElementById('ai-error-panel').classList.remove('show');
+
+  const API_BASE = 'http://localhost:8000';
+  let workflow = null, audit = null, usedMode = 'llm';
+
+  // ── PHASE 1: GENERATE ──────────────────────────────────────────────
+  const p1 = ['Sending to LLM','Planning pages','Building activities','Wiring variables'];
+  _showPhase('Phase 1 — Generating workflow via LLM…', p1);
+  let t1 = _animatePhase(p1, 900);
+
+  // For fresh generates (not refine): clear the canvas immediately so the
+  // user never sees the old workflow mixed into the new result.
+  // Save a snapshot first so we can restore it if generation fails.
+  const _pregenSnapshot = isRefine ? null : JSON.parse(JSON.stringify(WF));
+  if (!isRefine) {
+    pushHistory();
+    WF = { name: '', pages: { main: { id:'main', name:'Main', isMain:true, steps:[] } }, variables: [] };
+    document.getElementById('wf-name-input').value = '';
+    S.currentPage = 'main';
+    S.selectedStep = null;
+    renderAll();
+  }
+
+  try {
+    const endpoint = API_BASE + (isRefine ? '/api/workflow/refine' : '/api/workflow/generate');
+    const execMode = document.querySelector('.exec-mode-btn.active')?.dataset.mode || 'dom';
+    const resp = await fetch(endpoint, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ prompt, existing_workflow: isRefine ? WF : null, execution_mode: execMode }),
+    });
+    _stopPhase(t1, p1);
+
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    const data = await resp.json();
+    if (!data.success) {
+      // Show raw snippet directly if available
+      const rawEl = document.getElementById('ai-raw-snippet');
+      if (rawEl && data.raw_snippet) rawEl.textContent = data.raw_snippet;
+      const hintEl = document.getElementById('ai-error-body');
+      const msg = [data.error, data.hint].filter(Boolean).join('\n\n');
+      if (hintEl) hintEl.textContent = msg;
+      document.getElementById('ai-error-panel')?.classList.add('show');
+      log('ERROR', `LLM generation error: ${data.error || 'unknown'}`);
+      if (data.raw_snippet) log('ERROR', `LLM raw snippet: ${data.raw_snippet.slice(0,300)}`);
+      progDiv.classList.remove('show');
+      btn.disabled = false;
+      btn.innerHTML = `<i class="ti ti-sparkles"></i>Generate Workflow`;
+      if (_pregenSnapshot) { WF = _pregenSnapshot; document.getElementById('wf-name-input').value = WF.name; S.currentPage = Object.keys(WF.pages)[0]||'main'; renderAll(); }
+      return;
+    }
+
+    workflow = data.workflow;
+    audit    = data.audit || {};
+
+    // ── PHASE 2: SHOW VERIFICATION RESULT ──────────────────────────
+    const p2 = ['Auditing coverage','Checking completeness','Scoring result'];
+    _showPhase('Phase 2 — Verifying completeness…', p2);
+    let t2 = _animatePhase(p2, 500);
+    await delay(1600);
+    _stopPhase(t2, p2);
+
+    // If backend already did refinement (completeness < 85), show Phase 3 label
+    if (audit.needs_refinement) {
+      const p3 = ['Identifying gaps','Patching missing steps','Re-validating'];
+      _showPhase('Phase 3 — Refining missing steps…', p3);
+      let t3 = _animatePhase(p3, 500);
+      await delay(1500);
+      _stopPhase(t3, p3);
+    }
+
+  } catch (e) {
+    _stopPhase(t1, p1);
+    // Distinguish server-offline (network error) from LLM API errors (rate limit,
+    // JSON truncation, bad key, etc.).  Only fall to skeleton for true offline.
+    const isOffline = e instanceof TypeError || e.message === 'Failed to fetch'
+      || e.message.startsWith('NetworkError') || e.message.startsWith('HTTP 50');
+
+    if (isOffline) {
+      // ── FALLBACK: backend offline ───────────────────────────────
+      log('WARN', `LLM backend not reachable (${e.message})`);
+      log('WARN', 'Start the backend: uv run uvicorn api.main:app --reload --port 8000');
+      _showPhase('Backend offline — building structural skeleton…', ['Parsing steps','Grouping pages','Mapping activities','Building skeleton']);
+      let tF = _animatePhase(['Parsing steps','Grouping pages','Mapping activities','Building skeleton'], 350);
+      await delay(1500);
+      _stopPhase(tF, ['Parsing steps','Grouping pages','Mapping activities','Building skeleton']);
+      workflow = localParsePrompt(prompt);
+      audit    = { completeness_score: null, mode: 'offline_skeleton' };
+      usedMode = 'skeleton';
+    } else {
+      // ── LLM API error — show full detail in the drawer + console ───
+      log('ERROR', `Generation FAILED (exec_mode=${document.querySelector('.exec-mode-btn.active')?.dataset.mode||'dom'}): ${e.message}`);
+
+      // Try to extract raw_snippet from the API response if it was an HTTP 200 + success:false
+      let rawSnippet = '(not available)';
+      try {
+        const errData = JSON.parse(e.message.replace(/^.*?(\{)/, '$1'));
+        if (errData.raw_snippet) rawSnippet = errData.raw_snippet;
+      } catch (_) {}
+
+      // Show persistent error panel inside the drawer
+      const errPanel = document.getElementById('ai-error-panel');
+      const errBody  = document.getElementById('ai-error-body');
+      const rawEl    = document.getElementById('ai-raw-snippet');
+      if (errPanel && errBody) {
+        errBody.textContent = e.message;
+        if (rawEl) rawEl.textContent = rawSnippet;
+        errPanel.classList.add('show');
+      }
+      log('ERROR', `LLM raw snippet: ${rawSnippet.slice(0,200)}`);
+
+      // Restore canvas
+      if (_pregenSnapshot) {
+        WF = _pregenSnapshot;
+        document.getElementById('wf-name-input').value = WF.name;
+        S.currentPage = Object.keys(WF.pages)[0] || 'main';
+        renderAll();
+      }
+      progDiv.classList.remove('show');
+      btn.disabled = false;
+      btn.innerHTML = `<i class="ti ti-sparkles"></i>Generate Workflow`;
+      return;
+    }
+  }
+
+  // ── APPLY WORKFLOW ─────────────────────────────────────────────────
+  if (!workflow || !workflow.pages) {
+    btn.disabled = false;
+    btn.innerHTML = `<i class="ti ti-sparkles"></i>Generate Workflow`;
+    progDiv.classList.remove('show');
+    notify('Generation failed — check console');
+    return;
+  }
+
+  pushHistory();
+  WF = workflow;
+  if (!WF.name) WF.name = 'Generated Workflow';
+  _syncInvokeGoals(WF);   // auto-populate goal + input_data_json on invoke steps
+  S.currentPage = 'main';
+  S.selectedStep = null;
+  document.getElementById('wf-name-input').value = WF.name;
+  renderAll();
+  // Auto-sync to localStorage so the Scheduler can pick it up immediately
+  try { localStorage.setItem('agentui_current_workflow', JSON.stringify(WF)); } catch(_) {}
+  progDiv.classList.remove('show');
+
+  // ── RESULT BAR ─────────────────────────────────────────────────────
+  const pages = Object.keys(WF.pages).length;
+  const steps = countAllSteps();
+  const vars  = WF.variables?.length || 0;
+  const score = audit?.completeness_score;
+  const scoreTag = score != null
+    ? ` · <strong style="color:${score>=90?'var(--green)':score>=75?'var(--amber)':'var(--red)'}">${score}% complete</strong>`
+    : '';
+  const modeTag = usedMode === 'skeleton'
+    ? ' <span style="color:var(--amber);font-size:11px">(offline skeleton — start backend for full LLM generation)</span>'
+    : ` <span style="color:var(--text3);font-size:11px">(${WF.name.length > 0 ? 'LLM' : 'AI'} generated)</span>`;
+
+  document.getElementById('ai-result-msg').innerHTML =
+    `✓ <strong>${WF.name}</strong> — ${pages} pages · ${steps} steps · ${vars} vars${scoreTag}${modeTag}`;
+  resultBar.classList.add('show');
+
+  log('OK', `Workflow applied: "${WF.name}" — ${pages} pages, ${steps} steps, ${vars} variables`);
+  if (audit?.steps_missing?.length) {
+    log('WARN', `Verification: ${audit.steps_missing.length} steps flagged → ${audit.steps_missing.slice(0,3).join(', ')}`);
+  }
+
+  btn.disabled = false;
+  btn.innerHTML = `<i class="ti ti-sparkles"></i>Generate Workflow`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// POST-GENERATION SYNC: Populate goal + input_data_json on invoke steps
+// ═══════════════════════════════════════════════════════════════
+function _syncInvokeGoals(workflow) {
+  const pages = workflow.pages || {};
+  const mainSteps = pages.main?.steps || [];
+
+  for (const step of mainSteps) {
+    if (step.type !== 'invoke_workflow') continue;
+    const targetId = step.config?.target_page;
+    if (!targetId || !pages[targetId]) continue;
+    const page = pages[targetId];
+
+    // 1. Copy page goal → invoke step if LLM didn't set it
+    if (!step.config.goal && page.goal) {
+      step.config.goal = page.goal;
+    }
+    // 2. Copy invoke step goal → page if page has none
+    if (step.config.goal && !page.goal) {
+      page.goal = step.config.goal;
+    }
+
+    // 3. Auto-build input_data_json from input_vars if not already set
+    if (!step.config.input_data_json) {
+      const vars = page.input_vars || _argsToArr(step.config.in_args || '');
+      if (vars.length) {
+        const obj = {};
+        vars.forEach(v => { obj[v] = `{${v}}`; });
+        step.config.input_data_json = JSON.stringify(obj, null, 2);
+      }
+    }
+
+    // 4. Sync input_vars / output_vars on page from in_args / out_args
+    if (!page.input_vars?.length && step.config.in_args)
+      page.input_vars = _argsToArr(step.config.in_args);
+    if (!page.output_vars?.length && step.config.out_args)
+      page.output_vars = _argsToArr(step.config.out_args);
+  }
+}
+
+function _argsToArr(s) {
+  return (s || '').split(',').map(x => x.trim()).filter(Boolean);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// LOCAL SKELETON PARSER
+// Pure structural fallback — no site-specific knowledge, no hardcoded selectors.
+// Creates the correct page groupings and step types from the text.
+// The LLM (via backend) handles all real selector knowledge.
+// ═══════════════════════════════════════════════════════════════
+
+function _extractJsonBlocks(prompt) {
+  const data = {};
+  const re = /\{([^{}]{10,})\}/g;
+  let m;
+  while ((m = re.exec(prompt)) !== null) {
+    try { const d = JSON.parse('{' + m[1] + '}'); if (typeof d === 'object') Object.assign(data, d); }
+    catch (_) {}
+  }
+  return data;
+}
+
+function _lineToStep(line) {
+  const l = line.trim();
+  const lo = l.toLowerCase();
+
+  // Skip pure description / header lines
+  if (/^(use the following|enter the following|on the .+ page:|website:|navigate to the .+ page\.|navigate back to the .+ page\.)$/i.test(l)) return null;
+  if (l.startsWith('{') || l.startsWith('"')) return null;
+
+  // Navigate (URL in line)
+  const urlM = l.match(/https?:\/\/[^\s"']+/);
+  if (urlM) return { type:'navigate', name:`Navigate to ${urlM[0]}`, config:{ url: urlM[0], wait_for:'networkidle' } };
+
+  // Scroll
+  if (/^scroll (up|down|left|right)/i.test(lo)) {
+    const dir = lo.match(/scroll (up|down|left|right)/)[1];
+    return { type:'scroll', name:`Scroll ${dir}`, config:{ direction: dir, amount:'50%' } };
+  }
+  if (/scroll (up or down|down and then|through)/i.test(lo))
+    return { type:'scroll', name:'Scroll through page', config:{ direction:'down', amount:'50%' } };
+
+  // Find / locate element
+  const findM = l.match(/find (?:the )?(?:product |item |element )?"([^"]+)"/i);
+  if (findM) return { type:'wait_element', name:`Wait for: ${findM[1]}`, config:{ selector:`[aria-label*="${findM[1]}"], [title*="${findM[1]}"]`, timeout:'5000', state:'visible' } };
+
+  // Click on product/item name
+  const clickItemM = l.match(/click on the (?:product |item )?name "([^"]+)"/i);
+  if (clickItemM) return { type:'click', name:`Click: ${clickItemM[1]}`, config:{ selector:`[aria-label*="${clickItemM[1]}"], [title*="${clickItemM[1]}"]`, timeout:'5000' } };
+
+  // Click cart / shopping cart icon
+  if (/cart icon|shopping cart/i.test(lo)) return { type:'click', name:'Click Cart Icon', config:{ selector:'[aria-label*="cart"], .cart, [href*="cart"]', timeout:'5000' } };
+
+  // Click navigation / hamburger menu
+  if (/navigation menu|hamburger|three horizontal lines/i.test(lo)) return { type:'click', name:'Click Navigation Menu', config:{ selector:'[aria-label*="menu"], .hamburger, button.nav-toggle', timeout:'5000' } };
+
+  // Click named button
+  const btnM = l.match(/^click on (?:the )?"([^"]+)" button/i)
+             || l.match(/^click (?:the )?"([^"]+)" button/i)
+             || l.match(/^click on the "([^"]+)" button from the navigation menu/i);
+  if (btnM) return { type:'click', name:`Click "${btnM[1]}" button`, config:{ selector:`button[aria-label*="${btnM[1]}"], [data-testid*="${btnM[1].toLowerCase().replace(/\s+/g,'-')}"], [title*="${btnM[1]}"]`, timeout:'5000' } };
+
+  // Enter / type fields (look up value from test data context)
+  if (/^enter username/i.test(l))   return { type:'type_text', name:'Enter Username', config:{ selector:'input[name*="user"], input[id*="user"], input[type="text"]', text:'{username}', clear_first:'true' } };
+  if (/^enter password/i.test(l))   return { type:'type_text', name:'Enter Password',  config:{ selector:'input[type="password"]', text:'{password}', clear_first:'true' } };
+  if (/^enter first name/i.test(l)) return { type:'type_text', name:'Enter First Name', config:{ selector:'input[name*="first"], input[placeholder*="First"], input[id*="first"]', text:'{first_name}', clear_first:'true' } };
+  if (/^enter last name/i.test(l))  return { type:'type_text', name:'Enter Last Name', config:{ selector:'input[name*="last"], input[placeholder*="Last"], input[id*="last"]', text:'{last_name}', clear_first:'true' } };
+  if (/^enter zip|^enter postal/i.test(l)) return { type:'type_text', name:'Enter Zip/Postal Code', config:{ selector:'input[name*="zip"], input[name*="postal"], input[placeholder*="Zip"]', text:'{zip_code}', clear_first:'true' } };
+
+  const enterM = l.match(/^enter (.+)/i);
+  if (enterM) return { type:'type_text', name:`Enter ${enterM[1]}`, config:{ selector:`input[name*="${enterM[1].toLowerCase()}"], input[placeholder*="${enterM[1]}"]`, text:`{${enterM[1].toLowerCase().replace(/\s+/g,'_')}}`, clear_first:'true' } };
+
+  // Verify
+  const verM = l.match(/^verify that (.+)/i);
+  if (verM) return {
+    type:'if_branch', name:`Verify: ${verM[1]}`, config:{ condition: verM[1] },
+    yes_steps:[{ id:uid(), type:'log_message', name:'PASS', config:{ message:`✓ Verified: ${verM[1]}`, level:'INFO' } }],
+    no_steps: [{ id:uid(), type:'log_message', name:'FAIL', config:{ message:`✗ Failed: ${verM[1]}`, level:'ERROR' } }],
+  };
+
+  // Generic click fallback (line mentions "click")
+  if (/^click /i.test(lo)) {
+    const what = l.replace(/^click (?:on )?(?:the )?/i, '').replace(/\.$/, '');
+    return { type:'click', name:`Click: ${what}`, config:{ selector:`[aria-label*="${what}"], button, a`, timeout:'5000' } };
+  }
+
+  return null; // line couldn't be classified — will be skipped
+}
+
+function localParsePrompt(prompt) {
+  const testData = _extractJsonBlocks(prompt);
+  const urlM = prompt.match(/https?:\/\/[^\s\n"']+/);
+  const siteUrl = urlM ? urlM[0].replace(/\/+$/, '') : '';
+
+  // Split into clean lines
+  const rawLines = prompt.split('\n')
+    .map(l => l.replace(/^[\s*\-•\d\.]+/, '').trim())
+    .filter(l => l.length > 4);
+
+  // Group lines into pages using "Navigate to X" as page boundaries
+  const pageGroups = [];
+  let current = null;
+
+  for (const line of rawLines) {
+    const lo = line.toLowerCase();
+    // "Navigate to the X page." or "Navigate back to X" = new page
+    const navMatch = line.match(/navigate (?:to|back to) (?:the )?"?([^".\n]+)"?/i);
+    if (navMatch) {
+      if (current && current.lines.length > 0) pageGroups.push(current);
+      const pageName = navMatch[1].replace(/\s+page\.?$/i, '').trim();
+      current = { name: pageName, id: pageName.toLowerCase().replace(/[^a-z0-9]+/g,'_').replace(/_+$/,''), lines: [line] };
+    } else if (!current) {
+      current = { name: 'Setup', id: 'setup', lines: [line] };
+    } else {
+      current.lines.push(line);
+    }
+  }
+  if (current && current.lines.length > 0) pageGroups.push(current);
+
+  // Deduplicate page IDs
+  const seenIds = {};
+  pageGroups.forEach(g => {
+    if (seenIds[g.id]) { seenIds[g.id]++; g.id = g.id + '_' + seenIds[g.id]; }
+    else seenIds[g.id] = 1;
+  });
+
+  // Build pages
+  const pages = {};
+  const mainSteps = [{ id:uid(), type:'trigger_manual', name:'Start', config:{} }];
+
+  pageGroups.forEach((group, idx) => {
+    const steps = [];
+    // Add screenshot at start of each page
+    steps.push({ id:uid(), type:'screenshot', name:`Screenshot — Start of ${group.name}`, config:{ path:`./output/${String(idx+1).padStart(2,'0')}_${group.id}.png` } });
+
+    group.lines.forEach(line => {
+      const step = _lineToStep(line);
+      if (step) steps.push({ id:uid(), ...step });
+    });
+
+    // Add end_workflow on last page
+    if (idx === pageGroups.length - 1) {
+      steps.push({ id:uid(), type:'end_workflow', name:'Complete', config:{ return_vars:'' } });
+    }
+
+    pages[group.id] = { id: group.id, name: group.name, steps };
+    mainSteps.push({
+      id:uid(), type:'invoke_workflow',
+      name: `Step ${idx + 1}: ${group.name}`,
+      config:{ target_page: group.id, in_args:'', out_args:'' },
+    });
+  });
+
+  mainSteps.push({ id:uid(), type:'end_workflow', name:'All steps complete', config:{ return_vars:'' } });
+  pages.main = { id:'main', name:'Main', isMain:true, steps:mainSteps };
+
+  const orderedPages = { main: pages.main };
+  pageGroups.forEach(g => { orderedPages[g.id] = pages[g.id]; });
+
+  // Variables from extracted test data
+  const variables = Object.entries(testData).map(([k,v]) => ({
+    name: k, type: typeof v === 'number' ? 'Integer' : 'String',
+    value: String(v), scope: 'Input',
+  }));
+  if (siteUrl) variables.unshift({ name:'site_url', type:'String', value:siteUrl, scope:'Global' });
+
+  return {
+    name: _detectWorkflowName(prompt, siteUrl),
+    pages: orderedPages,
+    variables,
+  };
+}
+
+function _detectWorkflowName(prompt, siteUrl) {
+  const p = prompt.toLowerCase();
+  const siteM = siteUrl.match(/\/\/(?:www\.)?([^/]+)/);
+  const site  = siteM ? siteM[1] : '';
+  if (site) return `${site} Automation`;
+  if (/sap|fb60|invoice|vendor/.test(p))           return 'SAP Invoice Automation';
+  if (/excel|xlsx/.test(p) && /scrape|web/.test(p)) return 'Web Scrape to Excel';
+  if (/email.*triage|classify.*email/.test(p))      return 'Email Triage & Response';
+  if (/modal|overlay|nested/.test(p))               return 'Nested Modal Extraction';
+  if (/api.*database|pipeline/.test(p))             return 'API to Database Pipeline';
+  if (/queue|reframe/.test(p))                      return 'REFramework Queue Process';
+  if (/login|logout/.test(p))                       return 'E2E Login Flow';
+  if (/checkout|cart|order/.test(p))                return 'E2E Checkout Flow';
+  return 'Generated Workflow';
+}
+
+function toggleConsole() {
+  S.consoleClosed = !S.consoleClosed;
+  document.getElementById('console').classList.toggle('collapsed', S.consoleClosed);
+  document.getElementById('console-chevron').innerHTML = `<i class="ti ti-chevron-${S.consoleClosed?'up':'down'}"></i>`;
+}
+
+// ═══════════════════════════════════════════════════════════════
+// NOTIFICATIONS
+// ═══════════════════════════════════════════════════════════════
+let _notifTimer;
+function notify(msg, type) {
+  const el = document.getElementById('notif');
+  const icon = type === 'error' ? 'ti-alert-triangle' : 'ti-check';
+  const color = type === 'error' ? 'var(--red)' : 'var(--green)';
+  const dur   = type === 'error' ? 6000 : 2500;
+  el.innerHTML = `<i class="ti ${icon}" style="color:${color}"></i>${msg}`;
+  el.classList.add('show');
+  clearTimeout(_notifTimer);
+  _notifTimer = setTimeout(() => el.classList.remove('show'), dur);
+}
+
+// ═══════════════════════════════════════════════════════════════
+// THEME
+// ═══════════════════════════════════════════════════════════════
+let _dark = true;
+function toggleTheme() {
+  _dark = !_dark;
+  document.getElementById('theme-icon').className = _dark ? 'ti ti-sun' : 'ti ti-moon';
+  if (!_dark) {
+    document.documentElement.style.cssText = `
+      --bg:#F8F9FB;--surface1:#FFFFFF;--surface2:#F0F2F6;--surface3:#E4E8F0;
+      --border:#D4D9E8;--border2:#C2C9DA;
+      --text:#1A1F2E;--text2:#4A5568;--text3:#8896AA;
+      --blue:#1B68C9;--blue-bg:#EBF3FF;
+      --green:#0D7A58;--green-bg:#E8F8F3;
+      --amber:#8B5A0A;--amber-bg:#FEF6E4;
+      --red:#C53030;--red-bg:#FFF0F0;
+      --purple:#5B52C8;--purple-bg:#F0EFFE;
+      --orange:#B54426;--orange-bg:#FFF0EC;
+      --teal:#0D8B7E;--teal-bg:#E6F7F5;
+    `;
+  } else {
+    document.documentElement.removeAttribute('style');
+  }
+}
+
+// ═══════════════════════════════════════════════════════════════
+// KEYBOARD SHORTCUTS
+// ═══════════════════════════════════════════════════════════════
+// ── Template injection from Dashboard parent ─────────────────────────────────
+window.addEventListener('message', (e) => {
+  if (e.data?.type === 'open_ai_panel' && e.data.prompt) {
+    openAIPanel();
+    setTimeout(() => {
+      const ta = document.getElementById('ai-prompt-input');
+      if (ta) { ta.value = e.data.prompt; ta.focus(); }
+    }, 150);
+  }
+});
+// Also check localStorage on load (fallback)
+window.addEventListener('load', () => {
+  const savedPrompt = localStorage.getItem('agentui_template_prompt');
+  if (savedPrompt) {
+    localStorage.removeItem('agentui_template_prompt');
+    setTimeout(() => {
+      openAIPanel();
+      setTimeout(() => {
+        const ta = document.getElementById('ai-prompt-input');
+        if (ta) { ta.value = savedPrompt; ta.focus(); }
+      }, 150);
+    }, 500);
+  }
+});
+
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); saveWorkflow(); }
+  if ((e.ctrlKey || e.metaKey) && e.key === 'z' && !e.shiftKey && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); undo(); }
+  if ((e.ctrlKey || e.metaKey) && (e.key === 'y' || (e.key === 'z' && e.shiftKey)) && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') { e.preventDefault(); redo(); }
+  if (e.key === 'Delete' && S.selectedStep && document.activeElement.tagName !== 'INPUT' && document.activeElement.tagName !== 'TEXTAREA') {
+    const steps = currentPageSteps();
+    const removeFrom = (arr) => {
+      const i = arr.findIndex(s => s.id === S.selectedStep);
+      if (i >= 0) { arr.splice(i, 1); return true; }
+      for (const s of arr) {
+        if (s.children && removeFrom(s.children)) return true;
+        if (s.yes_steps && removeFrom(s.yes_steps)) return true;
+        if (s.no_steps  && removeFrom(s.no_steps))  return true;
+      }
+      return false;
+    };
+    removeFrom(steps);
+    const oldSel = S.selectedStep;
+    S.selectedStep = null;
+    renderAll();
+    notify('Step deleted');
+  }
+  if (e.key === 'Escape') { S.selectedStep = null; renderDesigner(); renderProperties(); }
+});
+
+document.getElementById('wf-name-input').addEventListener('change', e => { WF.name = e.target.value; });
+
+// ═══════════════════════════════════════════════════════════════
+// INIT
+// ═══════════════════════════════════════════════════════════════
+renderPalette();
+renderAll();
+pushHistory(); // seed undo stack with initial state
+log('INFO', `AgentUI Studio loaded — Workflow: ${WF.name}`);
+log('INFO', `${Object.keys(WF.pages).length} pages · ${countAllSteps()} steps · ${WF.variables.length} variables`);
+log('INFO', 'Tip: Click activities in the palette to add steps · Click a step to configure it');
+log('INFO', 'Tip: Click "Open" on Invoke steps to navigate between linked pages');
+</script>
+</body>
+</html>

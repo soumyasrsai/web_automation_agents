@@ -1,0 +1,30 @@
+name: Email Triage
+description: Auto-classify and route incoming emails by department/urgency
+app_type: email
+priority: normal
+max_retries: 2
+tags: [email, triage, automation]
+
+input_schema:
+  source_folder: string
+  rules: object
+
+steps:
+  - action: read
+    agent: email
+    target: "{{source_folder}}"
+    value: "unread"
+
+  - action: classify
+    agent: doc
+    target: "{{email_body}}"
+    value: "finance,hr,it,sales,complaints,spam,general"
+
+  - action: move
+    agent: email
+    target: "{{email_uid}}"
+    value: "{{classification}}"
+
+  - action: mark_read
+    agent: email
+    target: "{{email_uid}}"

@@ -1,0 +1,1807 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentUI Framework — Complete Reference Guide</title>
+<style>
+:root {
+  --bg:       #0f0f17;
+  --s0:       #141420;
+  --s1:       #1a1a2e;
+  --s2:       #1f1f35;
+  --s3:       #252544;
+  --border:   #2d2d4e;
+  --border2:  #3d3d6b;
+  --text:     #e2e8f0;
+  --text2:    #a0aec0;
+  --text3:    #64748b;
+  --blue:     #6366f1;
+  --blue-dim: #312e81;
+  --blue-bg:  rgba(99,102,241,.1);
+  --green:    #22c55e;
+  --green-bg: rgba(34,197,94,.1);
+  --amber:    #d97706;
+  --amber-bg: rgba(217,119,6,.1);
+  --red:      #ef4444;
+  --red-bg:   rgba(239,68,68,.1);
+  --purple:   #a78bfa;
+  --teal:     #2dd4bf;
+  --mono:     'Cascadia Code','Fira Code','JetBrains Mono','Consolas',monospace;
+  --sans:     'Segoe UI',system-ui,-apple-system,sans-serif;
+  --radius:   6px;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: 14px;
+  line-height: 1.7;
+  display: flex;
+  min-height: 100vh;
+}
+
+/* ── SIDEBAR ────────────────────────────────────────────────────── */
+.sidebar {
+  width: 230px;
+  flex-shrink: 0;
+  background: var(--s0);
+  border-right: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  padding: 28px 0 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.sidebar::-webkit-scrollbar { width: 3px; }
+.sidebar::-webkit-scrollbar-thumb { background: var(--border2); }
+
+.sb-brand {
+  padding: 0 20px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+.sb-brand-name {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: .04em;
+}
+.sb-brand-sub {
+  font-size: 10px;
+  color: var(--text3);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  margin-top: 2px;
+}
+
+.sb-section-label {
+  font-size: 9.5px;
+  font-family: var(--mono);
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .1em;
+  padding: 10px 20px 4px;
+}
+
+.sb-link {
+  display: block;
+  padding: 5px 20px;
+  color: var(--text2);
+  font-size: 12.5px;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: color .15s, border-color .15s, background .15s;
+}
+.sb-link:hover {
+  color: var(--text);
+  background: var(--blue-bg);
+  border-left-color: var(--blue);
+}
+.sb-link.active {
+  color: var(--blue);
+  border-left-color: var(--blue);
+  background: var(--blue-bg);
+}
+
+/* ── MAIN CONTENT ───────────────────────────────────────────────── */
+.content {
+  flex: 1;
+  max-width: 860px;
+  padding: 48px 56px 80px;
+  overflow-x: hidden;
+}
+
+/* ── TYPOGRAPHY ─────────────────────────────────────────────────── */
+.doc-header {
+  margin-bottom: 48px;
+  padding-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+}
+.doc-eyebrow {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--blue);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+.doc-title {
+  font-family: var(--mono);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+  line-height: 1.2;
+  text-wrap: balance;
+  margin-bottom: 10px;
+}
+.doc-subtitle {
+  font-size: 15px;
+  color: var(--text2);
+  max-width: 580px;
+  line-height: 1.6;
+}
+
+.section {
+  margin-bottom: 56px;
+  scroll-margin-top: 24px;
+}
+.section-label {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--blue);
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+}
+h2 {
+  font-family: var(--mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 16px;
+  text-wrap: balance;
+}
+h3 {
+  font-family: var(--mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text);
+  margin: 24px 0 10px;
+}
+p {
+  color: var(--text2);
+  max-width: 66ch;
+  margin-bottom: 12px;
+}
+strong { color: var(--text); font-weight: 600; }
+code {
+  font-family: var(--mono);
+  font-size: 12px;
+  background: var(--s2);
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  padding: 1px 6px;
+  color: var(--teal);
+}
+
+hr { border: none; border-top: 1px solid var(--border); margin: 32px 0; }
+
+/* ── CALLOUT BOXES ──────────────────────────────────────────────── */
+.callout {
+  border-left: 3px solid var(--blue);
+  background: var(--blue-bg);
+  border-radius: 0 var(--radius) var(--radius) 0;
+  padding: 12px 16px;
+  margin: 16px 0;
+  font-size: 13px;
+  color: var(--text2);
+}
+.callout.warn { border-left-color: var(--amber); background: var(--amber-bg); }
+.callout.danger { border-left-color: var(--red); background: var(--red-bg); }
+.callout.success { border-left-color: var(--green); background: var(--green-bg); }
+.callout strong { color: inherit; }
+
+/* ── FLOW DIAGRAMS ──────────────────────────────────────────────── */
+.flow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0;
+  margin: 20px 0;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+.flow-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: var(--s2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  min-width: 100px;
+  text-align: center;
+  position: relative;
+  flex-shrink: 0;
+}
+.flow-node .node-type {
+  font-family: var(--mono);
+  font-size: 9px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  margin-bottom: 3px;
+}
+.flow-node .node-name {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text);
+}
+.flow-node.blue  { border-color: var(--blue);  background: var(--blue-bg); }
+.flow-node.green { border-color: var(--green); background: var(--green-bg); }
+.flow-node.amber { border-color: var(--amber); background: var(--amber-bg); }
+.flow-node.red   { border-color: var(--red);   background: var(--red-bg); }
+.flow-node.purple { border-color: var(--purple); background: rgba(167,139,250,.1); }
+.flow-node.teal  { border-color: var(--teal);  background: rgba(45,212,191,.1); }
+
+.flow-arrow {
+  color: var(--text3);
+  font-size: 14px;
+  padding: 0 4px;
+  flex-shrink: 0;
+}
+
+/* ── PAGE ARCHITECTURE DIAGRAM ──────────────────────────────────── */
+.arch-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  margin: 20px 0;
+}
+.arch-row {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.arch-box {
+  flex: 1;
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px 14px;
+}
+.arch-box.main-box {
+  border-color: var(--blue);
+  background: var(--blue-bg);
+}
+.arch-box.sub-box {
+  border-color: var(--border2);
+}
+.arch-box .ab-label {
+  font-family: var(--mono);
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+.arch-box .ab-title {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+}
+.arch-box .ab-steps {
+  font-size: 11px;
+  color: var(--text2);
+  line-height: 1.8;
+}
+.arch-box .ab-step {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.ab-step-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--blue);
+  flex-shrink: 0;
+}
+.ab-step-dot.green { background: var(--green); }
+.ab-step-dot.amber { background: var(--amber); }
+
+/* ── TABLES ─────────────────────────────────────────────────────── */
+.table-wrap { overflow-x: auto; margin: 16px 0; }
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 12.5px;
+  font-variant-numeric: tabular-nums;
+}
+th {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .07em;
+  color: var(--text3);
+  padding: 8px 12px;
+  text-align: left;
+  border-bottom: 1px solid var(--border2);
+}
+td {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  color: var(--text2);
+  vertical-align: top;
+}
+tr:last-child td { border-bottom: none; }
+td code { font-size: 11px; }
+
+/* ── STEP SEQUENCE ──────────────────────────────────────────────── */
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  margin: 20px 0;
+}
+.step {
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+.step::before {
+  content: '';
+  position: absolute;
+  left: 17px;
+  top: 38px;
+  bottom: 0;
+  width: 1px;
+  background: var(--border);
+}
+.step:last-child::before { display: none; }
+.step-num {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--s2);
+  border: 1px solid var(--border2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.step-body {
+  padding-bottom: 24px;
+  flex: 1;
+}
+.step-title {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.step-desc { font-size: 13px; color: var(--text2); max-width: 60ch; }
+
+/* ── NODE GRID (LangGraph) ──────────────────────────────────────── */
+.node-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0;
+}
+.node-card {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 12px;
+}
+.node-card.active { border-color: var(--blue); }
+.nc-index {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  margin-bottom: 4px;
+}
+.nc-name {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 5px;
+}
+.nc-desc { font-size: 11.5px; color: var(--text2); line-height: 1.5; }
+
+/* ── VARIABLE FLOW ──────────────────────────────────────────────── */
+.var-flow {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+  overflow-x: auto;
+  margin: 16px 0;
+  padding-bottom: 4px;
+}
+.var-page {
+  flex-shrink: 0;
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 14px;
+  min-width: 130px;
+}
+.var-page .vp-name {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 6px;
+  padding-bottom: 4px;
+  border-bottom: 1px solid var(--border);
+}
+.var-page .vp-var {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--amber);
+  line-height: 1.8;
+}
+.var-flow-arrow {
+  color: var(--text3);
+  font-size: 18px;
+  padding-top: 10px;
+  flex-shrink: 0;
+}
+
+/* ── SELECTOR TABLE ─────────────────────────────────────────────── */
+.sel-table td:first-child { font-family: var(--mono); font-size: 11px; color: var(--green); }
+.sel-table td:nth-child(2) { font-family: var(--mono); font-size: 11px; color: var(--teal); }
+
+/* ── SAUCEDEMO TIMELINE ─────────────────────────────────────────── */
+.timeline {
+  margin: 20px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+.tl-page {
+  display: flex;
+  gap: 0;
+}
+.tl-gutter {
+  width: 120px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  padding-right: 16px;
+  padding-top: 12px;
+}
+.tl-page-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--s2);
+  border: 1px solid var(--border2);
+  border-radius: 4px;
+  padding: 4px 8px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--blue);
+  white-space: nowrap;
+}
+.tl-line-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 4px;
+  flex-shrink: 0;
+}
+.tl-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--blue);
+  border: 2px solid var(--bg);
+  flex-shrink: 0;
+  margin-top: 14px;
+}
+.tl-vline {
+  width: 2px;
+  flex: 1;
+  background: var(--border);
+  min-height: 20px;
+}
+.tl-body {
+  flex: 1;
+  padding: 10px 0 20px 16px;
+}
+.tl-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+.tl-steps {
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.9;
+}
+.tl-step-row {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.tl-step-type {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text3);
+  min-width: 60px;
+}
+.tl-step-detail { color: var(--text2); font-size: 12px; }
+.tl-sel { font-family: var(--mono); font-size: 11px; color: var(--teal); }
+
+.tl-page:last-child .tl-vline { display: none; }
+
+/* ── CHECKLIST ──────────────────────────────────────────────────── */
+.checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin: 12px 0;
+}
+.check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--text2);
+}
+.check-mark {
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--green);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+/* ── CODE BLOCK ─────────────────────────────────────────────────── */
+.code-block {
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 12px 0;
+}
+.code-block pre {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text2);
+  line-height: 1.7;
+  margin: 0;
+}
+.code-block .k { color: var(--purple); }
+.code-block .s { color: var(--green); }
+.code-block .n { color: var(--teal); }
+.code-block .v { color: var(--amber); }
+.code-block .c { color: var(--text3); }
+
+/* ── BADGE ──────────────────────────────────────────────────────── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .04em;
+}
+.badge.blue   { background: var(--blue-bg);  color: var(--blue);  border: 1px solid var(--blue); }
+.badge.green  { background: var(--green-bg); color: var(--green); border: 1px solid var(--green); }
+.badge.amber  { background: var(--amber-bg); color: var(--amber); border: 1px solid var(--amber); }
+.badge.red    { background: var(--red-bg);   color: var(--red);   border: 1px solid var(--red); }
+
+/* ── LAYER DIAGRAM ──────────────────────────────────────────────── */
+.layers {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 20px 0;
+}
+.layer {
+  display: flex;
+  gap: 12px;
+  align-items: stretch;
+}
+.layer-label {
+  width: 80px;
+  flex-shrink: 0;
+  font-family: var(--mono);
+  font-size: 9.5px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  color: var(--text3);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  text-align: right;
+}
+.layer-content {
+  flex: 1;
+  background: var(--s1);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 10px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+.layer-content.blue  { border-color: var(--blue);  background: var(--blue-bg); }
+.layer-content.green { border-color: var(--green); background: var(--green-bg); }
+.layer-content.amber { border-color: var(--amber); background: var(--amber-bg); }
+.layer-content.teal  { border-color: var(--teal);  background: rgba(45,212,191,.08); }
+
+.layer-item {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text);
+}
+.layer-item small { font-size: 10px; color: var(--text3); display: block; }
+
+.layer-connector {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 0 2px 80px;
+}
+.layer-connector span { color: var(--text3); font-size: 13px; }
+</style>
+</head>
+<body>
+
+<!-- ── SIDEBAR ───────────────────────────────────────────────────── -->
+<nav class="sidebar">
+  <div class="sb-brand">
+    <div class="sb-brand-name">AgentUI</div>
+    <div class="sb-brand-sub">Framework Reference</div>
+  </div>
+
+  <div class="sb-section-label">Getting Started</div>
+  <a class="sb-link" href="#overview">Architecture Overview</a>
+  <a class="sb-link" href="#journey">User Journey</a>
+
+  <div class="sb-section-label">How It Works</div>
+  <a class="sb-link" href="#generation">LLM Generation Pipeline</a>
+  <a class="sb-link" href="#page-arch">Page Architecture Rules</a>
+  <a class="sb-link" href="#execution">Execution Engine</a>
+  <a class="sb-link" href="#variables">Variable System</a>
+  <a class="sb-link" href="#selectors">Selector Strategy</a>
+
+  <div class="sb-section-label">Enterprise Steps</div>
+  <a class="sb-link" href="#email-steps">Email Integration</a>
+  <a class="sb-link" href="#excel-steps">Excel Integration</a>
+  <a class="sb-link" href="#llm-extract">LLM Extraction</a>
+  <a class="sb-link" href="#var-conditions">Variable Conditions</a>
+  <a class="sb-link" href="#framework-ops">Framework Operations</a>
+  <a class="sb-link" href="#multi-app">Multi-App Patterns</a>
+
+  <div class="sb-section-label">Practical Guide</div>
+  <a class="sb-link" href="#saucedemo">SauceDemo Walkthrough</a>
+  <a class="sb-link" href="#any-app">Any Application</a>
+  <a class="sb-link" href="#scheduler">Scheduling</a>
+  <a class="sb-link" href="#monitoring">Debugging &amp; Monitoring</a>
+</nav>
+
+<!-- ── MAIN CONTENT ──────────────────────────────────────────────── -->
+<main class="content">
+
+<header class="doc-header">
+  <div class="doc-eyebrow">AgentUI Automation Framework</div>
+  <h1 class="doc-title">Complete Reference Guide</h1>
+  <p class="doc-subtitle">How the framework works end-to-end — from writing a plain-English prompt in Workflow Studio to a fully executed, scheduled automation running on any application.</p>
+</header>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="overview">
+  <div class="section-label">01 · Architecture</div>
+  <h2>What Is This Framework?</h2>
+
+  <p>AgentUI is an enterprise automation platform that turns plain-English descriptions of multi-step workflows into executing browser (or SAP, Excel, API) automations. It replaces hand-coded scripts with an LLM-generated, agent-executed pipeline that self-heals failures and can run on any application.</p>
+
+  <h3>Four Layers</h3>
+  <div class="layers">
+    <div class="layer">
+      <div class="layer-label">UI Layer</div>
+      <div class="layer-content blue">
+        <div class="layer-item">Workflow Studio<small>Design · Generate · Edit</small></div>
+        <div class="layer-item">Bot Manager<small>Run History · Schedules</small></div>
+        <div class="layer-item">Live Logs<small>WebSocket stream</small></div>
+      </div>
+    </div>
+    <div class="layer-connector"><span>↓ HTTP / WebSocket</span></div>
+    <div class="layer">
+      <div class="layer-label">API Layer</div>
+      <div class="layer-content amber">
+        <div class="layer-item">FastAPI server<small>localhost:8000</small></div>
+        <div class="layer-item">Task Queue<small>WorkerPool (4 workers)</small></div>
+        <div class="layer-item">Scheduler<small>APScheduler cron/interval</small></div>
+      </div>
+    </div>
+    <div class="layer-connector"><span>↓ async task dispatch</span></div>
+    <div class="layer">
+      <div class="layer-label">Framework</div>
+      <div class="layer-content green">
+        <div class="layer-item">WorkflowExecutor<small>Page orchestration</small></div>
+        <div class="layer-item">LangGraph Graph<small>10-node agent loop</small></div>
+        <div class="layer-item">VariableStore<small>Scope · Substitution</small></div>
+        <div class="layer-item">RunStore<small>File-based run records</small></div>
+      </div>
+    </div>
+    <div class="layer-connector"><span>↓ Playwright / API calls</span></div>
+    <div class="layer">
+      <div class="layer-label">Target</div>
+      <div class="layer-content teal">
+        <div class="layer-item">Browser<small>Chromium (Playwright)</small></div>
+        <div class="layer-item">SAP / Desktop<small>via SAP actions</small></div>
+        <div class="layer-item">Excel / DB<small>via adapters</small></div>
+        <div class="layer-item">REST API<small>via api_call steps</small></div>
+      </div>
+    </div>
+  </div>
+
+  <p>Each layer communicates with the one below it. The UI never touches the browser directly — it describes what to do, the framework figures out how.</p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="journey">
+  <div class="section-label">02 · User Journey</div>
+  <h2>End-to-End: Studio → Running Workflow</h2>
+
+  <div class="steps">
+
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Open Workflow Studio</div>
+        <div class="step-desc">Navigate to <code>http://localhost:8000/studio</code>. The Studio is a visual designer with a left activity palette, centre canvas, and right properties panel. Start the backend first: <code>uv run uvicorn api.main:app --reload --port 8000</code></div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Describe Your Automation</div>
+        <div class="step-desc">Click the sparkle button (Generate Workflow) and type every step the bot should perform. Be specific — each described action maps to one step in the workflow. Include test data as JSON blocks inside your description (credentials, form fields, product names).</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">LLM 3-Pass Generation</div>
+        <div class="step-desc">The backend runs a 3-pass pipeline: <strong>Generate</strong> (LLM converts your text to workflow JSON), <strong>Verify</strong> (auditor checks every step is present), <strong>Refine</strong> (if score &lt; 85%, gaps are patched). You see Phase 1 / Phase 2 / Phase 3 progress bars in real time.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Review the Generated Workflow</div>
+        <div class="step-desc">Pages appear as tabs (Main, Login, Products, Checkout, Logout). The canvas shows each step. Check that: sub-pages have <code>input_vars</code> set, selectors look right for your site, if_branch steps have both a condition and selector.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">5</div>
+      <div class="step-body">
+        <div class="step-title">Set Variable Values</div>
+        <div class="step-desc">In the Properties panel (right side), variables are now shown <strong>page by page</strong> — Login variables, Products variables, Checkout variables. Check default values are correct. You can edit any value directly.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">6</div>
+      <div class="step-body">
+        <div class="step-title">Execute</div>
+        <div class="step-desc">Click Execute Workflow. The run drawer opens showing variables grouped by page. Override any values for this specific run. Click Execute — the workflow is queued to a worker.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">7</div>
+      <div class="step-body">
+        <div class="step-title">Watch Live Execution</div>
+        <div class="step-desc">The console at the bottom streams every step as it executes. You see: page started → step executed → step verified → page done. A browser window opens on your machine and you can watch the bot act in real time.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">8</div>
+      <div class="step-body">
+        <div class="step-title">Review Results in Bot Manager</div>
+        <div class="step-desc">Open Bot Manager (<code>http://localhost:8000</code>). The run appears with status (success / failed), duration, pages executed, and a link to screenshots. Click Details to see every step's before/after screenshot and the full log.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">9</div>
+      <div class="step-body">
+        <div class="step-title">Save the Workflow</div>
+        <div class="step-desc">Press <code>Ctrl+S</code> in the Studio. This saves the workflow to browser localStorage (key: <code>agentui_workflow_&lt;name&gt;</code>) and also to the current-workflow slot (<code>agentui_current_workflow</code>) so the Scheduler can pick it up.</div>
+      </div>
+    </div>
+
+    <div class="step">
+      <div class="step-num">10</div>
+      <div class="step-body">
+        <div class="step-title">Schedule It</div>
+        <div class="step-desc">In Bot Manager → Schedules → New Schedule. The workflow dropdown auto-populates from your saved workflows and recent successful runs. Pick a cron expression or interval, click Create — the bot now runs on its own schedule.</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="generation">
+  <div class="section-label">03 · LLM Pipeline</div>
+  <h2>Workflow Generation: 3-Pass Pipeline</h2>
+
+  <p>When you click Generate, the backend at <code>POST /api/workflow/generate</code> runs up to three sequential LLM calls to turn your prompt into verified workflow JSON.</p>
+
+  <div class="flow">
+    <div class="flow-node blue">
+      <div class="node-type">Pass 1</div>
+      <div class="node-name">Generate</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node amber">
+      <div class="node-type">Pass 2</div>
+      <div class="node-name">Verify</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node green">
+      <div class="node-type">Pass 3</div>
+      <div class="node-name">Refine</div>
+    </div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node teal">
+      <div class="node-type">Output</div>
+      <div class="node-name">Workflow JSON</div>
+    </div>
+  </div>
+
+  <h3>Pass 1 — Generate</h3>
+  <p>The <strong>GENERATION_SYSTEM</strong> prompt instructs the LLM to map every described action to a step type (<code>click</code>, <code>type_text</code>, <code>navigate</code>, <code>if_branch</code>, etc.), produce a flat page architecture, and use correct selectors. The LLM outputs raw JSON. Max tokens: 5000 (Groq) or 8192 (Anthropic).</p>
+
+  <h3>Pass 2 — Verify</h3>
+  <p>The <strong>VERIFICATION_SYSTEM</strong> prompt audits the generated workflow against your original requirements. It counts matched vs. missing steps, checks structural rules (no <code>invoke_workflow</code> in sub-pages), scores completeness 0–100, and returns a JSON audit report.</p>
+
+  <div class="callout warn">
+    <strong>Score thresholds:</strong> 95–100 = complete, 80–94 = minor gaps, 60–79 = significant missing steps, &lt;60 = major phases absent. Pass 3 fires when score &lt; 85 and provider is not Groq.
+  </div>
+
+  <h3>Pass 3 — Refine (non-Groq only)</h3>
+  <p>If Pass 2 found gaps, the LLM receives the list of missing steps and the current workflow JSON and produces a corrected version. Pass 2 runs again to confirm the refined workflow scores higher before it replaces the original.</p>
+
+  <h3>Groq Free Tier</h3>
+  <p>Groq's free tier allows ~5000 tokens per call and has strict per-minute limits. Pass 3 is skipped to avoid 429 rate-limit errors, and a 3-second delay is inserted between passes. The structural validator in the executor catches any remaining issues before the run starts.</p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="page-arch">
+  <div class="section-label">04 · Page Architecture</div>
+  <h2>The Flat Orchestration Rule</h2>
+
+  <p>Every workflow follows a strict flat architecture inspired by UiPath's REFramework. There is exactly one orchestrator page (<strong>main</strong>) and any number of worker sub-pages. Only <code>main</code> may invoke sub-pages. Sub-pages never call other sub-pages.</p>
+
+  <div class="arch-grid">
+    <div class="arch-row">
+      <div class="arch-box main-box" style="max-width:100%">
+        <div class="ab-label">Orchestrator · isMain: true</div>
+        <div class="ab-title">main</div>
+        <div class="ab-steps">
+          <div class="ab-step"><div class="ab-step-dot"></div>invoke_workflow → login</div>
+          <div class="ab-step"><div class="ab-step-dot"></div>invoke_workflow → products</div>
+          <div class="ab-step"><div class="ab-step-dot"></div>invoke_workflow → checkout</div>
+          <div class="ab-step"><div class="ab-step-dot"></div>invoke_workflow → logout</div>
+          <div class="ab-step"><div class="ab-step-dot"></div>end_workflow</div>
+        </div>
+      </div>
+    </div>
+    <div class="arch-row">
+      <div class="arch-box sub-box">
+        <div class="ab-label">Sub-page · browser</div>
+        <div class="ab-title">login</div>
+        <div class="ab-steps">
+          <div class="ab-step"><div class="ab-step-dot green"></div>navigate</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>type_text × 2</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>click · wait</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>screenshot</div>
+        </div>
+      </div>
+      <div class="arch-box sub-box">
+        <div class="ab-label">Sub-page · browser</div>
+        <div class="ab-title">products</div>
+        <div class="ab-steps">
+          <div class="ab-step"><div class="ab-step-dot green"></div>scroll</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>if_branch × N</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>click cart</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>screenshot</div>
+        </div>
+      </div>
+      <div class="arch-box sub-box">
+        <div class="ab-label">Sub-page · browser</div>
+        <div class="ab-title">checkout</div>
+        <div class="ab-steps">
+          <div class="ab-step"><div class="ab-step-dot green"></div>click checkout</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>type_text × 3</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>click finish</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>screenshot</div>
+        </div>
+      </div>
+      <div class="arch-box sub-box">
+        <div class="ab-label">Sub-page · browser</div>
+        <div class="ab-title">logout</div>
+        <div class="ab-steps">
+          <div class="ab-step"><div class="ab-step-dot green"></div>click hamburger</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>click logout</div>
+          <div class="ab-step"><div class="ab-step-dot green"></div>wait login form</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="callout danger">
+    <strong>Never do this:</strong> login page with <code>invoke_workflow → products</code>. Sub-pages invoking other sub-pages causes double execution, variables to flow to the wrong scope, and timeouts on already-navigated pages. The framework pre-flight validator rejects workflows with this structure before any browser opens.
+  </div>
+
+  <h3>Sub-page Requirements</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Field</th><th>Required</th><th>Purpose</th></tr>
+      <tr><td><code>goal</code></td><td><span class="badge green">required</span></td><td>One-sentence NL goal used if LLM planner is needed. Include variable references: <em>"Log in to {site_url} using {username}"</em></td></tr>
+      <tr><td><code>app_type</code></td><td><span class="badge green">required</span></td><td><code>browser</code>, <code>sap</code>, <code>excel</code>, <code>email</code>, <code>api</code>, <code>database</code>, <code>desktop</code></td></tr>
+      <tr><td><code>url_pattern</code></td><td><span class="badge amber">recommended</span></td><td>Regex matched against current URL to confirm the page loaded (e.g. <code>/inventory\.html</code>)</td></tr>
+      <tr><td><code>input_vars</code></td><td><span class="badge amber">if receiving data</span></td><td>Array of variable names passed from main's invoke step (e.g. <code>["username","password"]</code>)</td></tr>
+      <tr><td><code>output_vars</code></td><td><span class="badge blue">optional</span></td><td>Variables the page writes back to the parent scope</td></tr>
+    </table>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="execution">
+  <div class="section-label">05 · Execution Engine</div>
+  <h2>LangGraph Orchestration: 10 Nodes</h2>
+
+  <p>Each sub-page executes as one autonomous agent task. The task runs through a <strong>LangGraph</strong> state machine graph. The agent tries to complete the page's goal, self-heals failures, and escalates to a human if all recovery options are exhausted.</p>
+
+  <div class="flow" style="flex-wrap:wrap;gap:6px;margin-bottom:16px">
+    <div class="flow-node blue" style="min-width:90px"><div class="node-type">node 1</div><div class="node-name">goal_parser</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node blue" style="min-width:90px"><div class="node-type">node 2</div><div class="node-name">planner</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node blue" style="min-width:90px"><div class="node-type">node 3</div><div class="node-name">screen_observer</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node green" style="min-width:90px"><div class="node-type">node 4</div><div class="node-name">executor</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node green" style="min-width:90px"><div class="node-type">node 5</div><div class="node-name">verifier</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node amber" style="min-width:90px"><div class="node-type">node 6</div><div class="node-name">self_healer</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node amber" style="min-width:90px"><div class="node-type">node 7</div><div class="node-name">dynamic_replanner</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node red" style="min-width:90px"><div class="node-type">node 8</div><div class="node-name">human_escalator</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node teal" style="min-width:90px"><div class="node-type">node 9</div><div class="node-name">kg_updater</div></div>
+    <div class="flow-arrow">→</div>
+    <div class="flow-node teal" style="min-width:90px"><div class="node-type">node 10</div><div class="node-name">reporter</div></div>
+  </div>
+
+  <div class="node-grid">
+    <div class="node-card active">
+      <div class="nc-index">Node 1</div>
+      <div class="nc-name">goal_parser</div>
+      <div class="nc-desc">Reads the page goal and determines <code>app_type</code> (browser, sap, etc.) and high-level intent. Parses any structured data passed via <code>input_data_json</code>.</div>
+    </div>
+    <div class="node-card active">
+      <div class="nc-index">Node 2</div>
+      <div class="nc-name">planner</div>
+      <div class="nc-desc">Builds the execution plan. If the page has explicit CSS/XPath selectors, uses them directly (LLM bypassed — faster). Otherwise calls the LLM to plan actions from the NL goal.</div>
+    </div>
+    <div class="node-card active">
+      <div class="nc-index">Node 3</div>
+      <div class="nc-name">screen_observer</div>
+      <div class="nc-desc">Takes a screenshot and optionally runs OmniParser for element detection. Provides visual context to other nodes. Runs before and after each step group.</div>
+    </div>
+    <div class="node-card active">
+      <div class="nc-index">Node 4</div>
+      <div class="nc-name">executor</div>
+      <div class="nc-desc">Executes each plan step against Playwright (click, type, navigate, scroll, wait, branch eval, etc.). Uses 7-layer element detection: CSS → XPath → text= → ARIA → visual → LLM fallback.</div>
+    </div>
+    <div class="node-card">
+      <div class="nc-index">Node 5</div>
+      <div class="nc-name">verifier</div>
+      <div class="nc-desc">After each step, compares before/after screenshots to confirm a visible change occurred. Flags steps where the screen did not change (possible silent failure).</div>
+    </div>
+    <div class="node-card">
+      <div class="nc-index">Node 6</div>
+      <div class="nc-name">self_healer</div>
+      <div class="nc-desc">On step failure: Stage 1 — wait 2s and retry. Stage 2 — try alternative selector from knowledge graph. Stage 3 — scroll to element and retry. Handles transient timing failures automatically.</div>
+    </div>
+    <div class="node-card">
+      <div class="nc-index">Node 7</div>
+      <div class="nc-name">dynamic_replanner</div>
+      <div class="nc-desc">If self-healing fails, calls the LLM with full context (goal, current page screenshot, error) to generate a completely new plan adapted to the current page state.</div>
+    </div>
+    <div class="node-card">
+      <div class="nc-index">Node 8</div>
+      <div class="nc-name">human_escalator</div>
+      <div class="nc-desc">If dynamic replanning also fails, marks the task for human review (HITL). The run pauses and waits for manual intervention via the Bot Manager UI.</div>
+    </div>
+    <div class="node-card">
+      <div class="nc-index">Node 9</div>
+      <div class="nc-name">kg_updater</div>
+      <div class="nc-desc">On success, records which selectors and strategies worked for this page into the knowledge graph. Future runs on the same app benefit from this accumulated knowledge.</div>
+    </div>
+    <div class="node-card">
+      <div class="nc-index">Node 10</div>
+      <div class="nc-name">reporter</div>
+      <div class="nc-desc">Generates a structured report: steps executed, step counts, duration, success rate, extracted data. Logs to <code>logs.jsonl</code> in the run directory.</div>
+    </div>
+  </div>
+
+  <h3>The CSS Short-Circuit</h3>
+  <p>When a step has a selector starting with <code>#</code>, <code>.</code>, <code>[</code>, <code>//</code>, <code>xpath=</code>, <code>text=</code>, or <code>role=</code>, the planner skips the LLM entirely and executes the step directly. This is how LLM-generated workflows run fast and deterministically — the LLM designs the selector once, the framework executes it every time without re-calling the LLM.</p>
+  <p>This is visible in the debug log as: <code>Page 'Login': using 8 user-defined steps (CSS selectors detected — LLM planner bypassed)</code></p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="variables">
+  <div class="section-label">06 · Variables</div>
+  <h2>Variable System</h2>
+
+  <p>Variables are the data layer of your workflow. They carry test data, credentials, and extracted values between pages. Every <code>{variable_name}</code> reference in a selector, text, URL, or config value is substituted at execution time.</p>
+
+  <h3>Scopes</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Scope</th><th>When to Use</th><th>Behaviour</th></tr>
+      <tr><td><code>Global</code></td><td>Data available to every page in the workflow</td><td>Set at workflow start, readable/writable from any page</td></tr>
+      <tr><td><code>Input</code></td><td>Values the user provides at run time (overridable)</td><td>Shown in the Execute drawer; user can change before running</td></tr>
+      <tr><td><code>Output</code></td><td>Data extracted during execution (for use downstream)</td><td>Written by a page, readable by later pages via <code>out_args</code></td></tr>
+      <tr><td><code>Local</code></td><td>Scratch variables within one page</td><td>Not persisted beyond the page</td></tr>
+      <tr><td><code>Loop</code></td><td>Loop iteration variable (<code>loop_for_each</code>)</td><td>Current item in the collection being iterated</td></tr>
+    </table>
+  </div>
+
+  <h3>How Variables Flow Between Pages</h3>
+  <p>When main invokes a sub-page, it passes variables via <code>input_data_json</code> and <code>in_args</code>. The sub-page receives them in its own <code>VariableStore</code> scope. After the sub-page finishes, values listed in <code>out_args</code> are written back into the parent scope.</p>
+
+  <div class="var-flow">
+    <div class="var-page">
+      <div class="vp-name">main (global scope)</div>
+      <div class="vp-var">{username}</div>
+      <div class="vp-var">{password}</div>
+      <div class="vp-var">{product1}</div>
+      <div class="vp-var">{product2}</div>
+      <div class="vp-var">{first_name}</div>
+      <div class="vp-var">{last_name}</div>
+      <div class="vp-var">{zip_postal_code}</div>
+    </div>
+    <div class="var-flow-arrow">→</div>
+    <div class="var-page">
+      <div class="vp-name">login</div>
+      <div class="vp-var">{username}</div>
+      <div class="vp-var">{password}</div>
+    </div>
+    <div class="var-flow-arrow">→</div>
+    <div class="var-page">
+      <div class="vp-name">products</div>
+      <div class="vp-var">{product1}</div>
+      <div class="vp-var">{product2}</div>
+    </div>
+    <div class="var-flow-arrow">→</div>
+    <div class="var-page">
+      <div class="vp-name">checkout</div>
+      <div class="vp-var">{first_name}</div>
+      <div class="vp-var">{last_name}</div>
+      <div class="vp-var">{zip_postal_code}</div>
+    </div>
+    <div class="var-flow-arrow">→</div>
+    <div class="var-page">
+      <div class="vp-name">logout</div>
+      <div class="vp-var"><em style="color:var(--text3);font-size:10px">no input vars</em></div>
+    </div>
+  </div>
+
+  <h3>Substitution Syntax</h3>
+  <p>Use <code>{variable_name}</code> anywhere in a step's config. The <code>VariableStore.substitute()</code> call replaces it at execution time:</p>
+  <div class="code-block"><pre><span class="c">// In the workflow JSON (what you write):</span>
+<span class="s">"selector"</span>: <span class="v">"text={product1}"</span>
+
+<span class="c">// At execution time, after substitution:</span>
+<span class="s">"selector"</span>: <span class="v">"text=Sauce Labs Onesie"</span></pre></div>
+
+  <div class="callout">
+    <strong>Where to set variable values:</strong> In the Studio Properties panel, variables are shown grouped by which page uses them. In the Execute drawer, you override them per-run. The workflow JSON stores defaults — the override only applies to the current run.
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="selectors">
+  <div class="section-label">07 · Selectors</div>
+  <h2>Selector Strategy</h2>
+
+  <p>Selectors are how the executor finds elements on the page. Good selectors are stable (survive page reloads and minor UI updates), generic (don't embed dynamic values like product slugs), and specific (match exactly one element).</p>
+
+  <h3>Selector Types — Use in This Order</h3>
+  <div class="table-wrap">
+    <table class="sel-table">
+      <tr><th>Type</th><th>Example</th><th>When to Use</th></tr>
+      <tr>
+        <td>ID</td>
+        <td><code>#login-button</code></td>
+        <td>Always preferred. IDs are unique and stable.</td>
+      </tr>
+      <tr>
+        <td>data-test attribute</td>
+        <td><code>[data-test="checkout"]</code></td>
+        <td>Test attributes are designed for automation — use them whenever present.</td>
+      </tr>
+      <tr>
+        <td>data-test prefix</td>
+        <td><code>[data-test^="add-to-cart"]</code></td>
+        <td>When the full attribute value contains a dynamic slug. <code>^=</code> matches the prefix only.</td>
+      </tr>
+      <tr>
+        <td>Class</td>
+        <td><code>.inventory_list</code></td>
+        <td>Use for containers and state checks, not individual buttons.</td>
+      </tr>
+      <tr>
+        <td>Playwright text=</td>
+        <td><code>text={product1}</code></td>
+        <td>Finds elements by visible text content. <strong>Use with variables</strong> to avoid hardcoding item names.</td>
+      </tr>
+      <tr>
+        <td>ARIA role</td>
+        <td><code>role=button[name="Login"]</code></td>
+        <td>Good fallback when no ID or test attribute is available.</td>
+      </tr>
+      <tr>
+        <td>XPath</td>
+        <td><code>//button[contains(text(),'Submit')]</code></td>
+        <td>Last resort. Fragile — breaks on DOM structure changes.</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="callout danger">
+    <strong>Never embed dynamic content in a selector.</strong> Writing <code>[data-test="add-to-cart-sauce-labs-onesie"]</code> hardcodes a product slug. When the product changes, the selector breaks. Use <code>[data-test^="add-to-cart"]</code> + navigate to the product's detail page first instead.
+  </div>
+
+  <h3>Selectors for Unknown Applications</h3>
+  <p>When automating a new site: open Chrome DevTools → right-click the element → Inspect → look for <code>id</code>, <code>data-test</code>, <code>data-testid</code>, or <code>data-cy</code> attributes. If none exist, use the visible text with <code>text=</code>. Paste what you find into your prompt as JSON examples — the LLM will generate correct selectors in the workflow.</p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="saucedemo">
+  <div class="section-label">08 · Live Example</div>
+  <h2>SauceDemo: Complete End-to-End Walkthrough</h2>
+
+  <p>This section traces the <strong>Saucedemo Complete Workflow</strong> that ran successfully as <code>run_20260707_180223_cd154be8</code> — 4 pages executed, 26.3 seconds, 100% success.</p>
+
+  <h3>Workflow Variables</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Variable</th><th>Value</th><th>Scope</th><th>Used In Page</th></tr>
+      <tr><td><code>{username}</code></td><td>standard_user</td><td>Global</td><td>login</td></tr>
+      <tr><td><code>{password}</code></td><td>secret_sauce</td><td>Global</td><td>login</td></tr>
+      <tr><td><code>{product1}</code></td><td>Sauce Labs Onesie</td><td>Global</td><td>products (if_branch selector)</td></tr>
+      <tr><td><code>{product2}</code></td><td>Sauce Labs Backpack</td><td>Global</td><td>products (if_branch selector)</td></tr>
+      <tr><td><code>{first_name}</code></td><td>Soumya</td><td>Global</td><td>checkout</td></tr>
+      <tr><td><code>{last_name}</code></td><td>Sahoo</td><td>Global</td><td>checkout</td></tr>
+      <tr><td><code>{zip_postal_code}</code></td><td>751002</td><td>Global</td><td>checkout</td></tr>
+    </table>
+  </div>
+
+  <h3>Execution Timeline</h3>
+
+  <div class="timeline">
+
+    <!-- MAIN -->
+    <div class="tl-page">
+      <div class="tl-gutter"><div class="tl-page-badge">main</div></div>
+      <div class="tl-line-wrap"><div class="tl-dot" style="background:var(--blue)"></div><div class="tl-vline"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Main — Orchestrator</div>
+        <div class="tl-steps">
+          <div class="tl-step-row"><span class="tl-step-type">invoke</span><span class="tl-step-detail">→ login (passes username, password)</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">invoke</span><span class="tl-step-detail">→ products (passes product1, product2)</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">invoke</span><span class="tl-step-detail">→ checkout (passes first_name, last_name, zip_postal_code)</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">invoke</span><span class="tl-step-detail">→ logout</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">end</span><span class="tl-step-detail">end_workflow</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN -->
+    <div class="tl-page">
+      <div class="tl-gutter"><div class="tl-page-badge" style="color:var(--green)">login</div></div>
+      <div class="tl-line-wrap"><div class="tl-dot" style="background:var(--green)"></div><div class="tl-vline"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Login — 8 steps, ~2.8s</div>
+        <div class="tl-steps">
+          <div class="tl-step-row"><span class="tl-step-type">navigate</span><span class="tl-step-detail"><span class="tl-sel">https://www.saucedemo.com/</span></span></div>
+          <div class="tl-step-row"><span class="tl-step-type">wait</span><span class="tl-step-detail"><span class="tl-sel">#login-button</span> — confirms login page loaded</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">screenshot</span><span class="tl-step-detail">checkpoint: login page before interaction</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">type</span><span class="tl-step-detail"><span class="tl-sel">#user-name</span> ← <code>{username}</code> → "standard_user"</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">type</span><span class="tl-step-detail"><span class="tl-sel">#password</span> ← <code>{password}</code> → "secret_sauce"</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">click</span><span class="tl-step-detail"><span class="tl-sel">#login-button</span></span></div>
+          <div class="tl-step-row"><span class="tl-step-type">wait</span><span class="tl-step-detail"><span class="tl-sel">.inventory_list</span> — confirms products page loaded</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">screenshot</span><span class="tl-step-detail">checkpoint: products page after login</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PRODUCTS -->
+    <div class="tl-page">
+      <div class="tl-gutter"><div class="tl-page-badge" style="color:var(--amber)">products</div></div>
+      <div class="tl-line-wrap"><div class="tl-dot" style="background:var(--amber)"></div><div class="tl-vline"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Products — 16 steps, ~12s</div>
+        <div class="tl-steps">
+          <div class="tl-step-row"><span class="tl-step-type">scroll</span><span class="tl-step-detail">down 50% — ensures all products visible</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">if_branch</span><span class="tl-step-detail">element_exists <span class="tl-sel">text={product1}</span> → <strong>YES</strong></span></div>
+          <div class="tl-step-row"><span class="tl-step-type">  click</span><span class="tl-step-detail"><span class="tl-sel">text=Sauce Labs Onesie</span> — navigates to detail page</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">  wait</span><span class="tl-step-detail"><span class="tl-sel">[data-test^="add-to-cart"]</span> — detail page loaded</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">  click</span><span class="tl-step-detail"><span class="tl-sel">[data-test^="add-to-cart"]</span> — adds Onesie to cart ✓</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">  click</span><span class="tl-step-detail"><span class="tl-sel">#back-to-products</span> — returns to product list</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">scroll</span><span class="tl-step-detail">down then up — ensure Backpack visible</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">if_branch</span><span class="tl-step-detail">element_exists <span class="tl-sel">text={product2}</span> → <strong>YES</strong></span></div>
+          <div class="tl-step-row"><span class="tl-step-type">  click</span><span class="tl-step-detail"><span class="tl-sel">text=Sauce Labs Backpack</span> — navigates to detail page</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">  click</span><span class="tl-step-detail"><span class="tl-sel">[data-test^="add-to-cart"]</span> — adds Backpack to cart ✓ (cart = 2)</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">  click</span><span class="tl-step-detail"><span class="tl-sel">#back-to-products</span> — returns to product list</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">click</span><span class="tl-step-detail"><span class="tl-sel">.shopping_cart_link</span> — opens cart</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">wait</span><span class="tl-step-detail"><span class="tl-sel">[data-test="checkout"]</span> — cart page loaded, both items present</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">screenshot</span><span class="tl-step-detail">checkpoint: cart shows Onesie + Backpack ✓</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- CHECKOUT -->
+    <div class="tl-page">
+      <div class="tl-gutter"><div class="tl-page-badge" style="color:var(--purple)">checkout</div></div>
+      <div class="tl-line-wrap"><div class="tl-dot" style="background:var(--purple)"></div><div class="tl-vline"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Checkout — 15 steps, ~8s</div>
+        <div class="tl-steps">
+          <div class="tl-step-row"><span class="tl-step-type">click</span><span class="tl-step-detail"><span class="tl-sel">[data-test="checkout"]</span> — proceed to checkout info</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">wait</span><span class="tl-step-detail"><span class="tl-sel">[data-test="firstName"]</span> — checkout form loaded</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">screenshot</span><span class="tl-step-detail">checkpoint: checkout info page</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">type</span><span class="tl-step-detail"><span class="tl-sel">[data-test="firstName"]</span> ← <code>{first_name}</code> → "Soumya"</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">type</span><span class="tl-step-detail"><span class="tl-sel">[data-test="lastName"]</span> ← <code>{last_name}</code> → "Sahoo"</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">type</span><span class="tl-step-detail"><span class="tl-sel">[data-test="postalCode"]</span> ← <code>{zip_postal_code}</code> → "751002"</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">click</span><span class="tl-step-detail"><span class="tl-sel">[data-test="continue"]</span></span></div>
+          <div class="tl-step-row"><span class="tl-step-type">wait</span><span class="tl-step-detail"><span class="tl-sel">[data-test="finish"]</span> — order overview loaded</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">screenshot</span><span class="tl-step-detail">checkpoint: order overview ✓</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">click</span><span class="tl-step-detail"><span class="tl-sel">[data-test="finish"]</span> — places order</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">wait</span><span class="tl-step-detail"><span class="tl-sel">[data-test="back-to-products"]</span> — "Thank you for your order!"</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">screenshot</span><span class="tl-step-detail">checkpoint: order complete ✓</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">click</span><span class="tl-step-detail"><span class="tl-sel">[data-test="back-to-products"]</span> — returns home</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGOUT -->
+    <div class="tl-page">
+      <div class="tl-gutter"><div class="tl-page-badge" style="color:var(--teal)">logout</div></div>
+      <div class="tl-line-wrap"><div class="tl-dot" style="background:var(--teal)"></div></div>
+      <div class="tl-body">
+        <div class="tl-title">Logout — 3 steps, ~1s</div>
+        <div class="tl-steps">
+          <div class="tl-step-row"><span class="tl-step-type">click</span><span class="tl-step-detail"><span class="tl-sel">#react-burger-menu-btn</span> — opens navigation menu</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">click</span><span class="tl-step-detail"><span class="tl-sel">#logout_sidebar_link</span> — logs out</span></div>
+          <div class="tl-step-row"><span class="tl-step-type">wait</span><span class="tl-step-detail"><span class="tl-sel">#login-button</span> — confirms returned to login page ✓</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="callout success">
+    <strong>Key design decisions in this workflow:</strong> Products are found with <code>text={product1}</code> (variable-based, not hardcoded slug). Add-to-cart uses <code>[data-test^="add-to-cart"]</code> (starts-with, not full attribute). Logout is its own separate page — not embedded in checkout. These patterns work on any similar e-commerce site, not just SauceDemo.
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="any-app">
+  <div class="section-label">09 · Generic Guide</div>
+  <h2>Automating Any Application</h2>
+
+  <p>The framework is generic — it works on any site or application. Here's the repeatable process for any new automation.</p>
+
+  <h3>Step 1: Identify the flow phases</h3>
+  <p>Break your automation into logical phases. Each phase becomes one sub-page. Common phases: Login, Navigate, Find Data, Interact, Extract, Fill Form, Submit, Verify, Logout.</p>
+
+  <h3>Step 2: Collect selectors from DevTools</h3>
+  <div class="checklist">
+    <div class="check-item"><div class="check-mark">[1]</div>Open Chrome DevTools (F12) on your target application</div>
+    <div class="check-item"><div class="check-mark">[2]</div>Right-click each key element → Inspect</div>
+    <div class="check-item"><div class="check-mark">[3]</div>Look for: <code>id</code>, <code>data-test</code>, <code>data-testid</code>, <code>data-cy</code>, <code>aria-label</code></div>
+    <div class="check-item"><div class="check-mark">[4]</div>Note the URL pattern for each phase (e.g. <code>/dashboard</code>, <code>/checkout/step-2</code>)</div>
+    <div class="check-item"><div class="check-mark">[5]</div>Note any dynamic values (order IDs, product slugs) — these should become variables</div>
+  </div>
+
+  <h3>Step 3: Write your prompt</h3>
+  <p>In Workflow Studio, describe your automation step by step. Include:</p>
+  <div class="code-block"><pre><span class="c">Website: https://your-app.com/
+
+Navigate to the login page.
+Enter username and password.
+Click the Sign In button.
+
+Use this test data:
+{
+  "username": "testuser@company.com",
+  "password": "MyPassword123"
+}
+
+Navigate to the Orders section.
+Find order number {order_id}.
+Click on the order to open its detail.
+Extract the status text from the status badge.
+Take a screenshot for confirmation.
+
+Click the top-right user menu.
+Click Sign Out.
+Verify the login page appears.</span></pre></div>
+
+  <h3>Step 4: Generate and review</h3>
+  <div class="checklist">
+    <div class="check-item"><div class="check-mark">✓</div>After generation, check every page has a <code>goal</code> field describing what it does</div>
+    <div class="check-item"><div class="check-mark">✓</div>Check that <code>input_vars</code> lists the variables each page needs (login needs username/password)</div>
+    <div class="check-item"><div class="check-mark">✓</div>Check the main page — it should have only <code>invoke_workflow</code> steps, one per phase</div>
+    <div class="check-item"><div class="check-mark">✓</div>Check that sub-pages have no <code>invoke_workflow</code> steps inside them</div>
+    <div class="check-item"><div class="check-mark">✓</div>Check selectors — if you gave DevTools selectors in your prompt, confirm they appear</div>
+  </div>
+
+  <h3>Step 5: Fix common issues</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Symptom</th><th>Cause</th><th>Fix</th></tr>
+      <tr><td>Timeout waiting for element</td><td>Selector wrong, or page hasn't loaded yet</td><td>Open the app in browser, DevTools → copy correct selector. Add a <code>wait_element</code> after navigation.</td></tr>
+      <tr><td>Branch always evaluates NO</td><td>Condition selector not matching</td><td>Change to <code>text={variable}</code> selector and ensure the variable value is correct.</td></tr>
+      <tr><td>Structural validation error</td><td>Sub-page has <code>invoke_workflow</code></td><td>Use Refine — the refinement instructions will fix the page architecture automatically.</td></tr>
+      <tr><td>Variables not substituted</td><td>Variable scope wrong or name typo</td><td>Check variable names in Properties panel exactly match <code>{name}</code> usage in steps.</td></tr>
+      <tr><td>Page 2 fails immediately</td><td>Page 1 left the browser in unexpected state</td><td>Add a <code>wait_element</code> at the start of page 2 to confirm the expected page is loaded before acting.</td></tr>
+    </table>
+  </div>
+
+  <h3>Multi-Application Workflows</h3>
+  <p>When automating across multiple apps (e.g., extract data from a website, then post to SAP), set different <code>app_type</code> values on sub-pages: <code>browser</code> for web, <code>sap</code> for SAP GUI, <code>excel</code> for spreadsheets. Variables flow between app types the same way — pass them via <code>input_data_json</code> on the invoke step. The variable panel in the Execute drawer will group your variables by application type automatically.</p>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="scheduler">
+  <div class="section-label">10 · Scheduler</div>
+  <h2>Scheduling Workflows</h2>
+
+  <p>Once a workflow runs successfully, schedule it to run automatically on a cron expression or interval.</p>
+
+  <h3>Quick Start</h3>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">1</div>
+      <div class="step-body">
+        <div class="step-title">Save the workflow in Studio</div>
+        <div class="step-desc">Press <strong>Ctrl+S</strong> in Workflow Studio. This saves to localStorage and makes the workflow available to the scheduler.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">2</div>
+      <div class="step-body">
+        <div class="step-title">Open Bot Manager → Schedules → New Schedule</div>
+        <div class="step-desc">The workflow dropdown automatically lists: the active Studio workflow (📌), manually saved workflows, and workflows from recent successful runs. Select yours.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">3</div>
+      <div class="step-body">
+        <div class="step-title">Set the trigger</div>
+        <div class="step-desc"><strong>Cron:</strong> use standard 5-field cron (<code>0 9 * * *</code> = every day at 9am). Common presets are shown. <strong>Interval:</strong> number of minutes between runs.</div>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">4</div>
+      <div class="step-body">
+        <div class="step-title">Optionally override variables</div>
+        <div class="step-desc">The Variables JSON field lets you override specific variable values for scheduled runs — useful for running the same workflow with different credentials or test data sets.</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>Cron Reference</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Expression</th><th>Meaning</th></tr>
+      <tr><td><code>0 9 * * *</code></td><td>Every day at 9:00 AM</td></tr>
+      <tr><td><code>0 9 * * 1-5</code></td><td>Weekdays (Mon–Fri) at 9:00 AM</td></tr>
+      <tr><td><code>0 8 * * 1</code></td><td>Monday at 8:00 AM</td></tr>
+      <tr><td><code>0 */2 * * *</code></td><td>Every 2 hours</td></tr>
+      <tr><td><code>*/30 * * * *</code></td><td>Every 30 minutes</td></tr>
+      <tr><td><code>0 0 1 * *</code></td><td>First of every month at midnight</td></tr>
+    </table>
+  </div>
+
+  <div class="callout">
+    <strong>Scheduled runs appear in Run History</strong> with trigger type "scheduled". The schedule's last-run time and next-run time are shown in the Schedules table. Use the ▶ Run Now button to trigger a manual execution of a scheduled workflow without waiting for its next scheduled time.
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════════════════════════════════════ -->
+<section class="section" id="monitoring">
+  <div class="section-label">11 · Monitoring</div>
+  <h2>Debugging &amp; Monitoring</h2>
+
+  <h3>Run History</h3>
+  <p>Every run stores its state in <code>output/runs/&lt;run_id&gt;/</code>. The folder contains:</p>
+  <div class="table-wrap">
+    <table>
+      <tr><th>File</th><th>Contents</th></tr>
+      <tr><td><code>metadata.json</code></td><td>Status, duration, pages_executed, pages_total, error message, variable values at end</td></tr>
+      <tr><td><code>workflow.json</code></td><td>Exact workflow JSON that was executed — use this to re-run or schedule</td></tr>
+      <tr><td><code>logs.jsonl</code></td><td>Structured JSON log per step — every action, result, timing, and error</td></tr>
+      <tr><td><code>screenshots/</code></td><td>Before/after screenshot for every step, named <code>NNN_stepname_before.png</code></td></tr>
+    </table>
+  </div>
+
+  <h3>Reading the Debug Log</h3>
+  <div class="code-block"><pre><span class="c"># CSS selectors detected — LLM was bypassed (fast path)</span>
+<span class="n">Page 'Login': using 8 user-defined steps (CSS selectors detected — LLM planner bypassed)</span>
+
+<span class="c"># Each step: type → selector, then result</span>
+<span class="n">STEP 3: type → #user-name</span>
+<span class="n">STEP 3 OK (dom) 848ms</span>
+
+<span class="c"># Branch evaluation — look for YES/NO</span>
+<span class="n">Branch 'element_exists' on 'text=Sauce Labs Onesie': YES → 5 sub-step(s)</span>
+
+<span class="c"># Self-healer triggered</span>
+<span class="k">HEAL stage 1: wait 2s and retry</span>
+<span class="k">Heal stage 1 succeeded: wait 2s and retry</span>
+
+<span class="c"># Page completed</span>
+<span class="v">Report: 8/8 steps OK, 2765ms total</span></pre></div>
+
+  <h3>Common Failure Patterns</h3>
+  <div class="table-wrap">
+    <table>
+      <tr><th>Log message</th><th>What it means</th><th>Action</th></tr>
+      <tr><td><code>Timeout 30000ms exceeded</code></td><td>Element never appeared in DOM in 30s</td><td>Verify selector is correct. Check that the previous step actually navigated to the right page.</td></tr>
+      <tr><td><code>Branch '...' NO → 0 sub-step(s)</code></td><td>Condition evaluated false — branch path skipped</td><td>Expected? If not, check the condition selector. Should it be <code>text={variable}</code> instead of a hardcoded ID?</td></tr>
+      <tr><td><code>Structural validation failed</code></td><td>Workflow has a sub-page with <code>invoke_workflow</code></td><td>Regenerate with the Generate button (not Refine). The new GENERATION_SYSTEM prevents this.</td></tr>
+      <tr><td><code>Attempt to overwrite 'name' in LogRecord</code></td><td>Log call used a reserved Python key</td><td>Fixed in logger.py — reserved keys are auto-prefixed with <code>kw_</code>.</td></tr>
+      <tr><td><code>screen did NOT change after 'navigate'</code></td><td>Verifier warning — not always an error</td><td>Navigate to the same URL that was already loaded. Safe to ignore if next steps succeed.</td></tr>
+    </table>
+  </div>
+
+  <h3>Cleaning Up Runs</h3>
+  <p>In Bot Manager → Run History header: <strong>✕ Clear Failed</strong> deletes all failed runs. <strong>✕ Clear All</strong> deletes everything. Runs stuck in "running" state after a server crash are automatically recovered to "failed" when the server restarts.</p>
+
+  <h3>Starting the Backend</h3>
+  <div class="code-block"><pre><span class="c"># From the UI_Applications_Agents directory:</span>
+<span class="n">uv run uvicorn api.main:app --reload --port 8000</span>
+
+<span class="c"># Or with standard Python venv:</span>
+<span class="n">python -m uvicorn api.main:app --reload --port 8000</span>
+
+<span class="c"># Then open:</span>
+<span class="v">http://localhost:8000          </span><span class="c"> → Bot Manager</span>
+<span class="v">http://localhost:8000/studio   </span><span class="c"> → Workflow Studio</span></pre></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ EMAIL -->
+<section class="section" id="email-steps">
+  <div class="section-label">Enterprise Steps</div>
+  <h2>Email Integration</h2>
+  <p>Email pages use <code>app_type: "email"</code>. The framework connects via IMAP/SMTP — credentials come from the workflow's <code>input_data</code>, never hardcoded.</p>
+
+  <h3>Step Reference</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Step type</th><th>Config fields</th><th>What it does</th></tr>
+    <tr><td><code>read_email</code></td><td><code>folder</code>, <code>filters</code>, <code>variable</code></td><td>Returns list of email objects: <code>[{subject, from, to, body, uid, has_attachments}]</code>. <code>filters</code>: <code>"unread"</code>, <code>"today"</code>, <code>"subject:CCR"</code>, or <code>""</code></td></tr>
+    <tr><td><code>send_email</code></td><td><code>to</code>, <code>subject_body</code></td><td>Sends email. <code>subject_body</code> = <code>"Subject | Body text"</code>. To attach: append <code>\nATTACHMENT:{file_path}</code></td></tr>
+    <tr><td><code>email_reply</code></td><td><code>message_id</code>, <code>body</code></td><td>Replies to a specific message by UID</td></tr>
+    <tr><td><code>email_download_attachments</code></td><td><code>uid</code>, <code>save_dir</code></td><td>Downloads attachments from the given email UID to a directory</td></tr>
+    <tr><td><code>email_move</code></td><td><code>uid</code>, <code>folder</code></td><td>Moves email to a folder (e.g. <code>"Processed"</code>)</td></tr>
+    <tr><td><code>get_otp</code></td><td>(none)</td><td>Reads inbox, extracts OTP/verification code, returns as <code>extracted.otp</code></td></tr>
+  </table></div>
+
+  <h3>Typical Email Trigger Pattern</h3>
+  <div class="callout callout-blue">
+    <strong>Rule:</strong> Never use regex to extract IDs from email body. Email formats change. Always use <code>extract_with_llm</code> after <code>read_email</code>.
+  </div>
+  <div class="code-block"><pre><span class="c">// 1. Read inbox (returns list of email objects)</span>
+{<span class="k">"type"</span>: <span class="v">"read_email"</span>, <span class="k">"config"</span>: {<span class="k">"folder"</span>: <span class="v">"INBOX"</span>, <span class="k">"filters"</span>: <span class="v">"unread"</span>, <span class="k">"variable"</span>: <span class="v">"emails"</span>}}
+
+<span class="c">// 2. Extract structured data with LLM (no regex, format-agnostic)</span>
+{<span class="k">"type"</span>: <span class="v">"extract_with_llm"</span>, <span class="k">"config"</span>: {
+  <span class="k">"selector"</span>: <span class="v">""</span>,
+  <span class="k">"prompt"</span>: <span class="v">"From this email: extract id_value (CCR or NFID number), id_type (CCR or NFID), requester_email. Return JSON."</span>,
+  <span class="k">"variable"</span>: <span class="v">"email_data"</span>
+}}
+
+<span class="c">// 3. Store individual fields for downstream steps</span>
+{<span class="k">"type"</span>: <span class="v">"set_variable"</span>, <span class="k">"config"</span>: {<span class="k">"name"</span>: <span class="v">"order_id"</span>, <span class="k">"value"</span>: <span class="v">"{email_data.id_value}"</span>}}
+
+<span class="c">// 4. Branch by id_type (variable condition — no browser)</span>
+{<span class="k">"type"</span>: <span class="v">"if_branch"</span>, <span class="k">"config"</span>: {
+  <span class="k">"condition"</span>: <span class="v">"variable_contains"</span>,
+  <span class="k">"variable_ref"</span>: <span class="v">"{id_type}"</span>,
+  <span class="k">"match"</span>: <span class="v">"CCR"</span>
+}, <span class="k">"yes_steps"</span>: [...], <span class="k">"no_steps"</span>: [...]}</pre></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ EXCEL -->
+<section class="section" id="excel-steps">
+  <div class="section-label">Enterprise Steps</div>
+  <h2>Excel Integration</h2>
+  <p>Excel pages use <code>app_type: "excel"</code>. The page config must include <code>excel_file: "{excel_file_path}"</code> — the path comes from a variable, never hardcoded.</p>
+
+  <h3>Step Reference</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Step type</th><th>Key config</th><th>Notes</th></tr>
+    <tr><td><code>excel_read</code></td><td><code>range</code>, <code>sheet</code>, <code>variable</code></td><td>Returns list of row dicts</td></tr>
+    <tr><td><code>excel_write</code></td><td><code>range</code>, <code>value</code></td><td>Write a value or variable to a cell/range</td></tr>
+    <tr><td><code>excel_write_table</code></td><td><code>sheet</code>, <code>value</code></td><td><code>value</code> = list of dicts → auto-headers, or <code>{"headers":[...],"rows":[[...]]}</code></td></tr>
+    <tr><td><code>excel_append</code></td><td><code>sheet</code>, <code>value</code></td><td>Appends one row. <code>value</code> = dict or list</td></tr>
+    <tr><td><code>excel_filter</code></td><td><code>range</code>, <code>criteria</code>, <code>variable</code></td><td><code>criteria</code>: <code>"Status=Pending"</code></td></tr>
+    <tr><td><code>excel_read_cell</code></td><td><code>cell</code>, <code>sheet</code>, <code>variable</code></td><td>Read a single cell value</td></tr>
+    <tr><td><code>excel_write_cell</code></td><td><code>cell</code>, <code>value</code></td><td>Write a single cell</td></tr>
+    <tr><td><code>excel_save</code></td><td>(none)</td><td>Flush all changes to disk</td></tr>
+    <tr><td><code>excel_get_sheets</code></td><td><code>variable</code></td><td>Returns list of sheet names</td></tr>
+    <tr><td><code>excel_add_sheet</code></td><td><code>name</code></td><td>Creates a new sheet</td></tr>
+  </table></div>
+
+  <h3>Write Collected Rows Pattern</h3>
+  <div class="code-block"><pre><span class="c">// After collecting rows from portal into a list variable...</span>
+
+<span class="c">// Write entire table in one step (auto-generates headers)</span>
+{<span class="k">"type"</span>: <span class="v">"excel_write_table"</span>, <span class="k">"config"</span>: {
+  <span class="k">"sheet"</span>: <span class="v">"KGP_Data"</span>,
+  <span class="k">"value"</span>: <span class="v">"{kgp_rows}"</span>
+}}
+
+<span class="c">// Always save at the end</span>
+{<span class="k">"type"</span>: <span class="v">"excel_save"</span>, <span class="k">"config"</span>: {}}</pre></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ LLM EXTRACTION -->
+<section class="section" id="llm-extract">
+  <div class="section-label">Enterprise Steps</div>
+  <h2>LLM-Based Data Extraction</h2>
+  <p><code>extract_with_llm</code> replaces regex and fixed-selector extraction. It reads any text source (page DOM, email body, PDF content, table HTML) and returns structured JSON — the format adapts to whatever the LLM finds, not what was hardcoded at design time.</p>
+
+  <div class="callout callout-amber">
+    <strong>When to use <code>extract_with_llm</code> vs <code>get_text</code>:</strong><br>
+    Use <code>get_text</code> when you know the exact selector and the value has a predictable fixed format.<br>
+    Use <code>extract_with_llm</code> whenever: the source is an email body, unstructured page text, a PDF, or any situation where the format may vary across records.
+  </div>
+
+  <h3>Config</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Field</th><th>Value</th></tr>
+    <tr><td><code>selector</code></td><td>CSS selector to scope the extraction. Leave empty <code>""</code> for full page or email body.</td></tr>
+    <tr><td><code>prompt</code></td><td>Natural language instruction. Be explicit about field names and output format.</td></tr>
+    <tr><td><code>variable</code></td><td>Variable name to store the returned JSON object.</td></tr>
+  </table></div>
+
+  <h3>Examples</h3>
+  <div class="code-block"><pre><span class="c">// Extract order details from an order confirmation page</span>
+{<span class="k">"type"</span>: <span class="v">"extract_with_llm"</span>, <span class="k">"config"</span>: {
+  <span class="k">"selector"</span>: <span class="v">"#order-summary"</span>,
+  <span class="k">"prompt"</span>: <span class="v">"Extract: po_number (10-digit), supplier_name, delivery_date. Return JSON."</span>,
+  <span class="k">"variable"</span>: <span class="v">"order_data"</span>
+}}
+
+<span class="c">// Extract all line items from a dynamic results table</span>
+{<span class="k">"type"</span>: <span class="v">"extract_with_llm"</span>, <span class="k">"config"</span>: {
+  <span class="k">"selector"</span>: <span class="v">"table.results"</span>,
+  <span class="k">"prompt"</span>: <span class="v">"Extract all rows as an array. Each row: {material_id, description, quantity, unit_price}. Return JSON array."</span>,
+  <span class="k">"variable"</span>: <span class="v">"line_items"</span>
+}}
+
+<span class="c">// Then access fields via set_variable</span>
+{<span class="k">"type"</span>: <span class="v">"set_variable"</span>, <span class="k">"config"</span>: {
+  <span class="k">"name"</span>: <span class="v">"supplier_name"</span>,
+  <span class="k">"value"</span>: <span class="v">"{order_data.supplier_name}"</span>
+}}
+
+<span class="c">// Then loop over the line_items array</span>
+{<span class="k">"type"</span>: <span class="v">"loop_for_each"</span>, <span class="k">"config"</span>: {
+  <span class="k">"items_variable"</span>: <span class="v">"line_items"</span>,
+  <span class="k">"item_variable"</span>: <span class="v">"row"</span>
+}, <span class="k">"children"</span>: [
+  {<span class="k">"type"</span>: <span class="v">"log_message"</span>, <span class="k">"config"</span>: {<span class="k">"message"</span>: <span class="v">"Processing {row.material_id}: {row.description}"</span>}}
+]}</pre></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ VARIABLE CONDITIONS -->
+<section class="section" id="var-conditions">
+  <div class="section-label">Enterprise Steps</div>
+  <h2>Variable Conditions in Branches</h2>
+  <p>Use variable conditions in <code>if_branch</code> to route a workflow based on extracted data values — without needing to check the browser DOM. This is how the framework handles dynamic vendor routing, status checks, and type-based branching.</p>
+
+  <h3>Config Structure</h3>
+  <div class="code-block"><pre>{<span class="k">"type"</span>: <span class="v">"if_branch"</span>, <span class="k">"config"</span>: {
+  <span class="k">"condition"</span>: <span class="v">"variable_contains"</span>,  <span class="c">// condition type</span>
+  <span class="k">"variable_ref"</span>: <span class="v">"{supplier_name}"</span>,  <span class="c">// value to test (substituted at runtime)</span>
+  <span class="k">"match"</span>: <span class="v">"KGP"</span>                       <span class="c">// comparison value</span>
+}, <span class="k">"yes_steps"</span>: [...], <span class="k">"no_steps"</span>: [...]}</pre></div>
+
+  <h3>Available Conditions</h3>
+  <div class="table-wrap"><table>
+    <tr><th>condition</th><th>match field</th><th>True when</th></tr>
+    <tr><td><code>variable_equals</code></td><td>required</td><td>Exact match (case-sensitive)</td></tr>
+    <tr><td><code>variable_not_equals</code></td><td>required</td><td>Not exact match</td></tr>
+    <tr><td><code>variable_contains</code></td><td>required</td><td>Substring found (case-insensitive)</td></tr>
+    <tr><td><code>variable_not_contains</code></td><td>required</td><td>Substring not found</td></tr>
+    <tr><td><code>variable_not_empty</code></td><td>optional</td><td>Variable has a non-empty value</td></tr>
+    <tr><td><code>variable_empty</code></td><td>optional</td><td>Variable is blank or missing</td></tr>
+    <tr><td><code>variable_matches</code></td><td>regex string</td><td><code>re.search(match, value)</code> succeeds</td></tr>
+    <tr><td><code>variable_greater_than</code></td><td>number</td><td>Numeric: value &gt; match</td></tr>
+    <tr><td><code>variable_less_than</code></td><td>number</td><td>Numeric: value &lt; match</td></tr>
+  </table></div>
+
+  <h3>3-Way Vendor Routing Example</h3>
+  <div class="code-block"><pre><span class="c">// Main page — orchestrates vendor branch after extraction</span>
+<span class="c">// invoke_workflow → extract_supplier (sets supplier_name variable)</span>
+<span class="c">// invoke_workflow → route_vendor (branches on supplier_name)</span>
+
+<span class="c">// route_vendor sub-page (pure execution, no invoke_workflow):</span>
+{<span class="k">"type"</span>: <span class="v">"if_branch"</span>, <span class="k">"name"</span>: <span class="v">"Route by supplier"</span>, <span class="k">"config"</span>: {
+  <span class="k">"condition"</span>: <span class="v">"variable_contains"</span>,
+  <span class="k">"variable_ref"</span>: <span class="v">"{supplier_name}"</span>,
+  <span class="k">"match"</span>: <span class="v">"KGP"</span>
+}, <span class="k">"yes_steps"</span>: [
+  {<span class="k">"type"</span>: <span class="v">"navigate"</span>, <span class="k">"config"</span>: {<span class="k">"url"</span>: <span class="v">"{kgp_portal_url}"</span>}},
+  ...
+], <span class="k">"no_steps"</span>: [
+  {<span class="k">"type"</span>: <span class="v">"if_branch"</span>, <span class="k">"config"</span>: {
+    <span class="k">"condition"</span>: <span class="v">"variable_contains"</span>,
+    <span class="k">"variable_ref"</span>: <span class="v">"{supplier_name}"</span>,
+    <span class="k">"match"</span>: <span class="v">"GoFoton"</span>
+  }, <span class="k">"yes_steps"</span>: [...], <span class="k">"no_steps"</span>: [...]}
+]}</pre></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ FRAMEWORK OPS -->
+<section class="section" id="framework-ops">
+  <div class="section-label">Enterprise Steps</div>
+  <h2>Framework Operations</h2>
+  <p>Steps with <code>app: "framework"</code> operate purely on variables — no browser, no external service. Use them to transform data between app calls.</p>
+
+  <h3>Step Reference</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Step type</th><th>Config</th><th>Purpose</th></tr>
+    <tr><td><code>set_variable</code></td><td><code>name</code>, <code>value</code></td><td>Store a value. <code>value</code> can reference other variables via <code>{var}</code></td></tr>
+    <tr><td><code>append_list</code></td><td><code>list_variable</code>, <code>value</code></td><td>Append an item to a list variable (creates list if absent)</td></tr>
+    <tr><td><code>format_string</code></td><td><code>output_variable</code>, <code>template</code></td><td>Build a string from a template with <code>{variable}</code> tokens</td></tr>
+    <tr><td><code>log_message</code></td><td><code>message</code></td><td>Write a message to the run log (supports <code>{variables}</code>)</td></tr>
+    <tr><td><code>hitl_review</code></td><td><code>question</code>, <code>output_variable</code></td><td>Pause execution, show question to operator, resume when answered</td></tr>
+    <tr><td><code>loop_for_each</code></td><td><code>items_variable</code>, <code>item_variable</code></td><td>Iterate over a JSON array variable. Children execute per item.</td></tr>
+  </table></div>
+
+  <h3>Also: New Browser Actions</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Step type</th><th>Config</th><th>Purpose</th></tr>
+    <tr><td><code>press_key</code></td><td><code>key</code>, <code>selector</code></td><td>Press a key. Aliases: <code>enter</code>, <code>esc</code>, <code>tab</code>, <code>f5</code>. Selector is optional focus target.</td></tr>
+    <tr><td><code>click_nth_row</code></td><td><code>table_selector</code>, <code>row_index</code></td><td>Click row N (1-based) in a table — avoids needing to know link text at design time</td></tr>
+    <tr><td><code>count_elements</code></td><td><code>selector</code>, <code>variable</code></td><td>Count matching elements, store count as variable</td></tr>
+    <tr><td><code>get_current_url</code></td><td><code>variable</code></td><td>Store the current browser URL as a variable</td></tr>
+    <tr><td><code>wait_for_download</code></td><td><code>trigger_selector</code>, <code>variable</code></td><td>Click a download button, wait for file, store file path as variable</td></tr>
+    <tr><td><code>upload_file</code></td><td><code>selector</code>, <code>file_path</code></td><td>Upload a file via <code>&lt;input type=file&gt;</code></td></tr>
+  </table></div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════ MULTI-APP PATTERNS -->
+<section class="section" id="multi-app">
+  <div class="section-label">Enterprise Steps</div>
+  <h2>Multi-App Workflow Patterns</h2>
+
+  <h3>Email-Triggered Data Collection</h3>
+  <p>The most common enterprise pattern: a Gmail/Outlook trigger fires the workflow. LLM extracts the order ID from the email body. The framework navigates vendor portals, collects data, writes Excel, and sends a status email — all without any hardcoded IDs or selectors.</p>
+  <div class="code-block"><pre><span class="c">// Main page orchestrates the full flow:</span>
+invoke_workflow → read_trigger_email    <span class="c">// app_type: email</span>
+invoke_workflow → extract_order_id      <span class="c">// extract_with_llm on email body</span>
+invoke_workflow → portal_login          <span class="c">// app_type: browser</span>
+invoke_workflow → search_and_extract    <span class="c">// extract_with_llm on portal page</span>
+invoke_workflow → route_by_supplier     <span class="c">// if_branch variable_contains</span>
+  yes_steps → vendor_kgp_page          <span class="c">// app_type: browser</span>
+  no_steps  → vendor_gofoton_or_eplus  <span class="c">// nested if_branch</span>
+invoke_workflow → write_excel_report    <span class="c">// app_type: excel</span>
+invoke_workflow → send_status_email     <span class="c">// app_type: email</span></pre></div>
+
+  <h3>Loop-Based Batch Processing</h3>
+  <div class="code-block"><pre><span class="c">// Read all pending rows from Excel</span>
+excel_filter  → criteria="Status=Pending" → pending_rows
+
+<span class="c">// Loop over each row</span>
+loop_for_each → items_variable: "pending_rows", item_variable: "row"
+  children:
+    navigate  → url: "{row.portal_url}"
+    type_text → selector: "#search", text: "{row.order_id}"
+    extract_with_llm → "Extract status and tracking number. Return JSON."
+    excel_write_cell → cell: "{row.status_cell}", value: "{extracted.status}"
+    append_list → list_variable: "processed", value: "{row.order_id}"
+
+<span class="c">// Save after loop</span>
+excel_save
+format_string → "{processed.length} rows processed"
+send_email    → subject: "Batch complete | {processed.length} updated"</pre></div>
+
+  <h3>Supported app_type Values</h3>
+  <div class="table-wrap"><table>
+    <tr><th>app_type</th><th>Agent</th><th>Example pages</th></tr>
+    <tr><td><code>browser</code></td><td>BrowserAgent (Playwright)</td><td>Web portal login, data entry, scraping</td></tr>
+    <tr><td><code>email</code></td><td>EmailAgent (IMAP/SMTP)</td><td>Read trigger email, send status report</td></tr>
+    <tr><td><code>excel</code></td><td>ExcelAgent (openpyxl)</td><td>Read source data, write results table</td></tr>
+    <tr><td><code>api</code></td><td>APIAgent (httpx)</td><td>REST polling, webhook POST, OAuth flows</td></tr>
+    <tr><td><code>database</code></td><td>DatabaseAgent (SQLAlchemy)</td><td>SQL query, status update, audit insert</td></tr>
+    <tr><td><code>sap</code></td><td>SAPAgent (win32com)</td><td>ME23N, FB60 transactions</td></tr>
+    <tr><td><code>file</code></td><td>FileAgent (pathlib)</td><td>Read CSV, move attachment, list folder</td></tr>
+  </table></div>
+</section>
+
+</main>
+
+<script>
+// Highlight the active sidebar link on scroll
+const sections = document.querySelectorAll('.section');
+const links = document.querySelectorAll('.sb-link');
+const obs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      links.forEach(l => l.classList.remove('active'));
+      const target = document.querySelector(`.sb-link[href="#${e.target.id}"]`);
+      if (target) target.classList.add('active');
+    }
+  });
+}, { rootMargin: '-20% 0px -70% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+
+</body>
+</html>

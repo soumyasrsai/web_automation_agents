@@ -1,0 +1,1854 @@
+{
+  "app_id": "browser",
+  "last_updated": "2026-07-07T13:33:02.516596",
+  "pages": {
+    "https://www.saucedemo.com/inventory.html": {
+      "page_type": "",
+      "avg_load_ms": 0.0,
+      "popups": [],
+      "error_patterns": [],
+      "elements": {
+        "https://www.saucedemo.com/": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 8204,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "#user-name": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1033,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "#password": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 135,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            },
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-06",
+              "last_loss": ""
+            }
+          ]
+        },
+        "#login-button": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 32,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            },
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-06",
+              "last_loss": ""
+            }
+          ]
+        },
+        ".title": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 5,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "input[name='user-name']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "input[name='password']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "input[type='submit']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "#add-to-cart-sauce-labs-onesie": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "#add-to-cart-sauce-labs-backpack": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "first name input field": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "uia",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "ocr",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            }
+          ]
+        },
+        "title": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            }
+          ]
+        },
+        "username input": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "password input": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "login button": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-01",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Add to cart button for each product": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            }
+          ]
+        },
+        "inventory list": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            }
+          ]
+        },
+        "username input field": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-01",
+              "last_loss": ""
+            }
+          ]
+        },
+        "password input field": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-01",
+              "last_loss": ""
+            }
+          ]
+        },
+        ".inventory_list": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 11,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Add to cart button for Sauce Labs Onesie": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-06",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Add to cart button for Sauce Labs Backpack": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-06",
+              "last_loss": ""
+            }
+          ]
+        },
+        "first name field": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-01"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-01"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-01"
+            }
+          ]
+        },
+        "first name": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 6,
+              "last_win": "",
+              "last_loss": "2026-07-01"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 6,
+              "last_win": "",
+              "last_loss": "2026-07-01"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 6,
+              "last_win": "",
+              "last_loss": "2026-07-01"
+            }
+          ]
+        },
+        "Take Screenshot of Login Page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 5,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "shopping cart link": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            }
+          ]
+        },
+        "shopping cart": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 6,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 6,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 6,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            }
+          ]
+        },
+        "Add to cart button for Sauce Labs Bike Light": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-06",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Add to cart button for Sauce Labs Bolt T-Shirt": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-06",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Add to cart button for Sauce Labs Fleece Jacket": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-06",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Open Menu": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-06",
+              "last_loss": ""
+            }
+          ]
+        },
+        "cart link": {
+          "best_layer": "detection_engine",
+          "strategies": [
+            {
+              "layer": "detection_engine",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-06",
+              "last_loss": ""
+            }
+          ]
+        },
+        "cart list": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 6,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 6,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 6,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            }
+          ]
+        },
+        "Take Screenshot of Products Page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 4,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "inventory details name": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 5,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 5,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 5,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            }
+          ]
+        },
+        "Take screenshot of login page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take screenshot of dashboard": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 12,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "text=Sauce Labs Onesie": {
+          "best_layer": "branch_eval",
+          "strategies": [
+            {
+              "layer": "branch_eval",
+              "selector": "",
+              "wins": 4,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test^='add-to-cart']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 16,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take screenshot of Sauce Labs Onesie page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "#back-to-products": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 8,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "text=Sauce Labs Backpack": {
+          "best_layer": "branch_eval",
+          "strategies": [
+            {
+              "layer": "branch_eval",
+              "selector": "",
+              "wins": 4,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take screenshot of Sauce Labs Backpack page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        ".shopping_cart_link": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 4,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Login Page Screenshot": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Dashboard Screenshot": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Sauce Labs Onesie Page Screenshot": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Sauce Labs Backpack Page Screenshot": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        }
+      }
+    },
+    "about:blank": {
+      "page_type": "",
+      "avg_load_ms": 0.0,
+      "popups": [],
+      "error_patterns": [],
+      "elements": {
+        "input[name='user-name']": {
+          "best_layer": "vision_llm",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "uia",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "coord:427,318",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "coord:640,477",
+              "wins": 4,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        }
+      }
+    },
+    "https://www.saucedemo.com/": {
+      "page_type": "",
+      "avg_load_ms": 0.0,
+      "popups": [],
+      "error_patterns": [],
+      "elements": {
+        "username": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "uia",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "coord:350,250",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "dom",
+              "selector": "#user-name",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "password": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "[id='password']",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "login-button": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "[id='login-button']",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            }
+          ]
+        },
+        "username input field": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "uia",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "ocr",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            }
+          ]
+        },
+        "password input field": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "uia",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "ocr",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            }
+          ]
+        },
+        "login button": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "uia",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "ocr",
+              "selector": "",
+              "wins": 0,
+              "losses": 1,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            }
+          ]
+        },
+        "login": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "#login-button",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-06-30",
+              "last_loss": ""
+            },
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            }
+          ]
+        },
+        "user name": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 2,
+              "last_win": "",
+              "last_loss": "2026-07-06"
+            }
+          ]
+        },
+        "[data-test='checkout']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='firstName']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take Screenshot of Checkout Page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='lastName']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='postalCode']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='continue']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='finish']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take Screenshot of Overview Page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='back-to-products']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take Screenshot of Complete Page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        ".inventory_list": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take Screenshot of Products Page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "#react-burger-menu-btn": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 5,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "#logout_sidebar_link": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 5,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "#login-button": {
+          "best_layer": "branch_eval",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 5,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            },
+            {
+              "layer": "branch_eval",
+              "selector": "",
+              "wins": 4,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take Screenshot of Login Page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "shopping cart": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 3,
+              "last_win": "",
+              "last_loss": "2026-07-07"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 3,
+              "last_win": "",
+              "last_loss": "2026-07-07"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 3,
+              "last_win": "",
+              "last_loss": "2026-07-07"
+            }
+          ]
+        },
+        "Take screenshot of login page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Login Page Screenshot": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        }
+      }
+    },
+    "https://www.saucedemo.com/inventory-item.html": {
+      "page_type": "",
+      "avg_load_ms": 0.0,
+      "popups": [],
+      "error_patterns": [],
+      "elements": {
+        "Add to cart button for Sauce Labs Backpack": {
+          "best_layer": "",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "omniparser",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            },
+            {
+              "layer": "vision_llm",
+              "selector": "",
+              "wins": 0,
+              "losses": 4,
+              "last_win": "",
+              "last_loss": "2026-06-30"
+            }
+          ]
+        }
+      }
+    },
+    "https://www.saucedemo.com/cart.html": {
+      "page_type": "",
+      "avg_load_ms": 0.0,
+      "popups": [],
+      "error_patterns": [],
+      "elements": {
+        "page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "text=Sauce Labs Onesie": {
+          "best_layer": "branch_eval",
+          "strategies": [
+            {
+              "layer": "branch_eval",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "text=Sauce Labs Backpack": {
+          "best_layer": "branch_eval",
+          "strategies": [
+            {
+              "layer": "branch_eval",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        ".shopping_cart_link": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='checkout']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take Screenshot of Cart Page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        }
+      }
+    },
+    "https://www.saucedemo.com/checkout-step-two.html": {
+      "page_type": "",
+      "avg_load_ms": 0.0,
+      "popups": [],
+      "error_patterns": [],
+      "elements": {
+        "[data-test='checkout']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take screenshot of cart page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='firstName']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take screenshot of checkout page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='lastName']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='postalCode']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='continue']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='finish']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 2,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Take screenshot of overview page": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 1,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        }
+      }
+    },
+    "https://www.saucedemo.com/checkout-complete.html": {
+      "page_type": "",
+      "avg_load_ms": 0.0,
+      "popups": [],
+      "error_patterns": [],
+      "elements": {
+        "[data-test='checkout']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 6,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Cart Page Screenshot": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='firstName']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 6,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Checkout Page Screenshot": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='lastName']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='postalCode']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='continue']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='finish']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 6,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Overview Page Screenshot": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "[data-test='back-to-products']": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 6,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        },
+        "Complete Page Screenshot": {
+          "best_layer": "dom",
+          "strategies": [
+            {
+              "layer": "dom",
+              "selector": "",
+              "wins": 3,
+              "losses": 0,
+              "last_win": "2026-07-07",
+              "last_loss": ""
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,61 @@
+name: Invoice Processing
+description: Extract data from PDF invoice and create purchase order in SAP
+app_type: pdf
+priority: high
+max_retries: 3
+tags: [finance, invoice, sap]
+
+input_schema:
+  invoice_pdf_path: string
+  sap_company_code: string
+  sap_vendor_number: string
+
+steps:
+  - action: extract_fields
+    agent: pdf
+    target: "{{invoice_pdf_path}}"
+    value: "invoice_number,invoice_date,due_date,vendor_name,total_amount,currency,line_items,tax"
+
+  - action: validate_data
+    agent: doc
+    target: "{{invoice_pdf_path}}"
+    value: '{"invoice_number":{"required":true},"total_amount":{"required":true}}'
+
+  - action: navigate_tcode
+    agent: sap
+    target: "ME21N"
+
+  - action: type_field
+    agent: sap
+    target: "Company Code"
+    value: "{{sap_company_code}}"
+
+  - action: type_field
+    agent: sap
+    target: "Vendor"
+    value: "{{sap_vendor_number}}"
+
+  - action: type_field
+    agent: sap
+    target: "Amount"
+    value: "{{extracted.total_amount}}"
+
+  - action: press_key
+    agent: sap
+    target: "SAVE"
+
+  - action: read_status_bar
+    agent: sap
+    target: ""
+
+on_success:
+  - action: send
+    agent: email
+    target: "{{notification_email}}"
+    value: "Invoice Processed | Invoice {{extracted.invoice_number}} processed successfully. SAP document created."
+
+on_failure:
+  - action: send
+    agent: email
+    target: "{{notification_email}}"
+    value: "Invoice Processing Failed | Failed to process invoice {{invoice_pdf_path}}. Manual review required."

@@ -1,0 +1,46 @@
+name: Excel Reporting
+description: Generate weekly KPI report by querying database and populating Excel template
+app_type: excel
+priority: normal
+max_retries: 2
+tags: [report, excel, weekly, kpi]
+
+input_schema:
+  template_path: string
+  output_path: string
+  db_url: string
+  report_date: string
+
+steps:
+  - action: nl
+    agent: database
+    target: "Get total sales, order count, and top 10 products for the current week"
+
+  - action: read_range
+    agent: excel
+    target: "A1:A1"
+    value: "Summary"
+
+  - action: write_cell
+    agent: excel
+    target: "B2"
+    value: "{{extracted.total_sales}}"
+
+  - action: write_cell
+    agent: excel
+    target: "B3"
+    value: "{{extracted.order_count}}"
+
+  - action: append_row
+    agent: excel
+    target: "Data"
+    value: "{{extracted.top_products}}"
+
+  - action: export_pdf
+    agent: excel
+    target: "{{output_path}}"
+
+  - action: send
+    agent: email
+    target: "{{recipients}}"
+    value: "Weekly KPI Report | Please find the weekly KPI report attached."

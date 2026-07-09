@@ -1,0 +1,39 @@
+name: SAP Data Entry
+description: Automated data entry for SAP transactions from Excel source
+app_type: sap
+priority: normal
+max_retries: 3
+tags: [sap, data-entry]
+
+input_schema:
+  excel_file: string
+  transaction_code: string
+  field_mapping: object
+
+steps:
+  - action: read_range
+    agent: excel
+    target: "A1:Z1000"
+    value: "Sheet1"
+
+  - action: navigate_tcode
+    agent: sap
+    target: "{{transaction_code}}"
+
+  - action: type_field
+    agent: sap
+    target: "{{field_mapping.field1}}"
+    value: "{{extracted[0][0]}}"
+
+  - action: f4_help
+    agent: sap
+    target: "Material"
+    value: ""
+
+  - action: press_key
+    agent: sap
+    target: "ENTER"
+
+  - action: read_status_bar
+    agent: sap
+    target: ""

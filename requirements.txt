@@ -1,0 +1,109 @@
+# Generated from pyproject.toml — prefer: uv sync
+# Direct pip fallback: pip install -r requirements.txt
+# ── Core Framework ────────────────────────────────────────────────────────────
+langgraph>=0.2.0
+langchain>=0.3.0
+langchain-anthropic>=0.3.0
+anthropic>=0.40.0
+pydantic>=2.0.0
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+python-multipart>=0.0.12
+
+# ── Async & Concurrency ────────────────────────────────────────────────────────
+asyncio-throttle>=1.0.0
+aioredis>=2.0.0
+aiohttp>=3.10.0
+
+# ── Redis & Session ────────────────────────────────────────────────────────────
+redis>=5.0.0
+
+# ── Database ──────────────────────────────────────────────────────────────────
+sqlalchemy>=2.0.0
+alembic>=1.13.0
+psycopg2-binary>=2.9.0
+pymysql>=1.1.0
+pyodbc>=5.1.0
+
+# ── Browser Automation ────────────────────────────────────────────────────────
+playwright>=1.49.0
+
+# ── Desktop Automation ────────────────────────────────────────────────────────
+pywinauto>=0.6.8
+pyautogui>=0.9.54
+uiautomation>=2.0.18
+pygetwindow>=0.0.9
+
+# ── Vision & OCR ──────────────────────────────────────────────────────────────
+pillow>=11.0.0
+pytesseract>=0.3.13
+mss>=9.0.2
+numpy>=1.26.0
+opencv-python-headless>=4.10.0
+
+# ── SAP ───────────────────────────────────────────────────────────────────────
+pywin32>=308; sys_platform == "win32"
+
+# ── PDF ───────────────────────────────────────────────────────────────────────
+pymupdf>=1.24.0
+pdfplumber>=0.11.0
+pypdf>=4.3.0
+pdf2image>=1.17.0
+reportlab>=4.2.0
+
+# ── Excel ─────────────────────────────────────────────────────────────────────
+openpyxl>=3.1.5
+xlwings>=0.32.0
+pandas>=2.2.0
+
+# ── Google Sheets ─────────────────────────────────────────────────────────────
+gspread>=6.0.0
+google-auth>=2.34.0
+
+# ── Word / DOCX ───────────────────────────────────────────────────────────────
+python-docx>=1.1.2
+
+# ── Email ─────────────────────────────────────────────────────────────────────
+exchangelib>=5.4.0
+
+# ── HTTP / REST / API ─────────────────────────────────────────────────────────
+requests>=2.32.0
+httpx>=0.27.0
+websockets>=13.0
+
+# ── SSH / SFTP / FTP ──────────────────────────────────────────────────────────
+paramiko>=3.5.0
+
+# ── Process / System ──────────────────────────────────────────────────────────
+psutil>=6.1.0
+
+# ── Security & Credentials ────────────────────────────────────────────────────
+keyring>=25.5.0
+cryptography>=43.0.0
+hvac>=2.3.0
+azure-keyvault-secrets>=4.9.0
+azure-identity>=1.19.0
+
+# ── TOTP / OTP ────────────────────────────────────────────────────────────────
+pyotp>=2.9.0
+
+# ── SMS (Optional) ────────────────────────────────────────────────────────────
+twilio>=9.3.0
+
+# ── Config & Env ──────────────────────────────────────────────────────────────
+python-dotenv>=1.0.0
+pyyaml>=6.0.2
+structlog>=24.4.0
+
+# ── Fuzzy Matching ────────────────────────────────────────────────────────────
+thefuzz>=0.22.1
+python-Levenshtein>=0.25.0
+
+# ── Video Analysis ────────────────────────────────────────────────────────────
+# opencv-python-headless already included above
+
+# ── Monitoring ────────────────────────────────────────────────────────────────
+prometheus-client>=0.21.0
+
+# ── Scheduler ─────────────────────────────────────────────────────────────────
+apscheduler>=3.10.0

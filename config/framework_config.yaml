@@ -1,0 +1,86 @@
+agentui:
+  version: "1.0.0"
+
+  llm:
+    provider: anthropic
+    model: claude-sonnet-4-6
+    api_key: "${ANTHROPIC_API_KEY}"
+    max_tokens: 4096
+    temperature: 0.0
+    timeout_seconds: 60
+    max_retries: 3
+    vision_model: claude-sonnet-4-6
+
+  redis:
+    url: "${REDIS_URL:-redis://localhost:6379/0}"
+    max_connections: 20
+    socket_timeout: 5
+    socket_connect_timeout: 3
+
+  database:
+    url: "${DATABASE_URL:-sqlite:///./agentui.db}"
+    pool_size: 5
+    max_overflow: 10
+    echo_sql: false
+
+  omniparser:
+    url: "${OMNIPARSER_URL:-http://localhost:7861}"
+    timeout: 30
+    cache_ttl: 60
+    enabled: true
+
+  security:
+    redact_pii: true
+    credential_backend: "${CREDENTIAL_BACKEND:-env}"  # env | keyring | hashicorp | azure
+    vault_url: "${VAULT_URL:-}"
+    vault_token: "${VAULT_TOKEN:-}"
+    azure_kv_url: "${AZURE_KV_URL:-}"
+    screenshot_redact: true
+
+  workers:
+    count: "${WORKER_COUNT:-4}"
+    max_concurrent_per_worker: 1
+    task_timeout_seconds: 300
+
+  browser:
+    headless: "${BROWSER_HEADLESS:-true}"
+    browser_type: chromium
+    slow_mo: 0
+    viewport_width: 1920
+    viewport_height: 1080
+    download_dir: "./downloads"
+
+  detection:
+    layer_timeout_ms: 2000
+    kg_cache_enabled: true
+    vision_fallback_enabled: true
+    ocr_confidence_threshold: 0.6
+
+  healing:
+    max_stages: 7
+    retry_delay_seconds: 2
+    screenshot_on_heal: true
+
+  notifications:
+    slack_webhook: "${SLACK_WEBHOOK_URL:-}"
+    teams_webhook: "${TEAMS_WEBHOOK_URL:-}"
+    email_from: "${NOTIFICATION_EMAIL_FROM:-}"
+    smtp_host: "${SMTP_HOST:-smtp.gmail.com}"
+    smtp_port: 587
+    smtp_user: "${SMTP_USER:-}"
+    smtp_password: "${SMTP_PASSWORD:-}"
+
+  logging:
+    level: "${LOG_LEVEL:-INFO}"
+    json_format: true
+    log_dir: "./logs"
+    max_bytes: 10485760
+    backup_count: 5
+
+  screenshots:
+    save_dir: "./screenshots"
+    retention_days: 7
+
+  knowledge_graph:
+    persist_dir: "./kg_data"
+    autosave_interval: 60

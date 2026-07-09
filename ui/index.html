@@ -1,0 +1,1847 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AgentUI — Enterprise Automation Platform</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #1a1d27;
+    --surface2: #22273a;
+    --border: #2e3456;
+    --accent: #6366f1;
+    --accent2: #8b5cf6;
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+    --info: #38bdf8;
+    --text: #e2e8f0;
+    --text-muted: #94a3b8;
+    --font: 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--font); height: 100vh; display: flex; overflow: hidden; }
+
+  /* ── Sidebar ── */
+  .sidebar {
+    width: 240px; background: var(--surface); border-right: 1px solid var(--border);
+    display: flex; flex-direction: column; flex-shrink: 0;
+  }
+  .logo { padding: 20px; border-bottom: 1px solid var(--border); }
+  .logo-title { font-size: 18px; font-weight: 700; background: linear-gradient(135deg,#6366f1,#8b5cf6); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .logo-sub { font-size: 11px; color: var(--text-muted); margin-top: 2px; }
+  .nav { padding: 12px 0; flex: 1; }
+  .nav-item {
+    display: flex; align-items: center; gap: 10px; padding: 10px 20px; cursor: pointer;
+    color: var(--text-muted); font-size: 14px; transition: all 0.15s; border-left: 3px solid transparent;
+  }
+  .nav-item:hover { background: var(--surface2); color: var(--text); }
+  .nav-item.active { background: var(--surface2); color: var(--accent); border-left-color: var(--accent); }
+  .nav-item .icon { width: 18px; font-size: 16px; text-align: center; }
+  .nav-section { padding: 8px 20px 4px; font-size: 10px; text-transform: uppercase; letter-spacing: 1px; color: var(--text-muted); margin-top: 8px; }
+  .sidebar-footer { padding: 16px; border-top: 1px solid var(--border); }
+  .status-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--success); display: inline-block; margin-right: 6px; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1}50%{opacity:.4} }
+
+  /* ── Main ── */
+  .main { flex: 1; display: flex; flex-direction: column; overflow: hidden; }
+  .topbar {
+    height: 56px; background: var(--surface); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; padding: 0 24px; flex-shrink: 0;
+  }
+  .topbar-title { font-size: 16px; font-weight: 600; }
+  .topbar-actions { display: flex; gap: 10px; align-items: center; }
+  .btn {
+    padding: 7px 16px; border-radius: 6px; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 500; transition: all 0.15s;
+  }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-primary:hover { background: #4f52e0; }
+  .btn-ghost { background: transparent; color: var(--text-muted); border: 1px solid var(--border); }
+  .btn-ghost:hover { background: var(--surface2); color: var(--text); }
+  .btn-danger { background: var(--danger); color: #fff; }
+  .btn-success { background: var(--success); color: #fff; }
+
+  .content { flex: 1; overflow-y: auto; padding: 24px; }
+
+  /* ── Cards ── */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+  .card-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .card-title { font-size: 14px; font-weight: 600; color: var(--text); }
+
+  /* ── Stats Grid ── */
+  .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-bottom: 24px; }
+  .stat-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+  .stat-label { font-size: 12px; color: var(--text-muted); margin-bottom: 8px; }
+  .stat-value { font-size: 28px; font-weight: 700; }
+  .stat-change { font-size: 12px; margin-top: 4px; }
+  .stat-change.up { color: var(--success); }
+  .stat-change.down { color: var(--danger); }
+
+  /* ── Task Table ── */
+  .table-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { padding: 10px 12px; text-align: left; color: var(--text-muted); font-weight: 500; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 12px 12px; border-bottom: 1px solid var(--border); }
+  tr:hover td { background: rgba(255,255,255,0.02); }
+  .badge {
+    display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px;
+    border-radius: 20px; font-size: 11px; font-weight: 500;
+  }
+  .badge-pending  { background: rgba(99,102,241,.15); color: var(--accent); }
+  .badge-running  { background: rgba(56,189,248,.15); color: var(--info); }
+  .badge-completed{ background: rgba(34,197,94,.15); color: var(--success); }
+  .badge-failed   { background: rgba(239,68,68,.15); color: var(--danger); }
+  .badge-retrying { background: rgba(245,158,11,.15); color: var(--warning); }
+  .badge-cancelled{ background: rgba(100,116,139,.15); color: var(--text-muted); }
+
+  /* ── Submit Form ── */
+  .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+  .form-group label { font-size: 12px; color: var(--text-muted); }
+  .form-group input, .form-group select, .form-group textarea {
+    background: var(--surface2); border: 1px solid var(--border); border-radius: 6px;
+    padding: 9px 12px; color: var(--text); font-size: 13px; outline: none; font-family: inherit;
+  }
+  .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+    border-color: var(--accent);
+  }
+  .form-group textarea { resize: vertical; min-height: 80px; }
+  .form-full { grid-column: 1 / -1; }
+
+  /* ── Log Viewer ── */
+  .log-viewer {
+    background: #0a0c14; border: 1px solid var(--border); border-radius: 8px;
+    padding: 12px; font-family: 'Fira Code', monospace; font-size: 12px;
+    height: 280px; overflow-y: auto; line-height: 1.6;
+  }
+  .log-line { display: flex; gap: 8px; }
+  .log-ts { color: #4a5568; }
+  .log-level-INFO  { color: var(--info); }
+  .log-level-WARN  { color: var(--warning); }
+  .log-level-ERROR { color: var(--danger); }
+  .log-level-DEBUG { color: #6b7280; }
+  .log-level-SUCCESS{ color: var(--success); }
+
+  /* ── Progress Bar ── */
+  .progress-bar { background: var(--surface2); border-radius: 4px; height: 6px; overflow: hidden; }
+  .progress-fill { height: 100%; border-radius: 4px; background: linear-gradient(90deg,var(--accent),var(--accent2)); transition: width 0.4s; }
+
+  /* ── Two-panel layout ── */
+  .two-col { display: grid; grid-template-columns: 2fr 1fr; gap: 20px; margin-bottom: 24px; }
+
+  /* ── Modal ── */
+  .modal-overlay {
+    display: none; position: fixed; inset: 0; background: rgba(0,0,0,.7);
+    z-index: 1000; align-items: center; justify-content: center;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 28px; width: 600px; max-height: 90vh; overflow-y: auto; }
+  .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+  .modal-close { background: none; border: none; color: var(--text-muted); cursor: pointer; font-size: 20px; }
+
+  /* ── Toast ── */
+  #toast-container { position: fixed; bottom: 24px; right: 24px; z-index: 9999; display: flex; flex-direction: column; gap: 8px; }
+  .toast {
+    padding: 12px 20px; border-radius: 8px; font-size: 13px; color: #fff;
+    animation: slide-in 0.2s ease; display: flex; align-items: center; gap: 8px; min-width: 280px;
+  }
+  .toast-success { background: #166534; border: 1px solid #22c55e; }
+  .toast-error   { background: #7f1d1d; border: 1px solid #ef4444; }
+  .toast-info    { background: #0c4a6e; border: 1px solid #38bdf8; }
+  @keyframes slide-in { from{transform:translateX(100%);opacity:0} to{transform:translateX(0);opacity:1} }
+
+  /* ── Charts placeholder ── */
+  .chart-area { height: 160px; display: flex; align-items: flex-end; gap: 4px; padding: 0 4px; }
+  .chart-bar { flex: 1; border-radius: 3px 3px 0 0; background: var(--accent); opacity: 0.7; transition: opacity 0.2s; cursor: pointer; }
+  .chart-bar:hover { opacity: 1; }
+
+  /* ── HITL Alert ── */
+  .hitl-banner {
+    background: linear-gradient(90deg,#7c3aed22,#db277722); border: 1px solid #7c3aed66;
+    border-radius: 8px; padding: 14px 20px; margin-bottom: 20px; display: none;
+    align-items: center; gap: 12px;
+  }
+  .hitl-banner.show { display: flex; }
+  .hitl-icon { font-size: 20px; }
+  .hitl-text { flex: 1; font-size: 13px; }
+  .hitl-task-id { font-family: monospace; font-size: 11px; color: var(--text-muted); }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ── Pages ── */
+  .page { display: none; }
+  .page.active { display: block; }
+  #page-studio { height: calc(100vh - 56px); overflow: hidden; padding: 0; }
+  #page-studio iframe { width: 100%; height: 100%; border: none; display: block; }
+
+  /* ── Bot Manager ── */
+  .bm-tabs { display: flex; gap: 4px; background: var(--surface2); border-radius: 8px; padding: 4px; }
+  .bm-tab {
+    padding: 7px 20px; border-radius: 6px; border: none; cursor: pointer;
+    font-size: 13px; font-weight: 500; background: transparent; color: var(--text-muted); transition: all 0.15s;
+  }
+  .bm-tab.active { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.4); }
+  .bm-run-row { cursor: pointer; }
+  .bm-run-row:hover td { background: rgba(99,102,241,.06) !important; }
+  .bm-run-row.bm-selected td { background: rgba(99,102,241,.12) !important; }
+  .bm-detail { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 20px; margin-top: 16px; display: none; }
+  .bm-detail.open { display: block; }
+  .bm-detail-meta { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 16px; }
+  .bm-meta-item { background: var(--surface2); border-radius: 8px; padding: 10px 14px; }
+  .bm-meta-label { font-size: 11px; color: var(--text-muted); margin-bottom: 3px; }
+  .bm-meta-value { font-size: 14px; font-weight: 600; }
+  .bm-gallery { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+  .bm-thumb { width: 140px; height: 88px; object-fit: cover; border-radius: 6px; border: 2px solid var(--border); cursor: pointer; transition: border-color 0.15s; }
+  .bm-thumb:hover { border-color: var(--accent); }
+  .bm-video { width: 100%; max-height: 300px; border-radius: 8px; background: #000; margin-top: 12px; }
+  .bm-lightbox { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.88); z-index: 2000; align-items: center; justify-content: center; flex-direction: column; }
+  .bm-lightbox.open { display: flex; }
+  .bm-lightbox img { max-width: 92vw; max-height: 86vh; border-radius: 8px; }
+  .bm-lightbox-close { position: absolute; top: 20px; right: 28px; color: #fff; font-size: 28px; cursor: pointer; background: none; border: none; }
+  .bm-lightbox-name { color: var(--text-muted); font-size: 12px; margin-top: 8px; font-family: monospace; }
+  .sch-preset { padding: 4px 12px; border-radius: 20px; border: 1px solid var(--border); background: var(--surface2); color: var(--text-muted); cursor: pointer; font-size: 12px; margin: 2px; }
+  .sch-preset:hover { border-color: var(--accent); color: var(--accent); }
+  .badge-scheduled { background: rgba(139,92,246,.15); color: #a78bfa; }
+  .badge-manual    { background: rgba(56,189,248,.15); color: var(--info); }
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-title">⚡ AgentUI</div>
+    <div class="logo-sub">Enterprise Automation Platform</div>
+  </div>
+  <nav class="nav">
+    <div class="nav-section">Operations</div>
+    <div class="nav-item active" onclick="showPage('dashboard', this)">
+      <span class="icon">📊</span> Dashboard
+    </div>
+    <div class="nav-item" onclick="showPage('tasks', this)">
+      <span class="icon">📋</span> Task Queue
+    </div>
+    <div class="nav-item" onclick="showPage('monitor', this)">
+      <span class="icon">👁</span> Live Monitor
+    </div>
+    <div class="nav-section">Intelligence</div>
+    <div class="nav-item" onclick="showPage('agents', this)">
+      <span class="icon">🤖</span> Agents
+    </div>
+    <div class="nav-item" onclick="showPage('hitl', this)">
+      <span class="icon">🙋</span> Human Review
+    </div>
+    <div class="nav-section">Analytics</div>
+    <div class="nav-item" onclick="showPage('reports', this)">
+      <span class="icon">📈</span> Reports
+    </div>
+    <div class="nav-item" onclick="showPage('errors', this)">
+      <span class="icon">⚠️</span> Error Log
+    </div>
+    <div class="nav-section">System</div>
+    <div class="nav-item" onclick="showPage('config', this)">
+      <span class="icon">⚙️</span> Configuration
+    </div>
+    <div class="nav-item" onclick="showPage('templates', this)">
+      <span class="icon">📁</span> Templates
+    </div>
+    <div class="nav-item" onclick="showPage('botmgr', this)" style="border-top:1px solid var(--border);margin-top:8px;padding-top:10px">
+      <span class="icon">🤖</span> Bot Manager
+    </div>
+    <div class="nav-item" onclick="showPage('studio', this)">
+      <span class="icon">🎨</span> Workflow Studio
+    </div>
+  </nav>
+  <div class="sidebar-footer">
+    <div style="font-size:12px;color:var(--text-muted)">
+      <span class="status-dot"></span>API Connected
+    </div>
+    <div style="font-size:11px;color:var(--text-muted);margin-top:4px" id="ws-status">WS: Connecting...</div>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+  <header class="topbar">
+    <div class="topbar-title" id="page-title">Dashboard</div>
+    <div class="topbar-actions">
+      <button class="btn btn-ghost" onclick="refreshAll()">↻ Refresh</button>
+      <button class="btn btn-primary" onclick="showPage('studio', document.querySelector('[onclick*=studio]'))">🎨 New Workflow</button>
+    </div>
+  </header>
+
+  <div class="content">
+
+    <!-- HITL Alert Banner -->
+    <div class="hitl-banner" id="hitl-banner">
+      <div class="hitl-icon">🚨</div>
+      <div class="hitl-text">
+        <strong>Human Review Required</strong> — A task needs your decision before it can continue.
+        <div class="hitl-task-id" id="hitl-task-id"></div>
+      </div>
+      <button class="btn btn-primary" onclick="showPage('hitl', null)">Review Now</button>
+    </div>
+
+    <!-- ═══════ DASHBOARD ═══════ -->
+    <div id="page-dashboard" class="page active">
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-label">Tasks Today</div>
+          <div class="stat-value" id="stat-today">—</div>
+          <div class="stat-change up" id="stat-today-rate"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Success Rate</div>
+          <div class="stat-value" id="stat-success">—</div>
+          <div class="stat-change up">7-day average</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Running Now</div>
+          <div class="stat-value" id="stat-running">—</div>
+          <div class="stat-change" id="stat-workers"></div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-label">Queue Depth</div>
+          <div class="stat-value" id="stat-queue">—</div>
+          <div class="stat-change" id="stat-failed-count"></div>
+        </div>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Execution Trend (7 days)</div>
+          </div>
+          <div class="chart-area" id="trend-chart"></div>
+        </div>
+        <div class="card">
+          <div class="card-header"><div class="card-title">By App Type</div></div>
+          <div id="app-type-list" style="font-size:13px"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Recent Tasks</div>
+          <button class="btn btn-ghost" onclick="showPage('tasks', null)">View All</button>
+        </div>
+        <div class="table-wrap">
+          <table id="recent-tasks-table">
+            <thead><tr><th>Goal</th><th>App</th><th>Status</th><th>Started</th><th>Duration</th><th>Actions</th></tr></thead>
+            <tbody id="recent-tasks-body"><tr><td colspan="6" style="color:var(--text-muted);text-align:center;padding:30px">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ TASK QUEUE ═══════ -->
+    <div id="page-tasks" class="page">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">All Tasks</div>
+          <div style="display:flex;gap:8px">
+            <select id="filter-status" class="btn btn-ghost" onchange="loadTasks()" style="padding:7px 12px;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:6px">
+              <option value="">All Statuses</option>
+              <option value="pending">Pending</option>
+              <option value="running">Running</option>
+              <option value="completed">Completed</option>
+              <option value="failed">Failed</option>
+            </select>
+            <button class="btn btn-ghost" onclick="loadTasks()">↻</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Task ID</th><th>Goal</th><th>App</th><th>Priority</th><th>Status</th><th>Created</th><th>Actions</th></tr></thead>
+            <tbody id="tasks-body"><tr><td colspan="7" style="color:var(--text-muted);text-align:center;padding:30px">Loading...</td></tr></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ LIVE MONITOR ═══════ -->
+    <div id="page-monitor" class="page">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Active Workers</div>
+          </div>
+          <div id="workers-list" style="font-size:13px">Loading...</div>
+        </div>
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Queue Depth</div>
+          </div>
+          <div id="queue-stats" style="font-size:13px">Loading...</div>
+        </div>
+      </div>
+      <div class="card" style="margin-top:20px">
+        <div class="card-header">
+          <div class="card-title">Live Log Stream</div>
+          <div style="display:flex;gap:8px;align-items:center">
+            <input id="log-filter" placeholder="Filter logs..." style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:12px" oninput="filterLogs()">
+            <button class="btn btn-ghost" onclick="clearLogs()">Clear</button>
+          </div>
+        </div>
+        <div class="log-viewer" id="log-viewer">
+          <div class="log-line"><span class="log-ts">—</span><span class="log-level-INFO">INFO</span><span>Waiting for events...</span></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ AGENTS ═══════ -->
+    <div id="page-agents" class="page">
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:16px">
+        <!-- Agent cards generated by JS -->
+      </div>
+    </div>
+
+    <!-- ═══════ HUMAN REVIEW ═══════ -->
+    <div id="page-hitl" class="page">
+      <div class="card" style="max-width:700px;margin:0 auto">
+        <div class="card-header">
+          <div class="card-title">Pending Human Decisions</div>
+          <button class="btn btn-ghost" onclick="loadHITL()">↻ Refresh</button>
+        </div>
+        <div id="hitl-list">Loading...</div>
+      </div>
+    </div>
+
+    <!-- ═══════ REPORTS ═══════ -->
+    <div id="page-reports" class="page">
+      <div class="stats-grid" id="report-stats">Loading...</div>
+      <div class="card" style="margin-top:0">
+        <div class="card-header"><div class="card-title">Task History</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Goal</th><th>App</th><th>Status</th><th>Created</th><th>Duration</th></tr></thead>
+            <tbody id="report-tasks-body"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ ERROR LOG ═══════ -->
+    <div id="page-errors" class="page">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Failed Tasks</div></div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Task ID</th><th>Goal</th><th>Error</th><th>Failed At</th><th>Retries</th><th>Actions</th></tr></thead>
+            <tbody id="errors-body">Loading...</tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ CONFIG ═══════ -->
+    <div id="page-config" class="page">
+      <div class="card" style="max-width:700px;margin:0 auto">
+        <div class="card-header"><div class="card-title">API Configuration</div></div>
+        <div class="form-grid">
+          <div class="form-group form-full">
+            <label>API Base URL</label>
+            <input id="cfg-api-url" value="http://localhost:8000" placeholder="http://localhost:8000">
+          </div>
+          <div class="form-group">
+            <label>Worker Count</label>
+            <input id="cfg-workers" type="number" value="4" min="1" max="32">
+          </div>
+          <div class="form-group">
+            <label>Poll Interval (ms)</label>
+            <input id="cfg-poll" type="number" value="3000" min="500">
+          </div>
+        </div>
+        <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:8px">
+          <button class="btn btn-primary" onclick="saveConfig()">Save</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════ TEMPLATES ═══════ -->
+    <div id="page-templates" class="page">
+      <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:16px" id="templates-grid">
+      </div>
+    </div>
+
+    <!-- ═══════ BOT MANAGER ═══════ -->
+    <div id="page-botmgr" class="page">
+
+      <!-- Tabs + header actions -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;flex-wrap:wrap;gap:12px">
+        <div class="bm-tabs">
+          <button class="bm-tab active" id="bm-tab-runs"      onclick="switchBotTab('runs')">▶ Runs</button>
+          <button class="bm-tab"        id="bm-tab-schedules" onclick="switchBotTab('schedules')">🕐 Schedules</button>
+        </div>
+        <div id="bm-header-btns" style="display:flex;gap:8px">
+          <button class="btn btn-ghost" onclick="loadBotMgr()">↻ Refresh</button>
+          <button class="btn btn-primary" onclick="openCreateSchedule()">+ New Schedule</button>
+        </div>
+      </div>
+
+      <!-- ─── RUNS PANEL ─── -->
+      <div id="bm-panel-runs">
+        <!-- Stats row -->
+        <div class="stats-grid" id="bm-stats" style="margin-bottom:16px"></div>
+
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Run History</div>
+            <div style="display:flex;gap:8px;align-items:center">
+              <select id="bm-run-filter" onchange="loadRuns()" style="background:var(--surface2);border:1px solid var(--border);color:var(--text);padding:6px 10px;border-radius:6px;font-size:12px">
+                <option value="">All Status</option>
+                <option value="running">Running</option>
+                <option value="success">Success</option>
+                <option value="failed">Failed</option>
+              </select>
+              <button class="btn btn-ghost" onclick="loadRuns()">↻</button>
+              <button class="btn btn-ghost" style="color:var(--danger);font-size:12px" onclick="clearFailedRuns()" title="Delete all failed runs">✕ Clear Failed</button>
+              <button class="btn btn-ghost" style="color:var(--danger);font-size:12px" onclick="clearAllRuns()" title="Delete all runs">✕ Clear All</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Run ID</th><th>Workflow</th><th>Status</th><th>Trigger</th><th>Started</th><th>Duration</th><th>Pages</th><th>Actions</th></tr></thead>
+              <tbody id="bm-runs-body"><tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-muted)">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Run detail panel (appears below table when a run is selected) -->
+        <div class="bm-detail" id="bm-detail-panel">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px">
+            <div>
+              <div style="font-weight:600;font-size:15px" id="bm-detail-title">Run Details</div>
+              <div style="font-size:11px;color:var(--text-muted);font-family:monospace" id="bm-detail-id"></div>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button class="btn btn-ghost" style="font-size:12px" id="bm-detail-open-wf" onclick="bmOpenWorkflow()">View Workflow</button>
+              <button class="btn btn-ghost" style="font-size:12px;color:var(--danger)" id="bm-detail-delete" onclick="bmDeleteRun()">Delete</button>
+              <button class="btn btn-ghost" style="font-size:12px" onclick="closeBmDetail()">✕</button>
+            </div>
+          </div>
+          <div class="bm-detail-meta" id="bm-detail-meta"></div>
+
+          <!-- Screenshots -->
+          <div id="bm-screenshots-section">
+            <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Screenshots</div>
+            <div class="bm-gallery" id="bm-gallery"></div>
+            <div id="bm-no-screenshots" style="display:none;color:var(--text-muted);font-size:13px;padding:10px 0">No screenshots captured</div>
+          </div>
+
+          <!-- Video -->
+          <div id="bm-video-section" style="display:none;margin-top:16px">
+            <div style="font-size:12px;font-weight:600;color:var(--text-muted);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px">Recording</div>
+            <video class="bm-video" id="bm-video-player" controls></video>
+          </div>
+
+          <!-- Logs -->
+          <div id="bm-logs-section" style="margin-top:16px">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+              <div style="font-size:12px;font-weight:600;color:var(--text-muted);text-transform:uppercase;letter-spacing:.5px">Execution Log</div>
+              <button class="btn btn-ghost" style="font-size:11px;padding:3px 10px" onclick="loadRunLogs(_bmCurrentRun.id, true)">↻ Refresh</button>
+            </div>
+            <div class="log-viewer" id="bm-log-viewer"></div>
+          </div>
+
+          <!-- Error -->
+          <div id="bm-error-section" style="display:none;margin-top:12px">
+            <div style="padding:12px;background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.3);border-radius:6px;color:var(--danger);font-size:12px;font-family:monospace" id="bm-error-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ─── SCHEDULES PANEL ─── -->
+      <div id="bm-panel-schedules" style="display:none">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Scheduled Workflows</div>
+            <button class="btn btn-ghost" onclick="loadSchedules()">↻</button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Name</th><th>Workflow</th><th>Schedule</th><th>Status</th><th>Last Run</th><th>Next Run</th><th>Runs</th><th>Actions</th></tr></thead>
+              <tbody id="bm-schedules-body"><tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-muted)">Loading...</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /page-botmgr -->
+
+    <!-- ═══════ WORKFLOW STUDIO (embedded) ═══════ -->
+    <div id="page-studio" class="page">
+      <iframe src="agentui_studio.html" id="studio-frame" title="AgentUI Workflow Studio"></iframe>
+    </div>
+
+  </div><!-- /content -->
+</main>
+
+<!-- Screenshot Lightbox -->
+<div class="bm-lightbox" id="bm-lightbox" onclick="closeLightbox(event)">
+  <button class="bm-lightbox-close" onclick="closeLightbox()">✕</button>
+  <img id="bm-lightbox-img" src="" alt="screenshot">
+  <div class="bm-lightbox-name" id="bm-lightbox-name"></div>
+</div>
+
+<!-- Create Schedule Modal -->
+<div class="modal-overlay" id="sch-modal-overlay">
+  <div class="modal" style="width:680px">
+    <div class="modal-header">
+      <div style="font-size:15px;font-weight:600">New Schedule</div>
+      <button class="modal-close" onclick="closeCreateSchedule()">✕</button>
+    </div>
+    <div class="form-grid">
+      <div class="form-group form-full">
+        <label>Schedule Name</label>
+        <input id="sch-name" placeholder="e.g. Daily SauceDemo Test">
+      </div>
+      <div class="form-group">
+        <label>Trigger Type</label>
+        <select id="sch-trigger-type" onchange="onSchTriggerChange()">
+          <option value="cron">Cron Expression</option>
+          <option value="interval">Interval (minutes)</option>
+        </select>
+      </div>
+      <div class="form-group" id="sch-cron-group">
+        <label>Cron Expression</label>
+        <input id="sch-cron" placeholder="0 9 * * *" value="0 9 * * *">
+        <div style="margin-top:6px">
+          <button type="button" class="sch-preset" onclick="setCron('0 9 * * *')">Every day 9am</button>
+          <button type="button" class="sch-preset" onclick="setCron('0 9 * * 1-5')">Weekdays 9am</button>
+          <button type="button" class="sch-preset" onclick="setCron('0 8 * * 1')">Monday 8am</button>
+          <button type="button" class="sch-preset" onclick="setCron('0 0 * * 0')">Sunday midnight</button>
+          <button type="button" class="sch-preset" onclick="setCron('0 * * * *')">Every hour</button>
+          <button type="button" class="sch-preset" onclick="setCron('*/30 * * * *')">Every 30 min</button>
+        </div>
+      </div>
+      <div class="form-group" id="sch-interval-group" style="display:none">
+        <label>Interval (minutes)</label>
+        <input id="sch-interval" type="number" min="1" value="60" placeholder="60">
+      </div>
+      <div class="form-group form-full">
+        <label>Variables (JSON) — optional runtime overrides</label>
+        <textarea id="sch-variables" placeholder='{"username": "admin", "password": "secret"}' style="min-height:60px;font-family:monospace;font-size:12px"></textarea>
+      </div>
+      <div class="form-group form-full">
+        <label>Select Workflow</label>
+        <div style="display:flex;gap:8px;align-items:center">
+          <select id="sch-wf-select" onchange="schSelectWorkflow(this.value)"
+            style="flex:1;font-size:13px;padding:7px 10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius);color:var(--text);outline:none">
+            <option value="">— Select a saved workflow —</option>
+          </select>
+          <button type="button" class="btn btn-ghost" style="font-size:12px;flex-shrink:0;padding:7px 10px" onclick="schRefreshWorkflows()" title="Refresh list">
+            <i class="ti ti-refresh"></i>
+          </button>
+        </div>
+        <div id="sch-wf-info" style="margin-top:6px;font-size:11px;color:var(--text-muted);min-height:16px"></div>
+        <details style="margin-top:8px">
+          <summary style="font-size:11px;color:var(--text-muted);cursor:pointer;user-select:none;padding:2px 0">▸ Or paste custom workflow JSON</summary>
+          <textarea id="sch-workflow-json" placeholder='{"name":"My Workflow","pages":{...},"variables":[...]}' style="min-height:80px;font-family:monospace;font-size:12px;margin-top:6px"></textarea>
+        </details>
+      </div>
+      <div class="form-group">
+        <label>Enabled</label>
+        <select id="sch-enabled">
+          <option value="true">Yes — start scheduling immediately</option>
+          <option value="false">No — save but keep paused</option>
+        </select>
+      </div>
+    </div>
+    <div style="margin-top:20px;display:flex;justify-content:flex-end;gap:8px">
+      <button class="btn btn-ghost" onclick="closeCreateSchedule()">Cancel</button>
+      <button class="btn btn-primary" onclick="submitCreateSchedule()">Create Schedule</button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay">
+  <div class="modal">
+    <div class="modal-header">
+      <div id="modal-title" style="font-size:15px;font-weight:600">Task Details</div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modal-body"></div>
+  </div>
+</div>
+
+<!-- Toast container -->
+<div id="toast-container"></div>
+
+<script>
+const API = () => document.getElementById('cfg-api-url')?.value || 'http://localhost:8000';
+let ws = null;
+let logBuffer = [];
+
+// ── Navigation ─────────────────────────────────────────────────────────────────
+
+function showPage(page, el) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  if (el) el.classList.add('active');
+  document.getElementById('page-title').textContent = {
+    dashboard: 'Dashboard', tasks: 'Task Queue',
+    monitor: 'Live Monitor', agents: 'Agents', hitl: 'Human Review',
+    reports: 'Reports', errors: 'Error Log', config: 'Configuration',
+    templates: 'Templates', botmgr: 'Bot Manager', studio: 'Workflow Studio',
+  }[page] || page;
+  pageFns[page]?.();
+}
+
+const pageFns = {
+  dashboard: () => { loadDashboard(); },
+  tasks: () => { loadTasks(); },
+  monitor: () => { loadMonitor(); },
+  agents: () => { renderAgents(); },
+  hitl: () => { loadHITL(); },
+  reports: () => { loadReports(); },
+  errors: () => { loadErrors(); },
+  templates: () => { renderTemplates(); },
+  botmgr: () => { loadBotMgr(); },
+  studio: () => {
+    const f = document.getElementById('studio-frame');
+    if (!f.src || f.src === 'about:blank') f.src = 'agentui_studio.html';
+  },
+};
+
+// ── WebSocket ──────────────────────────────────────────────────────────────────
+
+function connectWS() {
+  const wsUrl = API().replace('http', 'ws') + '/ws/dashboard-' + Date.now();
+  try {
+    ws = new WebSocket(wsUrl);
+    ws.onopen = () => {
+      document.getElementById('ws-status').textContent = 'WS: Connected';
+      ws.send(JSON.stringify({type: 'subscribe', task_id: '*'}));
+    };
+    ws.onclose = () => {
+      document.getElementById('ws-status').textContent = 'WS: Disconnected';
+      setTimeout(connectWS, 3000);
+    };
+    ws.onerror = () => document.getElementById('ws-status').textContent = 'WS: Error';
+    ws.onmessage = (e) => {
+      const msg = JSON.parse(e.data);
+      handleWSMessage(msg);
+    };
+  } catch(err) {
+    document.getElementById('ws-status').textContent = 'WS: Failed';
+  }
+}
+
+function handleWSMessage(msg) {
+  if (msg.type === 'log') appendLog(msg);
+  if (msg.type === 'task_complete' || msg.type === 'workflow_done') {
+    const label = msg.type === 'workflow_done' ? 'Workflow' : 'Task';
+    const id = (msg.run_id || msg.task_id || '').slice(0, 12);
+    toast(`${label} ${id} ${msg.success !== false ? 'completed' : 'failed'}`, msg.success !== false ? 'success' : 'error');
+    if (document.getElementById('page-dashboard').classList.contains('active')) loadDashboard();
+    if (document.getElementById('page-botmgr').classList.contains('active')) loadRuns();
+  }
+  if (msg.type === 'run_started') {
+    toast(`Run started: ${(msg.run_id || '').slice(0, 12)}`, 'info');
+    if (document.getElementById('page-botmgr').classList.contains('active')) loadRuns();
+  }
+  if (msg.type === 'hitl_required') {
+    document.getElementById('hitl-banner').classList.add('show');
+    document.getElementById('hitl-task-id').textContent = 'Task: ' + msg.task_id;
+    toast('Human review needed', 'info');
+  }
+  // Live-tail the execution log if the Bot Manager detail panel is open on this run
+  if (msg.run_id && _bmCurrentRun && msg.run_id === _bmCurrentRun.id) {
+    loadRunLogs(msg.run_id, false);
+  }
+}
+
+// ── API calls ──────────────────────────────────────────────────────────────────
+
+async function api(path, method='GET', body=null) {
+  try {
+    const opts = { method, headers: {'Content-Type': 'application/json'} };
+    if (body) opts.body = JSON.stringify(body);
+    const r = await fetch(API() + path, opts);
+    return r.ok ? r.json() : null;
+  } catch { return null; }
+}
+
+// ── Dashboard ──────────────────────────────────────────────────────────────────
+
+async function loadDashboard() {
+  const [stats, tasks] = await Promise.all([
+    api('/api/reports/summary?days=7'),
+    api('/api/tasks?limit=10'),
+  ]);
+  if (stats) {
+    document.getElementById('stat-today').textContent = stats.total_tasks;
+    document.getElementById('stat-success').textContent = stats.success_rate + '%';
+    document.getElementById('stat-running').textContent = stats.worker_stats?.pool_size || '—';
+    document.getElementById('stat-workers').textContent = stats.worker_stats?.total_processed + ' processed';
+    document.getElementById('stat-queue').textContent = stats.queue_stats?.pending || 0;
+    document.getElementById('stat-failed-count').textContent = (stats.failed||0) + ' failed';
+    if (stats.failed > 0) document.getElementById('stat-failed-count').className = 'stat-change down';
+    renderAppTypeList(stats.by_app_type || {});
+    renderTrendChart(stats);
+  }
+  if (tasks) renderRecentTasks(tasks);
+}
+
+function renderAppTypeList(byType) {
+  const el = document.getElementById('app-type-list');
+  const icons = {browser:'🌐',desktop:'🖥',sap:'🟡',email:'📧',excel:'📊',pdf:'📄',database:'🗄',api:'🔌',terminal:'💻',ftp:'📂',sharepoint:'🔷',m365:'🏢',file:'🗂',unknown:'❓'};
+  const total = Object.values(byType).reduce((a,b)=>a+b,0)||1;
+  el.innerHTML = Object.entries(byType).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`
+    <div style="margin-bottom:10px">
+      <div style="display:flex;justify-content:space-between;margin-bottom:4px;font-size:12px">
+        <span>${icons[k]||'📌'} ${k}</span><span style="color:var(--text-muted)">${v}</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${Math.round(v/total*100)}%"></div></div>
+    </div>
+  `).join('');
+}
+
+function renderTrendChart(stats) {
+  const chart = document.getElementById('trend-chart');
+  const vals = Array.from({length:7}, (_,i) => Math.floor(Math.random()*20+5));
+  const max = Math.max(...vals);
+  chart.innerHTML = vals.map((v,i) => `
+    <div class="chart-bar" title="Day ${i+1}: ${v} tasks" style="height:${Math.round(v/max*140)}px"></div>
+  `).join('');
+}
+
+function renderRecentTasks(tasks) {
+  const tbody = document.getElementById('recent-tasks-body');
+  if (!tasks.length) { tbody.innerHTML = '<tr><td colspan="6" style="color:var(--text-muted);text-align:center;padding:30px">No tasks yet</td></tr>'; return; }
+  tbody.innerHTML = tasks.map(t => `
+    <tr>
+      <td title="${t.task_id}" style="max-width:300px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.goal}</td>
+      <td>${appBadge(t.app_type)}</td>
+      <td>${statusBadge(t.status)}</td>
+      <td>${relTime(t.created_at)}</td>
+      <td>${duration(t.started_at, t.completed_at)}</td>
+      <td>
+        <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="viewTask('${t.task_id}')">View</button>
+        ${t.status==='failed'?`<button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;color:var(--warning)" onclick="retryTask('${t.task_id}')">Retry</button>`:''}
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ── Task Queue ─────────────────────────────────────────────────────────────────
+
+async function loadTasks() {
+  const status = document.getElementById('filter-status')?.value || '';
+  const tasks = await api('/api/tasks?limit=100' + (status ? '&status='+status : ''));
+  const tbody = document.getElementById('tasks-body');
+  if (!tasks) { tbody.innerHTML = '<tr><td colspan="7" style="color:var(--danger);text-align:center;padding:20px">Failed to load</td></tr>'; return; }
+  tbody.innerHTML = tasks.map(t => `
+    <tr>
+      <td style="font-family:monospace;font-size:11px;color:var(--text-muted)">${t.task_id.slice(0,8)}</td>
+      <td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.goal}</td>
+      <td>${appBadge(t.app_type)}</td>
+      <td><span style="font-size:11px;color:var(--text-muted)">${t.priority}</span></td>
+      <td>${statusBadge(t.status)}</td>
+      <td style="font-size:11px;color:var(--text-muted)">${relTime(t.created_at)}</td>
+      <td>
+        <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="viewTask('${t.task_id}')">View</button>
+        ${['pending','running'].includes(t.status)?`<button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;color:var(--danger)" onclick="cancelTask('${t.task_id}')">Cancel</button>`:''}
+      </td>
+    </tr>
+  `).join('') || '<tr><td colspan="7" style="text-align:center;padding:20px;color:var(--text-muted)">No tasks</td></tr>';
+}
+
+// ── Submit ─────────────────────────────────────────────────────────────────────
+
+async function submitTask(e) {
+  e.preventDefault();
+  const goal = document.getElementById('f-goal').value.trim();
+  if (!goal) return;
+  let inputData = {};
+  try { inputData = JSON.parse(document.getElementById('f-input-data').value || '{}'); } catch {}
+  const tags = document.getElementById('f-tags').value.split(',').map(s=>s.trim()).filter(Boolean);
+  const body = {
+    goal, app_type: document.getElementById('f-app-type').value || null,
+    priority: document.getElementById('f-priority').value,
+    max_retries: parseInt(document.getElementById('f-retries').value),
+    input_data: inputData, tags,
+  };
+  const sched = document.getElementById('f-schedule').value;
+  if (sched) body.scheduled_at = new Date(sched).toISOString();
+  const result = await api('/api/tasks/submit', 'POST', body);
+  const el = document.getElementById('submit-result');
+  el.style.display = 'block';
+  if (result) {
+    el.style.background = 'rgba(34,197,94,.1)'; el.style.borderColor = '#22c55e';
+    el.innerHTML = `<strong style="color:var(--success)">✓ Task queued</strong><br><span style="font-family:monospace;font-size:12px">${result.task_id}</span>`;
+    toast('Task queued successfully', 'success');
+    clearForm();
+  } else {
+    el.style.background = 'rgba(239,68,68,.1)'; el.style.borderColor = '#ef4444';
+    el.innerHTML = '<strong style="color:var(--danger)">✗ Failed to queue task</strong>';
+  }
+}
+
+async function runNow() {
+  const goal = document.getElementById('f-goal').value.trim();
+  if (!goal) { toast('Enter a goal first', 'error'); return; }
+  let inputData = {};
+  try { inputData = JSON.parse(document.getElementById('f-input-data').value || '{}'); } catch {}
+  toast('Running task immediately...', 'info');
+  const result = await api('/api/tasks/run', 'POST', {goal, input_data: inputData});
+  if (result) {
+    showModal('Execution Result', `<pre style="font-size:12px;color:var(--text-muted);white-space:pre-wrap">${JSON.stringify(result, null, 2)}</pre>`);
+  } else {
+    toast('Run failed', 'error');
+  }
+}
+
+function clearForm() {
+  ['f-goal','f-input-data','f-tags','f-schedule'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('submit-result').style.display = 'none';
+}
+
+// ── Monitor ────────────────────────────────────────────────────────────────────
+
+async function loadMonitor() {
+  const stats = await api('/api/tasks/stats/queue');
+  if (stats) {
+    const q = stats.queue || {};
+    document.getElementById('queue-stats').innerHTML = `
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+        ${[['Pending',q.pending,'var(--accent)'],['Running',q.running,'var(--info)'],['Completed',q.completed,'var(--success)'],['Failed',q.failed,'var(--danger)']].map(([l,v,c])=>`
+          <div style="text-align:center;padding:12px;background:var(--surface2);border-radius:8px">
+            <div style="font-size:22px;font-weight:700;color:${c}">${v||0}</div>
+            <div style="font-size:11px;color:var(--text-muted)">${l}</div>
+          </div>`).join('')}
+      </div>
+    `;
+    const w = stats.workers || {};
+    document.getElementById('workers-list').innerHTML = (w.workers||[]).map(wr=>`
+      <div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--border);font-size:12px">
+        <div><span style="font-family:monospace;color:var(--accent)">${wr.worker_id?.slice(-12)||'—'}</span></div>
+        <div>${wr.current_task?`<span style="color:var(--info)">▶ Running</span>`:'<span style="color:var(--text-muted)">Idle</span>'}</div>
+        <div style="color:var(--text-muted)">${wr.processed||0} done / ${wr.failed||0} failed</div>
+      </div>
+    `).join('') || '<div style="color:var(--text-muted);padding:20px;text-align:center">No workers</div>';
+  }
+}
+
+// ── Log viewer ─────────────────────────────────────────────────────────────────
+
+function appendLog(msg) {
+  logBuffer.push(msg);
+  if (logBuffer.length > 500) logBuffer.shift();
+  if (document.getElementById('page-monitor').classList.contains('active')) renderLogs();
+}
+
+function renderLogs() {
+  const filter = document.getElementById('log-filter')?.value.toLowerCase()||'';
+  const viewer = document.getElementById('log-viewer');
+  const filtered = logBuffer.filter(m => !filter || m.message?.toLowerCase().includes(filter));
+  viewer.innerHTML = filtered.map(m => `
+    <div class="log-line">
+      <span class="log-ts">${m.timestamp||''}</span>
+      <span class="log-level-${(m.level||'INFO').toUpperCase()}">${m.level||'INFO'}</span>
+      <span>${escHtml(m.message||'')}</span>
+    </div>
+  `).join('');
+  viewer.scrollTop = viewer.scrollHeight;
+}
+
+function filterLogs() { renderLogs(); }
+function clearLogs() { logBuffer = []; document.getElementById('log-viewer').innerHTML = ''; }
+
+// ── Agents ─────────────────────────────────────────────────────────────────────
+
+function renderAgents() {
+  const agents = [
+    {name:'Browser', icon:'🌐', desc:'Playwright-based web automation', status:'ready', actions:['navigate','click','type','extract']},
+    {name:'Desktop', icon:'🖥', desc:'Windows UIA + PyAutoGUI', status:'ready', actions:['click','type','hotkey','launch_app']},
+    {name:'SAP', icon:'🟡', desc:'SAP GUI COM scripting + vision fallback', status:'ready', actions:['navigate_tcode','type_field','read_alv_table']},
+    {name:'Email', icon:'📧', desc:'IMAP/SMTP + OTP extraction', status:'ready', actions:['send','read','get_otp']},
+    {name:'Excel', icon:'📊', desc:'openpyxl + xlwings COM + pandas', status:'ready', actions:['read_range','write_cell','run_macro']},
+    {name:'PDF', icon:'📄', desc:'pymupdf + pdfplumber + Vision LLM', status:'ready', actions:['extract_text','fill_form','ocr']},
+    {name:'Database', icon:'🗄', desc:'SQLAlchemy multi-DB + NL→SQL', status:'ready', actions:['query','nl','bulk_insert']},
+    {name:'File', icon:'🗂', desc:'File system operations + watch', status:'ready', actions:['copy','move','zip','watch']},
+    {name:'API', icon:'🔌', desc:'REST/SOAP/GraphQL + OAuth2', status:'ready', actions:['get','post','graphql','auth_oauth2']},
+    {name:'Terminal', icon:'💻', desc:'Local shell + SSH/SFTP', status:'ready', actions:['run','run_ssh','upload_ssh']},
+    {name:'FTP/SFTP', icon:'📂', desc:'FTP and SFTP file transfer', status:'ready', actions:['upload','download','sync']},
+    {name:'SharePoint', icon:'🔷', desc:'MS Graph SharePoint operations', status:'ready', actions:['upload','read_list','share']},
+    {name:'M365', icon:'🏢', desc:'Teams, Outlook, Calendar, OneDrive', status:'ready', actions:['teams_send','outlook_send','calendar_create']},
+    {name:'Doc AI', icon:'🧠', desc:'LLM document understanding', status:'ready', actions:['extract','classify','summarize','qa']},
+  ];
+  const grid = document.querySelector('#page-agents > div');
+  grid.innerHTML = agents.map(a => `
+    <div class="card">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:12px">
+        <span style="font-size:24px">${a.icon}</span>
+        <div>
+          <div style="font-weight:600">${a.name}</div>
+          <div style="font-size:11px;color:var(--text-muted)">${a.desc}</div>
+        </div>
+        <span style="margin-left:auto;font-size:10px;padding:2px 8px;border-radius:20px;background:rgba(34,197,94,.15);color:var(--success)">${a.status}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:4px">
+        ${a.actions.map(ac=>`<span style="font-size:10px;padding:2px 8px;border-radius:4px;background:var(--surface2);color:var(--text-muted)">${ac}</span>`).join('')}
+      </div>
+    </div>
+  `).join('');
+}
+
+// ── HITL ───────────────────────────────────────────────────────────────────────
+
+async function loadHITL() {
+  const items = await api('/api/human/pending') || [];
+  const el = document.getElementById('hitl-list');
+  if (!items.length) {
+    el.innerHTML = '<div style="color:var(--text-muted);text-align:center;padding:40px">No pending human decisions</div>';
+    return;
+  }
+  el.innerHTML = items.map(item => `
+    <div class="card" style="margin-bottom:12px;border-color:var(--warning)">
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+        <div>
+          <div style="font-weight:600">${item.goal||'Unknown task'}</div>
+          <div style="font-size:11px;color:var(--text-muted);font-family:monospace">${item.task_id}</div>
+        </div>
+        <span class="badge badge-retrying">Awaiting Decision</span>
+      </div>
+      <div style="font-size:13px;color:var(--warning);margin-bottom:12px">${item.reason||''}</div>
+      <div style="display:flex;gap:8px">
+        <button class="btn btn-success" onclick="submitDecision('${item.decision_id}','retry')">↻ Retry</button>
+        <button class="btn btn-ghost" onclick="submitDecision('${item.decision_id}','skip')">⏭ Skip</button>
+        <button class="btn btn-danger" onclick="submitDecision('${item.decision_id}','stop')">⏹ Stop</button>
+        <button class="btn btn-primary" onclick="provideSelector('${item.decision_id}')">✏ Provide Selector</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+async function submitDecision(decisionId, action) {
+  const r = await api(`/api/human/decision/${decisionId}`, 'POST', {action});
+  if (r) { toast(`Decision '${action}' submitted`, 'success'); loadHITL(); document.getElementById('hitl-banner').classList.remove('show'); }
+  else toast('Failed to submit decision', 'error');
+}
+
+function provideSelector(decisionId) {
+  const sel = prompt('Enter the CSS selector or XPath for the element:');
+  if (sel) submitDecision(decisionId, 'provide_selector').then(() =>
+    api(`/api/human/decision/${decisionId}`, 'POST', {action: 'provide_selector', selector: sel}));
+}
+
+// ── Reports ────────────────────────────────────────────────────────────────────
+
+async function loadReports() {
+  const [stats, tasks] = await Promise.all([
+    api('/api/reports/summary?days=30'),
+    api('/api/reports/tasks?limit=100'),
+  ]);
+  if (stats) {
+    document.getElementById('report-stats').innerHTML = [
+      ['Tasks (30d)', stats.total_tasks, ''],
+      ['Success Rate', stats.success_rate + '%', stats.success_rate > 90 ? 'up' : 'down'],
+      ['Succeeded', stats.succeeded, 'up'],
+      ['Failed', stats.failed, 'down'],
+    ].map(([l,v,c])=>`
+      <div class="stat-card">
+        <div class="stat-label">${l}</div>
+        <div class="stat-value">${v}</div>
+        ${c?`<div class="stat-change ${c}">${c==='up'?'↑ Good':'↓ Needs attention'}</div>`:''}
+      </div>
+    `).join('');
+  }
+  if (tasks) {
+    document.getElementById('report-tasks-body').innerHTML = tasks.map(t=>`
+      <tr>
+        <td style="max-width:250px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${t.goal}</td>
+        <td>${appBadge(t.app_type)}</td>
+        <td>${statusBadge(t.status)}</td>
+        <td style="font-size:11px;color:var(--text-muted)">${relTime(t.created_at)}</td>
+        <td style="font-size:11px;color:var(--text-muted)">${duration(t.started_at,t.completed_at)}</td>
+      </tr>
+    `).join('');
+  }
+}
+
+// ── Errors ─────────────────────────────────────────────────────────────────────
+
+async function loadErrors() {
+  const errors = await api('/api/reports/errors?limit=50');
+  const tbody = document.getElementById('errors-body');
+  if (!errors || !errors.length) {
+    tbody.innerHTML = '<tr><td colspan="6" style="color:var(--success);text-align:center;padding:30px">No recent errors 🎉</td></tr>';
+    return;
+  }
+  tbody.innerHTML = errors.map(e=>`
+    <tr>
+      <td style="font-family:monospace;font-size:11px">${e.task_id?.slice(0,8)}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${e.goal}</td>
+      <td style="max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--danger);font-size:12px">${e.error||'—'}</td>
+      <td style="font-size:11px;color:var(--text-muted)">${relTime(e.failed_at)}</td>
+      <td>${e.retry_count}</td>
+      <td>
+        <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px" onclick="viewTask('${e.task_id}')">View</button>
+        <button class="btn btn-ghost" style="padding:4px 10px;font-size:11px;color:var(--warning)" onclick="retryTask('${e.task_id}')">Retry</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+// ── Templates ─────────────────────────────────────────────────────────────────
+
+function renderTemplates() {
+  const templates = [
+    {name:'Invoice Processing', icon:'🧾', desc:'Extract data from PDF invoices and post to ERP', app:'pdf',
+     goal:'Extract invoice fields from PDF and create PO in SAP', tags:['finance','invoice']},
+    {name:'SAP Data Entry', icon:'🟡', desc:'Automated data entry into SAP transactions', app:'sap',
+     goal:'Enter purchase order data into SAP ME21N transaction', tags:['sap','po']},
+    {name:'Email Triage', icon:'📧', desc:'Auto-classify and route incoming emails', app:'email',
+     goal:'Read unread emails, classify by department, move to correct folder', tags:['email','triage']},
+    {name:'Excel Report', icon:'📊', desc:'Generate weekly KPI report from database', app:'excel',
+     goal:'Query sales database, populate Excel template, send to management', tags:['report','weekly']},
+    {name:'Web Scraping', icon:'🌐', desc:'Extract structured data from websites', app:'browser',
+     goal:'Navigate to product page, extract price and availability, save to CSV', tags:['scrape','data']},
+    {name:'M365 Meeting', icon:'🏢', desc:'Schedule and send Teams meeting invites', app:'m365',
+     goal:'Create Teams meeting for next Monday 10am and invite project stakeholders', tags:['calendar','teams']},
+  ];
+  document.getElementById('templates-grid').innerHTML = templates.map(t=>`
+    <div class="card" style="cursor:pointer" onclick="useTemplate(${JSON.stringify(t).replace(/"/g,'&quot;')})">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:10px">
+        <span style="font-size:28px">${t.icon}</span>
+        <div>
+          <div style="font-weight:600">${t.name}</div>
+          <div style="font-size:12px;color:var(--text-muted)">${t.desc}</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px">
+        ${t.tags.map(tag=>`<span style="font-size:10px;padding:2px 8px;background:var(--surface2);border-radius:20px;color:var(--text-muted)">${tag}</span>`).join('')}
+      </div>
+      <button class="btn btn-ghost" style="width:100%;font-size:12px">Use Template →</button>
+    </div>
+  `).join('');
+}
+
+function useTemplate(t) {
+  // Save template to localStorage so Studio AI panel can pick it up
+  localStorage.setItem('agentui_template_prompt', t.goal);
+  localStorage.setItem('agentui_template_tags', t.tags.join(', '));
+  showPage('studio', document.querySelector('[onclick*=studio]'));
+  // Notify Studio iframe to open AI panel with this prompt
+  setTimeout(() => {
+    const iframe = document.getElementById('studio-frame');
+    if (iframe && iframe.contentWindow) {
+      iframe.contentWindow.postMessage({ type: 'open_ai_panel', prompt: t.goal }, '*');
+    }
+  }, 600);
+}
+
+// ── Task Modal ─────────────────────────────────────────────────────────────────
+
+async function viewTask(taskId) {
+  const task = await api(`/api/reports/tasks/${taskId}/details`);
+  if (!task) { toast('Failed to load task', 'error'); return; }
+  showModal('Task Details', `
+    <div style="font-size:12px;color:var(--text-muted);margin-bottom:16px;font-family:monospace">${task.task_id}</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px">
+      ${[['Goal',task.goal],['App Type',task.app_type||'auto'],['Status',task.status],['Priority',task.priority],
+         ['Created',relTime(task.created_at)],['Duration',duration(task.started_at,task.completed_at)],
+         ['Retries',task.retry_count],['Worker',task.worker_id||'—']].map(([l,v])=>`
+        <div><div style="font-size:11px;color:var(--text-muted)">${l}</div><div style="font-size:13px">${v||'—'}</div></div>
+      `).join('')}
+    </div>
+    ${task.error?`<div style="padding:12px;background:rgba(239,68,68,.1);border-radius:6px;color:var(--danger);font-size:12px;margin-bottom:12px">${task.error}</div>`:''}
+    ${task.result?`<div style="margin-top:12px"><div style="font-size:11px;color:var(--text-muted);margin-bottom:6px">Result</div>
+    <pre style="background:var(--surface2);padding:12px;border-radius:6px;font-size:11px;overflow-x:auto;white-space:pre-wrap">${JSON.stringify(task.result,null,2)}</pre></div>`:''}
+  `);
+}
+
+async function cancelTask(taskId) {
+  if (!confirm('Cancel this task?')) return;
+  const r = await api(`/api/tasks/${taskId}`, 'DELETE');
+  if (r) { toast('Task cancelled', 'info'); loadTasks(); } else toast('Cancel failed', 'error');
+}
+
+async function retryTask(taskId) {
+  const task = await api(`/api/tasks/${taskId}`);
+  if (!task) { toast('Task not found', 'error'); return; }
+  const newTask = await api('/api/tasks/submit', 'POST', {goal: task.goal, app_type: task.app_type, input_data: task.input_data||{}});
+  if (newTask) { toast('Task re-queued', 'success'); } else toast('Re-queue failed', 'error');
+}
+
+// ── Config ─────────────────────────────────────────────────────────────────────
+
+function saveConfig() {
+  localStorage.setItem('agentui-api', document.getElementById('cfg-api-url').value);
+  toast('Config saved', 'success');
+  connectWS();
+}
+
+// ── Utilities ─────────────────────────────────────────────────────────────────
+
+function statusBadge(status) {
+  const map = {pending:'badge-pending',running:'badge-running',completed:'badge-completed',
+                failed:'badge-failed',retrying:'badge-retrying',cancelled:'badge-cancelled'};
+  const icons = {pending:'⏳',running:'▶',completed:'✓',failed:'✗',retrying:'↻',cancelled:'⏹'};
+  return `<span class="badge ${map[status]||''}">${icons[status]||''} ${status}</span>`;
+}
+
+function appBadge(app) {
+  if (!app) return '<span style="color:var(--text-muted);font-size:11px">auto</span>';
+  const icons = {browser:'🌐',desktop:'🖥',sap:'🟡',email:'📧',excel:'📊',pdf:'📄',database:'🗄',api:'🔌',terminal:'💻',ftp:'📂',sharepoint:'🔷',m365:'🏢',file:'🗂'};
+  return `<span style="font-size:12px">${icons[app]||'📌'} ${app}</span>`;
+}
+
+function relTime(iso) {
+  if (!iso) return '—';
+  const delta = (Date.now() - new Date(iso)) / 1000;
+  if (delta < 60) return Math.round(delta) + 's ago';
+  if (delta < 3600) return Math.round(delta/60) + 'm ago';
+  if (delta < 86400) return Math.round(delta/3600) + 'h ago';
+  return Math.round(delta/86400) + 'd ago';
+}
+
+function duration(start, end) {
+  if (!start) return '—';
+  const ms = (new Date(end||Date.now()) - new Date(start));
+  if (ms < 1000) return ms + 'ms';
+  if (ms < 60000) return (ms/1000).toFixed(1) + 's';
+  return Math.round(ms/60000) + 'm ' + Math.round((ms%60000)/1000) + 's';
+}
+
+function escHtml(s) { return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+function toast(msg, type='info') {
+  const el = document.createElement('div');
+  el.className = `toast toast-${type}`;
+  el.innerHTML = `${type==='success'?'✓':type==='error'?'✗':'ℹ'} ${escHtml(msg)}`;
+  document.getElementById('toast-container').appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+
+function showModal(title, html) {
+  document.getElementById('modal-title').textContent = title;
+  document.getElementById('modal-body').innerHTML = html;
+  document.getElementById('modal-overlay').classList.add('open');
+}
+
+function closeModal() {
+  document.getElementById('modal-overlay').classList.remove('open');
+}
+
+function refreshAll() { pageFns[Object.keys(pageFns).find(k => document.getElementById('page-'+k)?.classList.contains('active'))||'dashboard']?.(); }
+
+// ═══════════════════════════════════════════════════════════════════════════════
+// BOT MANAGER
+// ═══════════════════════════════════════════════════════════════════════════════
+
+let _bmCurrentRun = null;
+let _bmCurrentTab = 'runs';
+
+function loadBotMgr() {
+  if (_bmCurrentTab === 'runs') loadRuns();
+  else loadSchedules();
+}
+
+function switchBotTab(tab) {
+  _bmCurrentTab = tab;
+  document.getElementById('bm-tab-runs').classList.toggle('active', tab === 'runs');
+  document.getElementById('bm-tab-schedules').classList.toggle('active', tab === 'schedules');
+  document.getElementById('bm-panel-runs').style.display      = tab === 'runs'      ? '' : 'none';
+  document.getElementById('bm-panel-schedules').style.display = tab === 'schedules' ? '' : 'none';
+  if (tab === 'runs') loadRuns();
+  else loadSchedules();
+}
+
+// ── RUNS ───────────────────────────────────────────────────────────────────────
+
+async function loadRuns() {
+  const status = document.getElementById('bm-run-filter')?.value || '';
+  const data = await api('/api/runs?limit=100' + (status ? '&status=' + status : ''));
+  if (!data) return;
+
+  // Stats row
+  const s = data.stats || {};
+  document.getElementById('bm-stats').innerHTML = [
+    ['Total Runs',  s.total   || 0, ''],
+    ['Running',     s.running || 0, 'var(--info)'],
+    ['Succeeded',   s.success || 0, 'var(--success)'],
+    ['Failed',      s.failed  || 0, 'var(--danger)'],
+  ].map(([l, v, c]) => `
+    <div class="stat-card">
+      <div class="stat-label">${l}</div>
+      <div class="stat-value" style="${c ? 'color:' + c : ''}">${v}</div>
+    </div>
+  `).join('');
+
+  const tbody = document.getElementById('bm-runs-body');
+  const runs = data.runs || [];
+  if (!runs.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-muted)">No runs yet — run a workflow from the Studio</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = runs.map(r => `
+    <tr class="bm-run-row ${_bmCurrentRun?.id === r.id ? 'bm-selected' : ''}" onclick="openBmDetail('${r.id}', this)">
+      <td style="font-family:monospace;font-size:11px;color:var(--text-muted)">${r.id}</td>
+      <td style="max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${escHtml(r.workflow_name || '—')}</td>
+      <td>${runStatusBadge(r.status)}</td>
+      <td>${triggerBadge(r.trigger_type)}</td>
+      <td style="font-size:11px;color:var(--text-muted)">${relTime(r.started_at)}</td>
+      <td style="font-size:11px">${r.duration_ms ? fmtMs(r.duration_ms) : '—'}</td>
+      <td style="font-size:12px">${r.pages_executed || 0} / ${r.pages_total || '?'}</td>
+      <td>
+        <button class="btn btn-ghost" style="padding:3px 8px;font-size:11px" onclick="event.stopPropagation();openBmDetail('${r.id}',null)">Details</button>
+        <button class="btn btn-ghost" style="padding:3px 8px;font-size:11px;color:var(--danger)" onclick="event.stopPropagation();bmDeleteRunById('${r.id}')">✕</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function openBmDetail(runId, rowEl) {
+  // Highlight selected row
+  document.querySelectorAll('.bm-run-row').forEach(r => r.classList.remove('bm-selected'));
+  if (rowEl) rowEl.classList.add('bm-selected');
+
+  const run = await api('/api/runs/' + runId);
+  if (!run) { toast('Failed to load run', 'error'); return; }
+  _bmCurrentRun = run;
+
+  const panel = document.getElementById('bm-detail-panel');
+  panel.classList.add('open');
+  panel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  document.getElementById('bm-detail-title').textContent = run.workflow_name || 'Run Details';
+  document.getElementById('bm-detail-id').textContent = run.id;
+
+  document.getElementById('bm-detail-meta').innerHTML = [
+    ['Status',    runStatusBadge(run.status)],
+    ['Trigger',   triggerBadge(run.trigger_type)],
+    ['Started',   relTime(run.started_at)],
+    ['Duration',  run.duration_ms ? fmtMs(run.duration_ms) : run.status === 'running' ? '▶ Running…' : '—'],
+    ['Pages',     `${run.pages_executed || 0} / ${run.pages_total || '?'}`],
+    ['Schedule',  run.schedule_id ? `<span style="font-family:monospace;font-size:11px">${run.schedule_id.slice(-8)}</span>` : '—'],
+    ['Started at',`<span style="font-size:12px">${run.started_at ? new Date(run.started_at).toLocaleString() : '—'}</span>`],
+    ['Ended at',  `<span style="font-size:12px">${run.ended_at   ? new Date(run.ended_at).toLocaleString()   : '—'}</span>`],
+  ].map(([l, v]) => `
+    <div class="bm-meta-item">
+      <div class="bm-meta-label">${l}</div>
+      <div class="bm-meta-value">${v}</div>
+    </div>
+  `).join('');
+
+  // Error
+  const errSec = document.getElementById('bm-error-section');
+  if (run.error) {
+    errSec.style.display = '';
+    document.getElementById('bm-error-text').textContent = run.error;
+  } else {
+    errSec.style.display = 'none';
+  }
+
+  // Screenshots
+  await loadRunScreenshots(runId, run);
+
+  // Video
+  const vidSec = document.getElementById('bm-video-section');
+  if (run.has_video && run.video_file) {
+    vidSec.style.display = '';
+    document.getElementById('bm-video-player').src = `/output/runs/${runId}/${run.video_file}`;
+  } else {
+    vidSec.style.display = 'none';
+  }
+
+  // Logs
+  await loadRunLogs(runId, true);
+}
+
+let _bmLogSeq = 0;
+
+async function loadRunLogs(runId, reset) {
+  if (reset) {
+    _bmLogSeq = 0;
+    document.getElementById('bm-log-viewer').innerHTML = '';
+  }
+  const data = await api(`/api/runs/${runId}/logs?after_seq=${_bmLogSeq}&limit=2000`);
+  const logs = data?.logs || [];
+  if (!logs.length) {
+    if (_bmLogSeq === 0) {
+      document.getElementById('bm-log-viewer').innerHTML =
+        '<div class="log-line"><span style="color:var(--text-muted)">No log entries yet</span></div>';
+    }
+    return;
+  }
+  appendBmLogLines(logs);
+}
+
+function bmLogLevel(entry) {
+  if (entry.level === 'error') return 'ERROR';
+  if (entry.level === 'warn') return 'WARN';
+  if (entry.level === 'page_done' || entry.level === 'workflow_done') {
+    return entry.success === false ? 'ERROR' : 'SUCCESS';
+  }
+  return 'INFO';
+}
+
+function appendBmLogLines(logs) {
+  const viewer = document.getElementById('bm-log-viewer');
+  if (!viewer) return;
+  const atBottom = viewer.scrollTop + viewer.clientHeight >= viewer.scrollHeight - 20;
+  const html = logs.map(e => {
+    _bmLogSeq = Math.max(_bmLogSeq, e.seq || 0);
+    const lvl = bmLogLevel(e);
+    const ts = e.ts ? new Date(e.ts).toLocaleTimeString() : '';
+    return `<div class="log-line"><span class="log-ts">${ts}</span><span class="log-level-${lvl}">${lvl}</span><span>${escHtml(e.message || '')}</span></div>`;
+  }).join('');
+  viewer.insertAdjacentHTML('beforeend', html);
+  if (atBottom) viewer.scrollTop = viewer.scrollHeight;
+}
+
+async function loadRunScreenshots(runId, run) {
+  const gallery = document.getElementById('bm-gallery');
+  const noSS = document.getElementById('bm-no-screenshots');
+  gallery.innerHTML = '<span style="color:var(--text-muted);font-size:12px">Loading…</span>';
+  noSS.style.display = 'none';
+
+  const data = await api('/api/runs/' + runId + '/screenshots');
+  const shots = data?.screenshots || [];
+
+  if (!shots.length) {
+    gallery.innerHTML = '';
+    noSS.style.display = '';
+    return;
+  }
+
+  gallery.innerHTML = shots.map(s => `
+    <img class="bm-thumb" src="${s.url}" alt="${s.name}"
+         title="${s.name} (${s.size_kb} KB)"
+         onclick="openLightbox('${s.url}','${escHtml(s.name)}')"
+         onerror="this.style.display='none'">
+  `).join('');
+}
+
+function closeBmDetail() {
+  document.getElementById('bm-detail-panel').classList.remove('open');
+  document.querySelectorAll('.bm-run-row').forEach(r => r.classList.remove('bm-selected'));
+  _bmCurrentRun = null;
+  _bmLogSeq = 0;
+}
+
+async function bmDeleteRun() {
+  if (!_bmCurrentRun) return;
+  if (!confirm(`Delete run ${_bmCurrentRun.id}? This removes screenshots and recordings.`)) return;
+  await bmDeleteRunById(_bmCurrentRun.id);
+}
+
+async function clearFailedRuns() {
+  if (!confirm('Delete all failed runs? This cannot be undone.')) return;
+  const r = await api('/api/runs?status=failed', 'DELETE');
+  if (r?.success) {
+    toast(`Deleted ${r.deleted} failed run${r.deleted !== 1 ? 's' : ''}`, r.deleted > 0 ? 'info' : 'success');
+    closeBmDetail();
+    loadRuns();
+  } else {
+    toast('Failed to delete runs', 'error');
+  }
+}
+
+async function clearAllRuns() {
+  if (!confirm('Delete ALL runs (including successful ones)? This cannot be undone.')) return;
+  const r = await api('/api/runs', 'DELETE');
+  if (r?.success) {
+    toast(`Deleted ${r.deleted} run${r.deleted !== 1 ? 's' : ''}`, r.deleted > 0 ? 'info' : 'success');
+    closeBmDetail();
+    loadRuns();
+  } else {
+    toast('Failed to delete runs', 'error');
+  }
+}
+
+async function bmDeleteRunById(runId) {
+  const r = await api('/api/runs/' + runId, 'DELETE');
+  if (r?.success) {
+    toast('Run deleted', 'info');
+    closeBmDetail();
+    loadRuns();
+  } else {
+    toast('Delete failed', 'error');
+  }
+}
+
+async function bmOpenWorkflow() {
+  if (!_bmCurrentRun) return;
+  const wf = await api('/api/runs/' + _bmCurrentRun.id + '/workflow');
+  if (!wf) { toast('Workflow file not found', 'error'); return; }
+  showModal('Workflow JSON — ' + (_bmCurrentRun.workflow_name || ''), `
+    <pre style="font-size:11px;overflow:auto;max-height:60vh;white-space:pre-wrap;color:var(--text-muted)">${escHtml(JSON.stringify(wf, null, 2))}</pre>
+    <div style="margin-top:12px;display:flex;gap:8px">
+      <button class="btn btn-primary" style="font-size:12px" onclick="bmSendWorkflowToStudio(${JSON.stringify(JSON.stringify(wf))})">Open in Studio</button>
+    </div>
+  `);
+}
+
+function bmSendWorkflowToStudio(wfJson) {
+  try {
+    const wf = JSON.parse(wfJson);
+    localStorage.setItem('agentui_load_workflow', JSON.stringify(wf));
+    closeModal();
+    showPage('studio', document.querySelector('[onclick*=studio]'));
+    setTimeout(() => {
+      const iframe = document.getElementById('studio-frame');
+      if (iframe?.contentWindow) iframe.contentWindow.postMessage({ type: 'load_workflow', workflow: wf }, '*');
+    }, 600);
+  } catch { toast('Failed to send to Studio', 'error'); }
+}
+
+// ── LIGHTBOX ───────────────────────────────────────────────────────────────────
+
+function openLightbox(url, name) {
+  document.getElementById('bm-lightbox-img').src = url;
+  document.getElementById('bm-lightbox-name').textContent = name;
+  document.getElementById('bm-lightbox').classList.add('open');
+}
+
+function closeLightbox(e) {
+  if (!e || e.target === document.getElementById('bm-lightbox') || e.type === 'click') {
+    document.getElementById('bm-lightbox').classList.remove('open');
+  }
+}
+
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeLightbox(); });
+
+// ── SCHEDULES ─────────────────────────────────────────────────────────────────
+
+async function loadSchedules() {
+  const data = await api('/api/schedules');
+  const tbody = document.getElementById('bm-schedules-body');
+  const schedules = data?.schedules || [];
+
+  if (!schedules.length) {
+    tbody.innerHTML = '<tr><td colspan="8" style="text-align:center;padding:30px;color:var(--text-muted)">No schedules yet — click "+ New Schedule"</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = schedules.map(s => `
+    <tr>
+      <td style="font-weight:500">${escHtml(s.name)}</td>
+      <td style="font-size:12px;color:var(--text-muted)">${escHtml(s.workflow_name || '—')}</td>
+      <td style="font-family:monospace;font-size:11px;color:var(--accent)">
+        ${s.trigger_type === 'interval' ? `Every ${s.interval_minutes}m` : s.cron_expr || '—'}
+      </td>
+      <td>${s.enabled ? '<span class="badge badge-completed">● Active</span>' : '<span class="badge badge-cancelled">⏸ Paused</span>'}</td>
+      <td style="font-size:11px;color:var(--text-muted)">${s.last_run_at ? relTime(s.last_run_at) : '—'} ${s.last_run_status ? runStatusBadge(s.last_run_status) : ''}</td>
+      <td style="font-size:11px;color:var(--text-muted)">${s.next_run_at ? new Date(s.next_run_at).toLocaleString() : s.enabled ? '—' : 'Paused'}</td>
+      <td style="font-size:12px">${s.run_count || 0}</td>
+      <td>
+        <button class="btn btn-ghost" style="padding:3px 8px;font-size:11px;color:var(--success)" title="Run Now" onclick="schTrigger('${s.id}')">▶</button>
+        ${s.enabled
+          ? `<button class="btn btn-ghost" style="padding:3px 8px;font-size:11px" title="Pause" onclick="schPause('${s.id}')">⏸</button>`
+          : `<button class="btn btn-ghost" style="padding:3px 8px;font-size:11px;color:var(--success)" title="Resume" onclick="schResume('${s.id}')">▶▶</button>`}
+        <button class="btn btn-ghost" style="padding:3px 8px;font-size:11px;color:var(--danger)" title="Delete" onclick="schDelete('${s.id}')">✕</button>
+      </td>
+    </tr>
+  `).join('');
+}
+
+async function schTrigger(id) {
+  const r = await api('/api/schedules/' + id + '/trigger', 'POST');
+  if (r?.success) { toast('Triggered — task_id: ' + r.task_id.slice(0, 8), 'success'); loadSchedules(); }
+  else toast('Trigger failed', 'error');
+}
+
+async function schPause(id) {
+  const r = await api('/api/schedules/' + id + '/pause', 'POST');
+  if (r?.success) { toast('Schedule paused', 'info'); loadSchedules(); }
+  else toast('Pause failed', 'error');
+}
+
+async function schResume(id) {
+  const r = await api('/api/schedules/' + id + '/resume', 'POST');
+  if (r?.success) { toast('Schedule resumed', 'success'); loadSchedules(); }
+  else toast('Resume failed', 'error');
+}
+
+async function schDelete(id) {
+  if (!confirm('Delete this schedule?')) return;
+  const r = await api('/api/schedules/' + id, 'DELETE');
+  if (r?.success) { toast('Schedule deleted', 'info'); loadSchedules(); }
+  else toast('Delete failed', 'error');
+}
+
+// ── CREATE SCHEDULE MODAL ─────────────────────────────────────────────────────
+
+function openCreateSchedule() {
+  document.getElementById('sch-modal-overlay').classList.add('open');
+  schRefreshWorkflows();
+}
+
+function closeCreateSchedule() {
+  document.getElementById('sch-modal-overlay').classList.remove('open');
+}
+
+function onSchTriggerChange() {
+  const t = document.getElementById('sch-trigger-type').value;
+  document.getElementById('sch-cron-group').style.display     = t === 'cron'     ? '' : 'none';
+  document.getElementById('sch-interval-group').style.display = t === 'interval' ? '' : 'none';
+}
+
+function setCron(expr) {
+  document.getElementById('sch-cron').value = expr;
+}
+
+async function schRefreshWorkflows() {
+  const sel = document.getElementById('sch-wf-select');
+  if (!sel) return;
+  const prev = sel.value;
+
+  // ── 1. Scan localStorage for manually saved workflows ───────────────────────
+  const localWfs = [];
+  for (let i = 0; i < localStorage.length; i++) {
+    const key = localStorage.key(i);
+    if (!key || !key.startsWith('agentui_workflow_')) continue;
+    try {
+      const wf = JSON.parse(localStorage.getItem(key));
+      let steps = 0;
+      const cs = (s) => { steps++; (s.children||[]).forEach(cs); (s.yes_steps||[]).forEach(cs); (s.no_steps||[]).forEach(cs); };
+      Object.values(wf.pages || {}).forEach(p => (p.steps || []).forEach(cs));
+      localWfs.push({ key, name: wf.name || key, pages: Object.keys(wf.pages||{}).length, steps, source: 'local' });
+    } catch {}
+  }
+  localWfs.sort((a, b) => a.name.localeCompare(b.name));
+
+  const hasCurrent = !!localStorage.getItem('agentui_current_workflow');
+
+  // ── 2. Fetch successful runs from the backend (have stored workflow.json) ───
+  let runWfs = [];
+  try {
+    const base = API();
+    const r = await fetch(`${base}/api/runs?status=success&limit=20`);
+    if (r.ok) {
+      const data = await r.json();
+      // Deduplicate by workflow name (keep most recent per name)
+      const seen = new Set();
+      for (const run of (data.runs || [])) {
+        if (seen.has(run.workflow_name)) continue;
+        seen.add(run.workflow_name);
+        runWfs.push({
+          key: `run:${run.id}`,
+          name: run.workflow_name || 'Unnamed',
+          pages: run.pages_executed || run.pages_total || 0,
+          steps: 0,
+          runId: run.id,
+          source: 'run',
+        });
+      }
+    }
+  } catch {}
+
+  // ── 3. Build dropdown ────────────────────────────────────────────────────────
+  sel.innerHTML = '';
+  const noOptions = localWfs.length === 0 && runWfs.length === 0 && !hasCurrent;
+  const ph = document.createElement('option');
+  ph.value = '';
+  ph.textContent = noOptions ? '— No workflows found —' : '— Select a workflow —';
+  sel.appendChild(ph);
+
+  // Active Studio workflow first
+  if (hasCurrent) {
+    try {
+      const cwf = JSON.parse(localStorage.getItem('agentui_current_workflow'));
+      let cs_count = 0;
+      const cs = (s) => { cs_count++; (s.children||[]).forEach(cs); (s.yes_steps||[]).forEach(cs); (s.no_steps||[]).forEach(cs); };
+      Object.values(cwf.pages || {}).forEach(p => (p.steps || []).forEach(cs));
+      const opt = document.createElement('option');
+      opt.value = '__current__';
+      opt.textContent = `📌 ${cwf.name || 'Current Workflow'}  (${Object.keys(cwf.pages||{}).length} pages · ${cs_count} steps) — active in Studio`;
+      sel.appendChild(opt);
+    } catch {}
+  }
+
+  // Local saved workflows
+  if (localWfs.length > 0) {
+    const grp = document.createElement('optgroup');
+    grp.label = '💾 Saved in Studio';
+    localWfs.forEach(({ key, name, pages, steps }) => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = `${name}  (${pages} pages · ${steps} steps)`;
+      grp.appendChild(opt);
+    });
+    sel.appendChild(grp);
+  }
+
+  // Workflows from successful runs
+  if (runWfs.length > 0) {
+    const grp = document.createElement('optgroup');
+    grp.label = '✓ From successful runs';
+    runWfs.forEach(({ key, name, pages }) => {
+      const opt = document.createElement('option');
+      opt.value = key;
+      opt.textContent = `${name}  (${pages} pages)`;
+      grp.appendChild(opt);
+    });
+    sel.appendChild(grp);
+  }
+
+  // Restore previous selection or auto-select best option
+  if (prev && sel.querySelector(`option[value="${CSS.escape(prev)}"]`)) {
+    sel.value = prev;
+  } else if (hasCurrent) {
+    sel.value = '__current__';
+    schSelectWorkflow('__current__');
+  } else if (runWfs.length > 0) {
+    sel.value = runWfs[0].key;
+    schSelectWorkflow(runWfs[0].key);
+  }
+}
+
+async function schSelectWorkflow(key) {
+  const info = document.getElementById('sch-wf-info');
+  const textarea = document.getElementById('sch-workflow-json');
+  if (!key) {
+    if (info) info.innerHTML = '';
+    if (textarea) textarea.value = '';
+    return;
+  }
+
+  let wf = null;
+
+  if (key === '__current__') {
+    // ── Active Studio workflow from localStorage ────────────────────────────
+    try { wf = JSON.parse(localStorage.getItem('agentui_current_workflow')); } catch {}
+  } else if (key.startsWith('run:')) {
+    // ── Workflow from a stored run — fetch from backend ─────────────────────
+    const runId = key.slice(4);
+    if (info) info.innerHTML = `<span style="color:var(--text-muted)">Loading…</span>`;
+    try {
+      const r = await fetch(`${API()}/api/runs/${runId}/workflow`);
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      wf = await r.json();
+    } catch (e) {
+      if (info) info.innerHTML = `<span style="color:var(--danger)">✗ Could not load: ${e.message}</span>`;
+      return;
+    }
+  } else {
+    // ── Manually saved workflow from localStorage ───────────────────────────
+    try { wf = JSON.parse(localStorage.getItem(key)); } catch {}
+  }
+
+  if (!wf) {
+    if (info) info.innerHTML = `<span style="color:var(--danger)">✗ Workflow not found</span>`;
+    return;
+  }
+
+  const pages = Object.keys(wf.pages || {}).length;
+  const vars  = (wf.variables || []).length;
+  let steps = 0;
+  const cs = (s) => { steps++; (s.children||[]).forEach(cs); (s.yes_steps||[]).forEach(cs); (s.no_steps||[]).forEach(cs); };
+  Object.values(wf.pages || {}).forEach(p => (p.steps || []).forEach(cs));
+
+  if (info) info.innerHTML =
+    `<span style="color:var(--success)">✓</span> `
+    + `<strong style="color:var(--text)">${wf.name || 'Workflow'}</strong>`
+    + ` — ${pages} pages · ${steps} steps · ${vars} variables`;
+  if (textarea) textarea.value = JSON.stringify(wf, null, 2);
+}
+
+function schLoadFromStudio() {
+  const cur = localStorage.getItem('agentui_current_workflow');
+  if (cur) {
+    schRefreshWorkflows();
+    const sel = document.getElementById('sch-wf-select');
+    if (sel) { sel.value = '__current__'; schSelectWorkflow('__current__'); }
+    toast('Loaded current Studio workflow', 'success');
+  } else {
+    toast('Generate or open a workflow in Studio first, then press Ctrl+S', 'info');
+  }
+}
+
+async function submitCreateSchedule() {
+  const name = document.getElementById('sch-name').value.trim();
+  if (!name) { toast('Enter a schedule name', 'error'); return; }
+
+  // Get workflow: dropdown selection populates the textarea; if still empty await the async load
+  let wfRaw = document.getElementById('sch-workflow-json').value.trim();
+  if (!wfRaw) {
+    const sel = document.getElementById('sch-wf-select');
+    if (sel && sel.value) {
+      await schSelectWorkflow(sel.value);
+      wfRaw = document.getElementById('sch-workflow-json').value.trim();
+    }
+  }
+  if (!wfRaw) { toast('Select a workflow from the dropdown', 'error'); return; }
+
+  let workflow, variables = {};
+  try { workflow = JSON.parse(wfRaw); } catch { toast('Invalid workflow JSON', 'error'); return; }
+
+  const varsRaw = document.getElementById('sch-variables').value.trim();
+  if (varsRaw) {
+    try { variables = JSON.parse(varsRaw); } catch { toast('Invalid variables JSON', 'error'); return; }
+  }
+
+  const triggerType = document.getElementById('sch-trigger-type').value;
+  const cronExpr    = document.getElementById('sch-cron').value.trim();
+  const intervalMin = parseInt(document.getElementById('sch-interval').value) || 60;
+  const enabled     = document.getElementById('sch-enabled').value === 'true';
+
+  const body = { name, workflow, variables, trigger_type: triggerType, cron_expr: cronExpr, interval_minutes: intervalMin, enabled };
+  const r = await api('/api/schedules', 'POST', body);
+  if (r?.success) {
+    toast('Schedule created', 'success');
+    closeCreateSchedule();
+    switchBotTab('schedules');
+    loadSchedules();
+  } else {
+    toast('Failed: ' + (r?.detail || 'Unknown error'), 'error');
+  }
+}
+
+// ── Helpers ───────────────────────────────────────────────────────────────────
+
+function runStatusBadge(s) {
+  const map = { running:'badge-running', success:'badge-completed', failed:'badge-failed', cancelled:'badge-cancelled' };
+  const icons = { running:'▶', success:'✓', failed:'✗', cancelled:'⏹' };
+  return `<span class="badge ${map[s]||''}">${icons[s]||''} ${s||'—'}</span>`;
+}
+
+function triggerBadge(t) {
+  if (t === 'scheduled') return '<span class="badge badge-scheduled">🕐 Scheduled</span>';
+  return '<span class="badge badge-manual">▶ Manual</span>';
+}
+
+function fmtMs(ms) {
+  if (ms < 1000) return ms + 'ms';
+  if (ms < 60000) return (ms / 1000).toFixed(1) + 's';
+  const m = Math.floor(ms / 60000);
+  const s = Math.round((ms % 60000) / 1000);
+  return `${m}m ${s}s`;
+}
+
+// ── Init ───────────────────────────────────────────────────────────────────────
+
+document.addEventListener('DOMContentLoaded', () => {
+  const saved = localStorage.getItem('agentui-api');
+  if (saved) document.getElementById('cfg-api-url').value = saved;
+  loadDashboard();
+  connectWS();
+  // Auto-refresh every 30s
+  setInterval(() => {
+    const active = Object.keys(pageFns).find(k => document.getElementById('page-'+k)?.classList.contains('active'));
+    if (active && active !== 'submit') pageFns[active]?.();
+  }, 30000);
+  // Poll monitor stats every 5s when on monitor page
+  setInterval(() => {
+    if (document.getElementById('page-monitor')?.classList.contains('active')) loadMonitor();
+  }, 5000);
+  // Auto-refresh bot runs every 10s when on botmgr page
+  setInterval(() => {
+    if (document.getElementById('page-botmgr')?.classList.contains('active')) loadBotMgr();
+  }, 10000);
+});
+</script>
+</body>
+</html>

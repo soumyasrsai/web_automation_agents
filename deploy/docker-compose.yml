@@ -1,0 +1,121 @@
+version: "3.9"
+
+services:
+  agentui:
+    build: ..
+    image: agentui:latest
+    container_name: agentui-api
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
+      - REDIS_URL=redis://redis:6379/0
+      - DATABASE_URL=postgresql://agentui:${DB_PASSWORD}@postgres:5432/agentui
+      - OMNIPARSER_URL=http://omniparser:7861
+      - LOG_LEVEL=INFO
+      - WORKER_COUNT=4
+      - BROWSER_HEADLESS=true
+    volumes:
+      - agentui-logs:/app/logs
+      - agentui-screenshots:/app/screenshots
+      - agentui-kg:/app/kg_data
+      - agentui-downloads:/app/downloads
+    depends_on:
+      redis:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+    networks:
+      - agentui-net
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  redis:
+    image: redis:7-alpine
+    container_name: agentui-redis
+    restart: unless-stopped
+    command: redis-server --maxmemory 512mb --maxmemory-policy allkeys-lru
+    volumes:
+      - redis-data:/data
+    networks:
+      - agentui-net
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  postgres:
+    image: postgres:15-alpine
+    container_name: agentui-postgres
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=agentui
+      - POSTGRES_USER=agentui
+      - POSTGRES_PASSWORD=${DB_PASSWORD:-agentui_secret}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    networks:
+      - agentui-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agentui"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  omniparser:
+    image: agentui-omniparser:latest
+    container_name: agentui-omniparser
+    restart: unless-stopped
+    ports:
+      - "7861:7861"
+    networks:
+      - agentui-net
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+
+  prometheus:
+    image: prom/prometheus:latest
+    container_name: agentui-prometheus
+    restart: unless-stopped
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml:ro
+    networks:
+      - agentui-net
+
+  grafana:
+    image: grafana/grafana:latest
+    container_name: agentui-grafana
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_PASSWORD=${GRAFANA_PASSWORD:-admin}
+    volumes:
+      - grafana-data:/var/lib/grafana
+    networks:
+      - agentui-net
+
+volumes:
+  agentui-logs:
+  agentui-screenshots:
+  agentui-kg:
+  agentui-downloads:
+  redis-data:
+  postgres-data:
+  grafana-data:
+
+networks:
+  agentui-net:
+    driver: bridge
