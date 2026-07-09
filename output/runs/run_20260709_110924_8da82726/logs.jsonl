@@ -1,0 +1,4 @@
+{"seq": 1, "ts": "2026-07-09T05:39:24.844965+00:00", "level": "run_started", "message": "▶ Workflow: Saucedemo E2E Test — 10 pages"}
+{"seq": 2, "ts": "2026-07-09T05:39:24.856691+00:00", "level": "page_start", "message": "▶ Page: Main", "page_id": "main", "depth": 0}
+{"seq": 3, "ts": "2026-07-09T05:39:24.858976+00:00", "level": "page_start", "message": "  ▶ Page: Login", "page_id": "login", "depth": 1}
+{"seq": 4, "ts": "2026-07-09T05:39:24.860301+00:00", "level": "page_executing", "message": "    ⚙ Navigate to the Swag Labs login page at https://www.saucedemo.com/ and enter username and password", "page_id": "login"}

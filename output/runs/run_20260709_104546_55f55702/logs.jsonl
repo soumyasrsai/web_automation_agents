@@ -1,0 +1,7 @@
+{"seq": 1, "ts": "2026-07-09T05:15:46.171083+00:00", "level": "run_started", "message": "▶ Workflow: Swag Labs E2E Test — 9 pages"}
+{"seq": 2, "ts": "2026-07-09T05:15:46.172095+00:00", "level": "page_start", "message": "▶ Page: Main", "page_id": "main", "depth": 0}
+{"seq": 3, "ts": "2026-07-09T05:15:46.173092+00:00", "level": "page_start", "message": "  ▶ Page: Login", "page_id": "login", "depth": 1}
+{"seq": 4, "ts": "2026-07-09T05:15:46.174473+00:00", "level": "page_executing", "message": "    ⚙ Navigate to the Swag Labs login page at https://www.saucedemo.com/ and enter username and password", "page_id": "login"}
+{"seq": 5, "ts": "2026-07-09T05:16:29.787977+00:00", "level": "page_done", "message": "  ✓ Login", "page_id": "login", "success": true}
+{"seq": 6, "ts": "2026-07-09T05:16:29.789972+00:00", "level": "page_start", "message": "  ▶ Page: Products", "page_id": "products", "depth": 1}
+{"seq": 7, "ts": "2026-07-09T05:16:29.790976+00:00", "level": "page_executing", "message": "    ⚙ Navigate to the Products page and scroll up or down", "page_id": "products"}

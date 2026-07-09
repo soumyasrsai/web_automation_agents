@@ -1,0 +1,99 @@
+{"seq": 1, "ts": "2026-07-07T12:32:23.704939+00:00", "level": "run_started", "message": "▶ Workflow: Saucedemo Complete Workflow — 5 pages"}
+{"seq": 2, "ts": "2026-07-07T12:32:23.718266+00:00", "level": "page_start", "message": "▶ Page: Main", "page_id": "main", "depth": 0}
+{"seq": 3, "ts": "2026-07-07T12:32:23.720259+00:00", "level": "page_start", "message": "  ▶ Page: Login", "page_id": "login", "depth": 1}
+{"seq": 4, "ts": "2026-07-07T12:32:23.720259+00:00", "level": "page_executing", "message": "    ⚙ Login to the Swag Labs application", "page_id": "login"}
+{"seq": 5, "ts": "2026-07-07T12:32:26.551781+00:00", "level": "step", "message": "      ▶ START navigate target='https://www.saucedemo.com/' value=''"}
+{"seq": 6, "ts": "2026-07-07T12:32:27.869720+00:00", "level": "step", "message": "      → navigate 'https://www.saucedemo.com/' (dom, 1317ms)"}
+{"seq": 7, "ts": "2026-07-07T12:32:28.825498+00:00", "level": "step", "message": "      ▶ START wait target='#login-button' value=''"}
+{"seq": 8, "ts": "2026-07-07T12:32:28.984572+00:00", "level": "step", "message": "      → wait '#login-button' (dom, 158ms)"}
+{"seq": 9, "ts": "2026-07-07T12:32:29.190097+00:00", "level": "step", "message": "      ▶ START screenshot target='Login Page Screenshot' value=''"}
+{"seq": 10, "ts": "2026-07-07T12:32:29.389654+00:00", "level": "step", "message": "      → screenshot 'Login Page Screenshot' (dom, 199ms)"}
+{"seq": 11, "ts": "2026-07-07T12:32:29.593318+00:00", "level": "step", "message": "      ▶ START type target='#user-name' value='standard_user'"}
+{"seq": 12, "ts": "2026-07-07T12:32:30.423437+00:00", "level": "step", "message": "      → type '#user-name' (dom, 829ms)"}
+{"seq": 13, "ts": "2026-07-07T12:32:30.659833+00:00", "level": "step", "message": "      ▶ START type target='#password' value='secret_sauce'"}
+{"seq": 14, "ts": "2026-07-07T12:32:31.360933+00:00", "level": "step", "message": "      → type '#password' (dom, 702ms)"}
+{"seq": 15, "ts": "2026-07-07T12:32:31.573125+00:00", "level": "step", "message": "      ▶ START click target='#login-button' value=''"}
+{"seq": 16, "ts": "2026-07-07T12:32:31.811778+00:00", "level": "step", "message": "      → click '#login-button' (dom, 240ms)"}
+{"seq": 17, "ts": "2026-07-07T12:32:32.197685+00:00", "level": "step", "message": "      ▶ START wait target='.inventory_list' value=''"}
+{"seq": 18, "ts": "2026-07-07T12:32:32.355264+00:00", "level": "step", "message": "      → wait '.inventory_list' (dom, 158ms)"}
+{"seq": 19, "ts": "2026-07-07T12:32:32.635522+00:00", "level": "step", "message": "      ▶ START screenshot target='Dashboard Screenshot' value=''"}
+{"seq": 20, "ts": "2026-07-07T12:32:32.910747+00:00", "level": "step", "message": "      → screenshot 'Dashboard Screenshot' (dom, 275ms)"}
+{"seq": 21, "ts": "2026-07-07T12:32:33.283093+00:00", "level": "page_done", "message": "  ✓ Login", "page_id": "login", "success": true}
+{"seq": 22, "ts": "2026-07-07T12:32:33.284088+00:00", "level": "page_start", "message": "  ▶ Page: Products", "page_id": "products", "depth": 1}
+{"seq": 23, "ts": "2026-07-07T12:32:33.285090+00:00", "level": "page_executing", "message": "    ⚙ Navigate to the Products page", "page_id": "products"}
+{"seq": 24, "ts": "2026-07-07T12:32:33.553734+00:00", "level": "step", "message": "      ▶ START scroll target='page' value='down'"}
+{"seq": 25, "ts": "2026-07-07T12:32:33.691197+00:00", "level": "step", "message": "      → scroll 'page' (dom, 137ms)"}
+{"seq": 26, "ts": "2026-07-07T12:32:34.015396+00:00", "level": "step", "message": "      ▶ START branch target='text=Sauce Labs Onesie' value='{\"condition\": \"element_exists\", \"yes_steps\": [{\"action\": \"click\", \"target\": \"text=Sauce Labs Onesie\", \"value\": \"\", \"app\": \"browser\", \"data_key\": \"\", \"optional\": false}], \"no_steps\": []}'"}
+{"seq": 27, "ts": "2026-07-07T12:32:34.272302+00:00", "level": "step", "message": "      → branch 'text=Sauce Labs Onesie' (branch_eval, 257ms)"}
+{"seq": 28, "ts": "2026-07-07T12:32:34.567209+00:00", "level": "step", "message": "      ▶ START wait target='[data-test^='add-to-cart']' value=''"}
+{"seq": 29, "ts": "2026-07-07T12:32:34.695767+00:00", "level": "step", "message": "      → wait '[data-test^='add-to-cart']' (dom, 129ms)"}
+{"seq": 30, "ts": "2026-07-07T12:32:34.910547+00:00", "level": "step", "message": "      ▶ START screenshot target='Sauce Labs Onesie Page Screenshot' value=''"}
+{"seq": 31, "ts": "2026-07-07T12:32:35.141136+00:00", "level": "step", "message": "      → screenshot 'Sauce Labs Onesie Page Screenshot' (dom, 230ms)"}
+{"seq": 32, "ts": "2026-07-07T12:32:35.374815+00:00", "level": "step", "message": "      ▶ START click target='[data-test^='add-to-cart']' value=''"}
+{"seq": 33, "ts": "2026-07-07T12:32:35.560969+00:00", "level": "step", "message": "      → click '[data-test^='add-to-cart']' (dom, 185ms)"}
+{"seq": 34, "ts": "2026-07-07T12:32:35.826845+00:00", "level": "step", "message": "      ▶ START click target='#back-to-products' value=''"}
+{"seq": 35, "ts": "2026-07-07T12:32:36.027231+00:00", "level": "step", "message": "      → click '#back-to-products' (dom, 199ms)"}
+{"seq": 36, "ts": "2026-07-07T12:32:36.290348+00:00", "level": "step", "message": "      ▶ START scroll target='page' value='down'"}
+{"seq": 37, "ts": "2026-07-07T12:32:36.428560+00:00", "level": "step", "message": "      → scroll 'page' (dom, 138ms)"}
+{"seq": 38, "ts": "2026-07-07T12:32:36.742171+00:00", "level": "step", "message": "      ▶ START scroll target='page' value='up'"}
+{"seq": 39, "ts": "2026-07-07T12:32:36.887500+00:00", "level": "step", "message": "      → scroll 'page' (dom, 146ms)"}
+{"seq": 40, "ts": "2026-07-07T12:32:37.151576+00:00", "level": "step", "message": "      ▶ START branch target='text=Sauce Labs Backpack' value='{\"condition\": \"element_exists\", \"yes_steps\": [{\"action\": \"click\", \"target\": \"text=Sauce Labs Backpack\", \"value\": \"\", \"app\": \"browser\", \"data_key\": \"\", \"optional\": false}], \"no_steps\": []}'"}
+{"seq": 41, "ts": "2026-07-07T12:32:37.368253+00:00", "level": "step", "message": "      → branch 'text=Sauce Labs Backpack' (branch_eval, 215ms)"}
+{"seq": 42, "ts": "2026-07-07T12:32:37.590061+00:00", "level": "step", "message": "      ▶ START wait target='[data-test^='add-to-cart']' value=''"}
+{"seq": 43, "ts": "2026-07-07T12:32:37.734195+00:00", "level": "step", "message": "      → wait '[data-test^='add-to-cart']' (dom, 143ms)"}
+{"seq": 44, "ts": "2026-07-07T12:32:37.952560+00:00", "level": "step", "message": "      ▶ START screenshot target='Sauce Labs Backpack Page Screenshot' value=''"}
+{"seq": 45, "ts": "2026-07-07T12:32:38.147082+00:00", "level": "step", "message": "      → screenshot 'Sauce Labs Backpack Page Screenshot' (dom, 192ms)"}
+{"seq": 46, "ts": "2026-07-07T12:32:38.357962+00:00", "level": "step", "message": "      ▶ START click target='[data-test^='add-to-cart']' value=''"}
+{"seq": 47, "ts": "2026-07-07T12:32:38.541769+00:00", "level": "step", "message": "      → click '[data-test^='add-to-cart']' (dom, 183ms)"}
+{"seq": 48, "ts": "2026-07-07T12:32:38.753702+00:00", "level": "step", "message": "      ▶ START click target='#back-to-products' value=''"}
+{"seq": 49, "ts": "2026-07-07T12:32:38.924359+00:00", "level": "step", "message": "      → click '#back-to-products' (dom, 171ms)"}
+{"seq": 50, "ts": "2026-07-07T12:32:39.178753+00:00", "level": "step", "message": "      ▶ START click target='.shopping_cart_link' value=''"}
+{"seq": 51, "ts": "2026-07-07T12:32:39.403422+00:00", "level": "step", "message": "      → click '.shopping_cart_link' (dom, 224ms)"}
+{"seq": 52, "ts": "2026-07-07T12:32:39.676300+00:00", "level": "page_done", "message": "  ✓ Products", "page_id": "products", "success": true}
+{"seq": 53, "ts": "2026-07-07T12:32:39.678296+00:00", "level": "page_start", "message": "  ▶ Page: Checkout", "page_id": "checkout", "depth": 1}
+{"seq": 54, "ts": "2026-07-07T12:32:39.679301+00:00", "level": "page_executing", "message": "    ⚙ Checkout with selected products", "page_id": "checkout"}
+{"seq": 55, "ts": "2026-07-07T12:32:39.876115+00:00", "level": "step", "message": "      ▶ START wait target='[data-test='checkout']' value=''"}
+{"seq": 56, "ts": "2026-07-07T12:32:40.001062+00:00", "level": "step", "message": "      → wait '[data-test='checkout']' (dom, 124ms)"}
+{"seq": 57, "ts": "2026-07-07T12:32:40.185594+00:00", "level": "step", "message": "      ▶ START screenshot target='Cart Page Screenshot' value=''"}
+{"seq": 58, "ts": "2026-07-07T12:32:40.374026+00:00", "level": "step", "message": "      → screenshot 'Cart Page Screenshot' (dom, 187ms)"}
+{"seq": 59, "ts": "2026-07-07T12:32:40.588596+00:00", "level": "step", "message": "      ▶ START click target='[data-test='checkout']' value=''"}
+{"seq": 60, "ts": "2026-07-07T12:32:40.798482+00:00", "level": "step", "message": "      → click '[data-test='checkout']' (dom, 210ms)"}
+{"seq": 61, "ts": "2026-07-07T12:32:41.004267+00:00", "level": "step", "message": "      ▶ START wait target='[data-test='firstName']' value=''"}
+{"seq": 62, "ts": "2026-07-07T12:32:41.137991+00:00", "level": "step", "message": "      → wait '[data-test='firstName']' (dom, 134ms)"}
+{"seq": 63, "ts": "2026-07-07T12:32:41.352141+00:00", "level": "step", "message": "      ▶ START screenshot target='Checkout Page Screenshot' value=''"}
+{"seq": 64, "ts": "2026-07-07T12:32:41.539510+00:00", "level": "step", "message": "      → screenshot 'Checkout Page Screenshot' (dom, 187ms)"}
+{"seq": 65, "ts": "2026-07-07T12:32:41.756340+00:00", "level": "step", "message": "      ▶ START type target='[data-test='firstName']' value='Soumya'"}
+{"seq": 66, "ts": "2026-07-07T12:32:42.215496+00:00", "level": "step", "message": "      → type '[data-test='firstName']' (dom, 459ms)"}
+{"seq": 67, "ts": "2026-07-07T12:32:42.422612+00:00", "level": "step", "message": "      ▶ START type target='[data-test='lastName']' value='Sahoo'"}
+{"seq": 68, "ts": "2026-07-07T12:32:42.854504+00:00", "level": "step", "message": "      → type '[data-test='lastName']' (dom, 431ms)"}
+{"seq": 69, "ts": "2026-07-07T12:32:43.039714+00:00", "level": "step", "message": "      ▶ START type target='[data-test='postalCode']' value='751002'"}
+{"seq": 70, "ts": "2026-07-07T12:32:43.531828+00:00", "level": "step", "message": "      → type '[data-test='postalCode']' (dom, 492ms)"}
+{"seq": 71, "ts": "2026-07-07T12:32:43.723969+00:00", "level": "step", "message": "      ▶ START click target='[data-test='continue']' value=''"}
+{"seq": 72, "ts": "2026-07-07T12:32:43.940080+00:00", "level": "step", "message": "      → click '[data-test='continue']' (dom, 215ms)"}
+{"seq": 73, "ts": "2026-07-07T12:32:44.132427+00:00", "level": "step", "message": "      ▶ START wait target='[data-test='finish']' value=''"}
+{"seq": 74, "ts": "2026-07-07T12:32:44.256926+00:00", "level": "step", "message": "      → wait '[data-test='finish']' (dom, 125ms)"}
+{"seq": 75, "ts": "2026-07-07T12:32:44.478812+00:00", "level": "step", "message": "      ▶ START screenshot target='Overview Page Screenshot' value=''"}
+{"seq": 76, "ts": "2026-07-07T12:32:44.693104+00:00", "level": "step", "message": "      → screenshot 'Overview Page Screenshot' (dom, 213ms)"}
+{"seq": 77, "ts": "2026-07-07T12:32:44.911044+00:00", "level": "step", "message": "      ▶ START click target='[data-test='finish']' value=''"}
+{"seq": 78, "ts": "2026-07-07T12:32:45.074908+00:00", "level": "step", "message": "      → click '[data-test='finish']' (dom, 165ms)"}
+{"seq": 79, "ts": "2026-07-07T12:32:45.278221+00:00", "level": "step", "message": "      ▶ START wait target='[data-test='back-to-products']' value=''"}
+{"seq": 80, "ts": "2026-07-07T12:32:45.397859+00:00", "level": "step", "message": "      → wait '[data-test='back-to-products']' (dom, 119ms)"}
+{"seq": 81, "ts": "2026-07-07T12:32:45.605900+00:00", "level": "step", "message": "      ▶ START screenshot target='Complete Page Screenshot' value=''"}
+{"seq": 82, "ts": "2026-07-07T12:32:45.803250+00:00", "level": "step", "message": "      → screenshot 'Complete Page Screenshot' (dom, 197ms)"}
+{"seq": 83, "ts": "2026-07-07T12:32:46.011162+00:00", "level": "step", "message": "      ▶ START click target='[data-test='back-to-products']' value=''"}
+{"seq": 84, "ts": "2026-07-07T12:32:46.167456+00:00", "level": "step", "message": "      → click '[data-test='back-to-products']' (dom, 157ms)"}
+{"seq": 85, "ts": "2026-07-07T12:32:46.532507+00:00", "level": "page_done", "message": "  ✓ Checkout", "page_id": "checkout", "success": true}
+{"seq": 86, "ts": "2026-07-07T12:32:46.533655+00:00", "level": "page_start", "message": "  ▶ Page: Logout", "page_id": "logout", "depth": 1}
+{"seq": 87, "ts": "2026-07-07T12:32:46.533655+00:00", "level": "page_executing", "message": "    ⚙ Logout from the Swag Labs application", "page_id": "logout"}
+{"seq": 88, "ts": "2026-07-07T12:32:46.863013+00:00", "level": "step", "message": "      ▶ START click target='#react-burger-menu-btn' value=''"}
+{"seq": 89, "ts": "2026-07-07T12:32:47.054276+00:00", "level": "step", "message": "      → click '#react-burger-menu-btn' (dom, 191ms)"}
+{"seq": 90, "ts": "2026-07-07T12:32:47.405245+00:00", "level": "step", "message": "      ▶ START click target='#logout_sidebar_link' value=''"}
+{"seq": 91, "ts": "2026-07-07T12:32:47.665511+00:00", "level": "step", "message": "      → click '#logout_sidebar_link' (dom, 259ms)"}
+{"seq": 92, "ts": "2026-07-07T12:32:47.889516+00:00", "level": "step", "message": "      ▶ START wait target='#login-button' value=''"}
+{"seq": 93, "ts": "2026-07-07T12:32:48.019212+00:00", "level": "step", "message": "      → wait '#login-button' (dom, 128ms)"}
+{"seq": 94, "ts": "2026-07-07T12:32:48.244480+00:00", "level": "step", "message": "      ▶ START screenshot target='Login Page Screenshot' value=''"}
+{"seq": 95, "ts": "2026-07-07T12:32:48.434521+00:00", "level": "step", "message": "      → screenshot 'Login Page Screenshot' (dom, 191ms)"}
+{"seq": 96, "ts": "2026-07-07T12:32:48.635428+00:00", "level": "step", "message": "      ▶ START branch target='#login-button' value='{\"condition\": \"element_exists\", \"yes_steps\": [], \"no_steps\": []}'"}
+{"seq": 97, "ts": "2026-07-07T12:32:48.752277+00:00", "level": "step", "message": "      → branch '#login-button' (branch_eval, 116ms)"}
+{"seq": 98, "ts": "2026-07-07T12:32:49.015916+00:00", "level": "page_done", "message": "  ✓ Logout", "page_id": "logout", "success": true}
+{"seq": 99, "ts": "2026-07-07T12:32:49.985967+00:00", "level": "workflow_done", "message": "✓ Workflow completed successfully", "success": true}

@@ -1,0 +1,708 @@
+{
+  "name": "Verizon Major Minor Material Tracking Bot — DEMO",
+  "description": "Tracks CCR/NFID material orders across Verizon Shopping Cart + KGP + GoFoton + ePlus portals.",
+  "variables": [
+    {
+      "name": "ccr_nfid_id",
+      "value": "2604APCG",
+      "description": "The CCR or NFID ID extracted from the trigger email"
+    },
+    {
+      "name": "base_url",
+      "value": "http://localhost:8765",
+      "description": "Demo portal server base URL"
+    },
+    {
+      "name": "verizon_username",
+      "value": "demo_user",
+      "description": "Verizon SSO username"
+    },
+    {
+      "name": "verizon_password",
+      "value": "demo_pass",
+      "description": "Verizon SSO password"
+    },
+    {
+      "name": "kgp_username",
+      "value": "kgp_user",
+      "description": "KGP portal username"
+    },
+    {
+      "name": "kgp_password",
+      "value": "kgp_pass",
+      "description": "KGP portal password"
+    },
+    {
+      "name": "gofoton_email",
+      "value": "demo@company.com",
+      "description": "GoFoton portal email"
+    },
+    {
+      "name": "gofoton_password",
+      "value": "gofoton_pass",
+      "description": "GoFoton portal password"
+    },
+    {
+      "name": "eplus_username",
+      "value": "eplus_user",
+      "description": "ePlus portal username"
+    },
+    {
+      "name": "eplus_password",
+      "value": "eplus_pass",
+      "description": "ePlus portal password"
+    },
+    {
+      "name": "output_excel_path",
+      "value": "C:\\Users\\HP\\Desktop\\material_tracking_report.xlsx",
+      "description": "Where to save the final Excel report"
+    },
+    {
+      "name": "cart_number",
+      "value": "",
+      "description": "Extracted shopping cart number"
+    },
+    {
+      "name": "kgp_po_number",
+      "value": "",
+      "description": "PO number for KGP line item"
+    },
+    {
+      "name": "gofoton_po_number",
+      "value": "",
+      "description": "PO number for GoFoton line item"
+    },
+    {
+      "name": "eplus_po_number",
+      "value": "",
+      "description": "PO number for ePlus line item"
+    },
+    {
+      "name": "kgp_material",
+      "value": "",
+      "description": "Material ID for KGP item"
+    },
+    {
+      "name": "gofoton_material",
+      "value": "",
+      "description": "Material ID for GoFoton item"
+    },
+    {
+      "name": "eplus_material",
+      "value": "",
+      "description": "Material ID for ePlus item"
+    },
+    {
+      "name": "kgp_tracking_data",
+      "value": "[]",
+      "description": "Extracted tracking rows from KGP"
+    },
+    {
+      "name": "gofoton_tracking_data",
+      "value": "[]",
+      "description": "Extracted tracking rows from GoFoton"
+    },
+    {
+      "name": "eplus_tracking_data",
+      "value": "[]",
+      "description": "Extracted tracking rows from ePlus"
+    },
+    {
+      "name": "report_status",
+      "value": "",
+      "description": "Final report completion status"
+    }
+  ],
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Main Orchestrator",
+      "isMain": true,
+      "steps": [
+        {
+          "type": "invoke_workflow",
+          "name": "Step 1 — Verizon SSO Login",
+          "config": {
+            "target_page": "verizon_login"
+          }
+        },
+        {
+          "type": "invoke_workflow",
+          "name": "Step 2 — Search Shopping Cart & Navigate to Cart",
+          "config": {
+            "target_page": "cart_search",
+            "in_args": "ccr_nfid_id,verizon_username,verizon_password",
+            "out_args": "cart_number"
+          }
+        },
+        {
+          "type": "invoke_workflow",
+          "name": "Step 3 — Extract PO Numbers from Display Cart",
+          "config": {
+            "target_page": "extract_po_details",
+            "out_args": "kgp_po_number,gofoton_po_number,eplus_po_number,kgp_material,gofoton_material,eplus_material"
+          }
+        },
+        {
+          "type": "invoke_workflow",
+          "name": "Step 4A — KGP Logistics Tracking Extraction",
+          "config": {
+            "target_page": "kgp_flow",
+            "in_args": "kgp_po_number,kgp_username,kgp_password",
+            "out_args": "kgp_tracking_data"
+          }
+        },
+        {
+          "type": "invoke_workflow",
+          "name": "Step 4B — GoFoton Tracking Extraction",
+          "config": {
+            "target_page": "gofoton_flow",
+            "in_args": "gofoton_po_number,gofoton_email,gofoton_password",
+            "out_args": "gofoton_tracking_data"
+          }
+        },
+        {
+          "type": "invoke_workflow",
+          "name": "Step 4C — ePlus Tracking Extraction",
+          "config": {
+            "target_page": "eplus_flow",
+            "in_args": "eplus_po_number,eplus_username,eplus_password",
+            "out_args": "eplus_tracking_data"
+          }
+        },
+        {
+          "type": "invoke_workflow",
+          "name": "Step 5 — Compile Report & Save Excel",
+          "config": {
+            "target_page": "compile_report",
+            "in_args": "kgp_po_number,gofoton_po_number,eplus_po_number,kgp_tracking_data,gofoton_tracking_data,eplus_tracking_data,ccr_nfid_id,output_excel_path",
+            "out_args": "report_status"
+          }
+        }
+      ]
+    },
+    "verizon_login": {
+      "id": "verizon_login",
+      "name": "Verizon SSO Login",
+      "app_type": "browser",
+      "steps": [
+        {
+          "type": "navigate",
+          "name": "Open Verizon SSO",
+          "config": {
+            "url": "{base_url}/verizon/login"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter Enterprise Username",
+          "config": {
+            "selector": "#username",
+            "value": "{verizon_username}"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter Password",
+          "config": {
+            "selector": "#password",
+            "value": "{verizon_password}"
+          }
+        },
+        {
+          "type": "click",
+          "name": "Click Sign In",
+          "config": {
+            "selector": "#login-btn"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for MRS Dashboard",
+          "config": {
+            "selector": "#dashboard-container",
+            "state": "visible",
+            "timeout": "8000"
+          }
+        }
+      ]
+    },
+    "cart_search": {
+      "id": "cart_search",
+      "name": "Shopping Cart Monitor — Search & Open Cart",
+      "app_type": "browser",
+      "steps": [
+        {
+          "type": "click",
+          "name": "Click Shopping Cart Monitor tile",
+          "config": {
+            "selector": ".tile-shopping-cart-monitor"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for search page",
+          "config": {
+            "selector": "#cart-search-field",
+            "state": "visible",
+            "timeout": "5000"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter search query with wildcard",
+          "config": {
+            "selector": "#cart-search-field",
+            "value": "%{ccr_nfid_id}%"
+          }
+        },
+        {
+          "type": "click",
+          "name": "Click Search button",
+          "config": {
+            "selector": "#search-btn"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for results table",
+          "config": {
+            "selector": "#results-table",
+            "state": "visible",
+            "timeout": "8000"
+          }
+        },
+        {
+          "type": "get_text",
+          "name": "Extract cart number from results",
+          "config": {
+            "selector": "#results-table tbody tr:first-child .cart-number-link",
+            "variable": "cart_number"
+          }
+        },
+        {
+          "type": "click",
+          "name": "Click cart number hyperlink",
+          "config": {
+            "selector": "#results-table tbody tr:first-child .cart-number-link"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for Display Shopping Cart",
+          "config": {
+            "selector": "#display-cart-page",
+            "state": "visible",
+            "timeout": "8000"
+          }
+        }
+      ],
+      "output_vars": [
+        "cart_number"
+      ]
+    },
+    "extract_po_details": {
+      "id": "extract_po_details",
+      "name": "Extract PO Numbers & Line Item Details",
+      "app_type": "browser",
+      "steps": [
+        {
+          "type": "wait_element",
+          "name": "Wait for line items table",
+          "config": {
+            "selector": "#line-items-table",
+            "state": "visible",
+            "timeout": "5000"
+          }
+        },
+        {
+          "type": "get_text",
+          "name": "Extract KGP PO Number",
+          "config": {
+            "selector": "#line-items-table tr[data-supplier='KGP'] .po-number",
+            "variable": "kgp_po_number"
+          }
+        },
+        {
+          "type": "get_text",
+          "name": "Extract GoFoton PO Number",
+          "config": {
+            "selector": "#line-items-table tr[data-supplier='GoFoton'] .po-number",
+            "variable": "gofoton_po_number"
+          }
+        },
+        {
+          "type": "get_text",
+          "name": "Extract ePlus PO Number",
+          "config": {
+            "selector": "#line-items-table tr[data-supplier='ePlus'] .po-number",
+            "variable": "eplus_po_number"
+          }
+        },
+        {
+          "type": "get_text",
+          "name": "Extract KGP Material ID",
+          "config": {
+            "selector": "#line-items-table tr[data-supplier='KGP'] .material-id",
+            "variable": "kgp_material"
+          }
+        },
+        {
+          "type": "get_text",
+          "name": "Extract GoFoton Material ID",
+          "config": {
+            "selector": "#line-items-table tr[data-supplier='GoFoton'] .material-id",
+            "variable": "gofoton_material"
+          }
+        },
+        {
+          "type": "get_text",
+          "name": "Extract ePlus Material ID",
+          "config": {
+            "selector": "#line-items-table tr[data-supplier='ePlus'] .material-id",
+            "variable": "eplus_material"
+          }
+        }
+      ],
+      "output_vars": [
+        "kgp_po_number",
+        "gofoton_po_number",
+        "eplus_po_number",
+        "kgp_material",
+        "gofoton_material",
+        "eplus_material"
+      ]
+    },
+    "kgp_flow": {
+      "id": "kgp_flow",
+      "name": "KGP Logistics — Login & Extract Tracking",
+      "app_type": "browser",
+      "steps": [
+        {
+          "type": "navigate",
+          "name": "Open KGP Portal",
+          "config": {
+            "url": "{base_url}/kgp/login"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter KGP Username",
+          "config": {
+            "selector": "#username",
+            "value": "{kgp_username}"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter KGP Password",
+          "config": {
+            "selector": "#password",
+            "value": "{kgp_password}"
+          }
+        },
+        {
+          "type": "click",
+          "name": "Click Sign In",
+          "config": {
+            "selector": "#signin-btn"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for Order Search page",
+          "config": {
+            "selector": "#po-number",
+            "state": "visible",
+            "timeout": "6000"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter PO Number",
+          "config": {
+            "selector": "#po-number",
+            "value": "{kgp_po_number}"
+          }
+        },
+        {
+          "type": "click",
+          "name": "Click Submit",
+          "config": {
+            "selector": "#submit-btn"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for tracking table",
+          "config": {
+            "selector": "#tracking-table",
+            "state": "visible",
+            "timeout": "8000"
+          }
+        },
+        {
+          "type": "get_table",
+          "name": "Extract KGP tracking data table",
+          "config": {
+            "selector": "#tracking-table",
+            "variable": "kgp_tracking_data"
+          }
+        }
+      ],
+      "output_vars": [
+        "kgp_tracking_data"
+      ]
+    },
+    "gofoton_flow": {
+      "id": "gofoton_flow",
+      "name": "GoFoton — Login & Extract Order Status",
+      "app_type": "browser",
+      "steps": [
+        {
+          "type": "navigate",
+          "name": "Open GoFoton Portal",
+          "config": {
+            "url": "{base_url}/gofoton/login"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter GoFoton Email",
+          "config": {
+            "selector": "#email",
+            "value": "{gofoton_email}"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter GoFoton Password",
+          "config": {
+            "selector": "#password",
+            "value": "{gofoton_password}"
+          }
+        },
+        {
+          "type": "click",
+          "name": "Click Log In",
+          "config": {
+            "selector": "#login-btn"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for Orders page",
+          "config": {
+            "selector": "#po-filter-field",
+            "state": "visible",
+            "timeout": "6000"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter PO Number filter",
+          "config": {
+            "selector": "#po-filter-field",
+            "value": "{gofoton_po_number}"
+          }
+        },
+        {
+          "type": "click",
+          "name": "Click Filter button",
+          "config": {
+            "selector": "#filter-btn"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for filtered results",
+          "config": {
+            "selector": "#gofoton-orders-table",
+            "state": "visible",
+            "timeout": "8000"
+          }
+        },
+        {
+          "type": "get_table",
+          "name": "Extract GoFoton order data",
+          "config": {
+            "selector": "#gofoton-orders-table",
+            "variable": "gofoton_tracking_data"
+          }
+        }
+      ],
+      "output_vars": [
+        "gofoton_tracking_data"
+      ]
+    },
+    "eplus_flow": {
+      "id": "eplus_flow",
+      "name": "ePlus OneSource — Login & Extract Tracking",
+      "app_type": "browser",
+      "steps": [
+        {
+          "type": "navigate",
+          "name": "Open ePlus Portal",
+          "config": {
+            "url": "{base_url}/eplus/login"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter ePlus Username",
+          "config": {
+            "selector": "#username",
+            "value": "{eplus_username}"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter ePlus Password",
+          "config": {
+            "selector": "#password",
+            "value": "{eplus_password}"
+          }
+        },
+        {
+          "type": "click",
+          "name": "Click Login",
+          "config": {
+            "selector": "#login-btn"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for Order Status search page",
+          "config": {
+            "selector": "#po-input",
+            "state": "visible",
+            "timeout": "6000"
+          }
+        },
+        {
+          "type": "fill",
+          "name": "Enter PO Number",
+          "config": {
+            "selector": "#po-input",
+            "value": "{eplus_po_number}"
+          }
+        },
+        {
+          "type": "click",
+          "name": "Click Search",
+          "config": {
+            "selector": "#search-btn"
+          }
+        },
+        {
+          "type": "wait_element",
+          "name": "Wait for Order Details page",
+          "config": {
+            "selector": "#line-details-table",
+            "state": "visible",
+            "timeout": "8000"
+          }
+        },
+        {
+          "type": "get_table",
+          "name": "Extract ePlus line item tracking data",
+          "config": {
+            "selector": "#line-details-table",
+            "variable": "eplus_tracking_data"
+          }
+        }
+      ],
+      "output_vars": [
+        "eplus_tracking_data"
+      ]
+    },
+    "compile_report": {
+      "id": "compile_report",
+      "name": "Compile Excel Report",
+      "app_type": "excel",
+      "app_config": {
+        "excel_file": "{output_excel_path}"
+      },
+      "input_vars": [
+        "kgp_tracking_data",
+        "gofoton_tracking_data",
+        "eplus_tracking_data",
+        "kgp_po_number",
+        "gofoton_po_number",
+        "eplus_po_number",
+        "ccr_nfid_id",
+        "output_excel_path"
+      ],
+      "steps": [
+        {
+          "type": "excel_clear_sheet",
+          "name": "Clear KGP sheet",
+          "config": {
+            "sheet": "KGP Tracking"
+          }
+        },
+        {
+          "type": "excel_write_table",
+          "name": "Write KGP tracking rows",
+          "config": {
+            "sheet": "KGP Tracking",
+            "value": "$ref:kgp_tracking_data"
+          }
+        },
+        {
+          "type": "excel_clear_sheet",
+          "name": "Clear GoFoton sheet",
+          "config": {
+            "sheet": "GoFoton Tracking"
+          }
+        },
+        {
+          "type": "excel_write_table",
+          "name": "Write GoFoton tracking rows",
+          "config": {
+            "sheet": "GoFoton Tracking",
+            "value": "$ref:gofoton_tracking_data"
+          }
+        },
+        {
+          "type": "excel_clear_sheet",
+          "name": "Clear ePlus sheet",
+          "config": {
+            "sheet": "ePlus Tracking"
+          }
+        },
+        {
+          "type": "excel_write_table",
+          "name": "Write ePlus tracking rows",
+          "config": {
+            "sheet": "ePlus Tracking",
+            "value": "$ref:eplus_tracking_data"
+          }
+        },
+        {
+          "type": "excel_save",
+          "name": "Save workbook",
+          "config": {}
+        },
+        {
+          "type": "log_message",
+          "name": "Log completion",
+          "config": {
+            "message": "Report saved to {output_excel_path} — CCR/NFID: {ccr_nfid_id} — KGP PO: {kgp_po_number} | GoFoton PO: {gofoton_po_number} | ePlus PO: {eplus_po_number}"
+          }
+        },
+        {
+          "type": "set_variable",
+          "name": "Set report status",
+          "config": {
+            "name": "report_status",
+            "value": "COMPLETE — Excel saved to {output_excel_path}"
+          }
+        }
+      ],
+      "output_vars": [
+        "report_status"
+      ]
+    }
+  }
+}

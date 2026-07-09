@@ -1,0 +1,32 @@
+{
+  "id": "run_20260708_203742_1e7ffc5d",
+  "workflow_name": "Verizon Major Minor Material Tracking Bot — DEMO",
+  "status": "failed",
+  "trigger_type": "manual",
+  "schedule_id": null,
+  "started_at": "2026-07-08T15:07:42.492262+00:00",
+  "ended_at": "2026-07-08T15:37:09.370836+00:00",
+  "duration_ms": 1766878,
+  "pages_executed": 0,
+  "pages_total": 8,
+  "error": "Run interrupted: server restarted before this run completed",
+  "screenshots": [
+    "screenshots/001_verizon_login_start.png",
+    "screenshots/002_000_navigate_before.png",
+    "screenshots/003_000_navigate_after.png",
+    "screenshots/004_001_fill_before.png",
+    "screenshots/005_001_fill_after.png",
+    "screenshots/006_002_fill_before.png",
+    "screenshots/007_002_fill_after.png",
+    "screenshots/008_003_click_before.png",
+    "screenshots/009_003_click_after.png",
+    "screenshots/010_004_wait_before.png",
+    "screenshots/011_004_wait_failed.png",
+    "screenshots/012_004_wait_before.png",
+    "screenshots/013_004_wait_failed.png",
+    "screenshots/014_004_wait_before.png"
+  ],
+  "has_video": true,
+  "video_file": "page@628114603374ca6b982f1a3484ab3ca2.webm",
+  "variables_at_end": {}
+}

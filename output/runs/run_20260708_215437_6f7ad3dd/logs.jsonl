@@ -1,0 +1,15 @@
+{"seq": 1, "ts": "2026-07-08T16:24:37.820374+00:00", "level": "run_started", "message": "▶ Workflow: Swag Labs E2E Test — 13 pages"}
+{"seq": 2, "ts": "2026-07-08T16:24:37.822982+00:00", "level": "page_start", "message": "▶ Page: Main", "page_id": "main", "depth": 0}
+{"seq": 3, "ts": "2026-07-08T16:24:37.823492+00:00", "level": "page_start", "message": "  ▶ Page: Login", "page_id": "login", "depth": 1}
+{"seq": 4, "ts": "2026-07-08T16:24:37.825840+00:00", "level": "page_start", "message": "  ▶ Page: Products", "page_id": "products", "depth": 1}
+{"seq": 5, "ts": "2026-07-08T16:24:37.825840+00:00", "level": "page_start", "message": "  ▶ Page: Onesie", "page_id": "onesie", "depth": 1}
+{"seq": 6, "ts": "2026-07-08T16:24:37.827844+00:00", "level": "page_start", "message": "  ▶ Page: Onesie Product", "page_id": "onesie_product", "depth": 1}
+{"seq": 7, "ts": "2026-07-08T16:24:37.827844+00:00", "level": "page_start", "message": "  ▶ Page: Backpack", "page_id": "backpack", "depth": 1}
+{"seq": 8, "ts": "2026-07-08T16:24:37.828842+00:00", "level": "page_start", "message": "  ▶ Page: Backpack Product", "page_id": "backpack_product", "depth": 1}
+{"seq": 9, "ts": "2026-07-08T16:24:37.829849+00:00", "level": "page_start", "message": "  ▶ Page: Cart", "page_id": "cart", "depth": 1}
+{"seq": 10, "ts": "2026-07-08T16:24:37.830843+00:00", "level": "page_start", "message": "  ▶ Page: Checkout", "page_id": "checkout", "depth": 1}
+{"seq": 11, "ts": "2026-07-08T16:24:37.830843+00:00", "level": "page_start", "message": "  ▶ Page: Checkout Info", "page_id": "checkout_info", "depth": 1}
+{"seq": 12, "ts": "2026-07-08T16:24:37.831842+00:00", "level": "page_start", "message": "  ▶ Page: Checkout Overview", "page_id": "checkout_overview", "depth": 1}
+{"seq": 13, "ts": "2026-07-08T16:24:37.832843+00:00", "level": "page_start", "message": "  ▶ Page: Checkout Complete", "page_id": "checkout_complete", "depth": 1}
+{"seq": 14, "ts": "2026-07-08T16:24:37.832843+00:00", "level": "page_start", "message": "  ▶ Page: Logout", "page_id": "logout", "depth": 1}
+{"seq": 15, "ts": "2026-07-08T16:24:37.835841+00:00", "level": "workflow_done", "message": "✓ Workflow completed successfully", "success": true}

@@ -17,12 +17,15 @@ venv/
 *.egg
 .eggs/
 
-# ── Runtime data (logs, DB, run outputs) ─────────────────────────────────────
+# ── Runtime data (logs, DB) ──────────────────────────────────────────────────
 debug.log
 *.log
 agentui.db
 *.db
-output/
+
+# ── Run outputs: keep run history, exclude temp vision screenshots ────────────
+# output/runs/ is tracked so the UI bot manager can show history
+output/runs/**/vision_*.png
 
 # ── Playwright ───────────────────────────────────────────────────────────────
 playwright-report/

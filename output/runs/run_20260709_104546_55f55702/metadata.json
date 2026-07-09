@@ -1,0 +1,21 @@
+{
+  "id": "run_20260709_104546_55f55702",
+  "workflow_name": "Swag Labs E2E Test",
+  "status": "failed",
+  "trigger_type": "manual",
+  "schedule_id": null,
+  "started_at": "2026-07-09T05:15:46.168043+00:00",
+  "ended_at": "2026-07-09T05:26:49.596343+00:00",
+  "duration_ms": 663428,
+  "pages_executed": 1,
+  "pages_total": 9,
+  "error": "Run interrupted: server restarted before this run completed",
+  "screenshots": [
+    "screenshots/001_login_start.png",
+    "screenshots/002_login_done.png",
+    "screenshots/003_products_start.png"
+  ],
+  "has_video": true,
+  "video_file": "page@1d8043b6f4071f618ec9404e1a010fc8.webm",
+  "variables_at_end": {}
+}

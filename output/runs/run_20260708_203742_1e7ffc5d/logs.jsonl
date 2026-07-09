@@ -1,0 +1,17 @@
+{"seq": 1, "ts": "2026-07-08T15:07:42.498046+00:00", "level": "run_started", "message": "▶ Workflow: Verizon Major Minor Material Tracking Bot — DEMO — 8 pages"}
+{"seq": 2, "ts": "2026-07-08T15:07:42.499455+00:00", "level": "page_start", "message": "▶ Page: Main Orchestrator", "page_id": "main", "depth": 0}
+{"seq": 3, "ts": "2026-07-08T15:07:42.500832+00:00", "level": "page_start", "message": "  ▶ Page: Verizon SSO Login", "page_id": "verizon_login", "depth": 1}
+{"seq": 4, "ts": "2026-07-08T15:07:42.501895+00:00", "level": "page_executing", "message": "    ⚙ On the Verizon SSO Login page: 1. Navigate to http://localhost:8765/verizon/login and wait for page to load (networkidle) 2. Enter Enterpris…", "page_id": "verizon_login"}
+{"seq": 5, "ts": "2026-07-08T15:07:49.587794+00:00", "level": "step", "message": "      ▶ START navigate target='http://localhost:8765/verizon/login' value=''"}
+{"seq": 6, "ts": "2026-07-08T15:07:49.746409+00:00", "level": "step", "message": "      → navigate 'http://localhost:8765/verizon/login' (dom, 157ms)"}
+{"seq": 7, "ts": "2026-07-08T15:07:49.963428+00:00", "level": "step", "message": "      ▶ START fill target='#username' value='demo_user'"}
+{"seq": 8, "ts": "2026-07-08T15:07:50.235942+00:00", "level": "step", "message": "      → fill '#username' (dom, 273ms)"}
+{"seq": 9, "ts": "2026-07-08T15:07:50.468982+00:00", "level": "step", "message": "      ▶ START fill target='#password' value='demo_pass'"}
+{"seq": 10, "ts": "2026-07-08T15:07:50.655089+00:00", "level": "step", "message": "      → fill '#password' (dom, 185ms)"}
+{"seq": 11, "ts": "2026-07-08T15:07:50.874127+00:00", "level": "step", "message": "      ▶ START click target='#login-btn' value=''"}
+{"seq": 12, "ts": "2026-07-08T15:07:51.667107+00:00", "level": "step", "message": "      → click '#login-btn' (dom, 794ms)"}
+{"seq": 13, "ts": "2026-07-08T15:07:52.122515+00:00", "level": "step", "message": "      ▶ START wait target='#dashboard-container' value='visible'"}
+{"seq": 14, "ts": "2026-07-08T15:08:54.286622+00:00", "level": "warn", "message": "      ✗ wait '#dashboard-container' failed: Action 'wait' on element '#dashboard-container' failed: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#dashboard-container\") to be visible\n    62 × locator resolved to hidden <div data-ready=\"true\" id=\"dashboard-container\"></div>\n"}
+{"seq": 15, "ts": "2026-07-08T15:08:56.397630+00:00", "level": "step", "message": "      ▶ START wait target='#dashboard-container' value='visible'"}
+{"seq": 16, "ts": "2026-07-08T15:09:58.093514+00:00", "level": "warn", "message": "      ✗ wait '#dashboard-container' failed: Action 'wait' on element '#dashboard-container' failed: Locator.wait_for: Timeout 30000ms exceeded.\nCall log:\n  - waiting for locator(\"#dashboard-container\") to be visible\n    62 × locator resolved to hidden <div data-ready=\"true\" id=\"dashboard-container\"></div>\n"}
+{"seq": 17, "ts": "2026-07-08T15:10:00.196828+00:00", "level": "step", "message": "      ▶ START wait target='#dashboard-container' value='visible'"}

@@ -1,0 +1,307 @@
+{
+  "name": "Swag Labs E2E Test",
+  "pages": {
+    "main": {
+      "id": "main",
+      "name": "Main",
+      "isMain": true,
+      "steps": [
+        {
+          "id": "m1",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "login",
+            "goal": "Login to Swag Labs with username: standard_user and password: secret_sauce",
+            "input_data_json": "{\"username\":\"standard_user\",\"password\":\"secret_sauce\"}",
+            "in_args": "username,password",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m2",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "products",
+            "goal": "Navigate to the Products page and scroll up or down",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m3",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "onesie",
+            "goal": "Find and click on the product Sauce Labs Onesie",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m4",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "onesie_product",
+            "goal": "Add Sauce Labs Onesie to cart and go back to products",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m5",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "backpack",
+            "goal": "Find and click on the product Sauce Labs Backpack",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m6",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "backpack_product",
+            "goal": "Add Sauce Labs Backpack to cart and go back to products",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m7",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "cart",
+            "goal": "Click on the cart icon and navigate to the Your Cart page",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m8",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "checkout",
+            "goal": "Click on the Checkout button and navigate to the Checkout: Your Information page",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m9",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "checkout_info",
+            "goal": "Enter First Name: Soumya, Last Name: Sahoo, and zip/postal code: 751002, then click Continue",
+            "input_data_json": "{\"first_name\":\"Soumya\",\"last_name\":\"Sahoo\",\"zip_postal_code\":\"751002\"}",
+            "in_args": "first_name,last_name,zip_postal_code",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m10",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "checkout_overview",
+            "goal": "Click on the Finish button and navigate to the Checkout: Complete! page",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m11",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "checkout_complete",
+            "goal": "Click on the Back Home button and navigate back to the Products page",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        },
+        {
+          "id": "m12",
+          "type": "invoke_workflow",
+          "config": {
+            "target_page": "logout",
+            "goal": "Click on the navigation menu, then click on the Logout button, and verify that the application navigates back to the Swag Labs login page",
+            "input_data_json": "",
+            "in_args": "",
+            "out_args": ""
+          }
+        }
+      ],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "login": {
+      "id": "login",
+      "name": "Login",
+      "app_type": "browser",
+      "goal": "Login to Swag Labs with username: {username} and password: {password} at https://www.saucedemo.com/",
+      "url_pattern": "https://www.saucedemo.com/",
+      "input_vars": [
+        "username",
+        "password"
+      ],
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "products": {
+      "id": "products",
+      "name": "Products",
+      "app_type": "browser",
+      "goal": "Navigate to the Products page and scroll up or down",
+      "url_pattern": "https://www.saucedemo.com/inventory.html",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "onesie": {
+      "id": "onesie",
+      "name": "Onesie",
+      "app_type": "browser",
+      "goal": "Find and click on the product Sauce Labs Onesie on the Products page",
+      "url_pattern": "https://www.saucedemo.com/inventory.html",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "onesie_product": {
+      "id": "onesie_product",
+      "name": "Onesie Product",
+      "app_type": "browser",
+      "goal": "Add Sauce Labs Onesie to cart and go back to products",
+      "url_pattern": "https://www.saucedemo.com/inventory-item.html\\?id=1",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "backpack": {
+      "id": "backpack",
+      "name": "Backpack",
+      "app_type": "browser",
+      "goal": "Find and click on the product Sauce Labs Backpack on the Products page",
+      "url_pattern": "https://www.saucedemo.com/inventory.html",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "backpack_product": {
+      "id": "backpack_product",
+      "name": "Backpack Product",
+      "app_type": "browser",
+      "goal": "Add Sauce Labs Backpack to cart and go back to products",
+      "url_pattern": "https://www.saucedemo.com/inventory-item.html\\?id=2",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "cart": {
+      "id": "cart",
+      "name": "Cart",
+      "app_type": "browser",
+      "goal": "Click on the cart icon and navigate to the Your Cart page",
+      "url_pattern": "https://www.saucedemo.com/cart.html",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "checkout": {
+      "id": "checkout",
+      "name": "Checkout",
+      "app_type": "browser",
+      "goal": "Click on the Checkout button and navigate to the Checkout: Your Information page",
+      "url_pattern": "https://www.saucedemo.com/checkout-step-one.html",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "checkout_info": {
+      "id": "checkout_info",
+      "name": "Checkout Info",
+      "app_type": "browser",
+      "goal": "Enter First Name: {first_name}, Last Name: {last_name}, and zip/postal code: {zip_postal_code}, then click Continue",
+      "url_pattern": "https://www.saucedemo.com/checkout-step-one.html",
+      "input_vars": [
+        "first_name",
+        "last_name",
+        "zip_postal_code"
+      ],
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "checkout_overview": {
+      "id": "checkout_overview",
+      "name": "Checkout Overview",
+      "app_type": "browser",
+      "goal": "Click on the Finish button and navigate to the Checkout: Complete! page",
+      "url_pattern": "https://www.saucedemo.com/checkout-step-two.html",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "checkout_complete": {
+      "id": "checkout_complete",
+      "name": "Checkout Complete",
+      "app_type": "browser",
+      "goal": "Click on the Back Home button and navigate back to the Products page",
+      "url_pattern": "https://www.saucedemo.com/checkout-complete.html",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    },
+    "logout": {
+      "id": "logout",
+      "name": "Logout",
+      "app_type": "browser",
+      "goal": "Click on the navigation menu, then click on the Logout button, and verify that the application navigates back to the Swag Labs login page",
+      "url_pattern": "https://www.saucedemo.com/",
+      "steps": [],
+      "execution_mode": "vision",
+      "vision_max_steps": 30
+    }
+  },
+  "variables": [
+    {
+      "name": "username",
+      "type": "String",
+      "value": "standard_user",
+      "scope": "Global"
+    },
+    {
+      "name": "password",
+      "type": "String",
+      "value": "secret_sauce",
+      "scope": "Global"
+    },
+    {
+      "name": "first_name",
+      "type": "String",
+      "value": "Soumya",
+      "scope": "Global"
+    },
+    {
+      "name": "last_name",
+      "type": "String",
+      "value": "Sahoo",
+      "scope": "Global"
+    },
+    {
+      "name": "zip_postal_code",
+      "type": "String",
+      "value": "751002",
+      "scope": "Global"
+    }
+  ]
+}

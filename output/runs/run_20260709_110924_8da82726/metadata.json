@@ -1,0 +1,19 @@
+{
+  "id": "run_20260709_110924_8da82726",
+  "workflow_name": "Saucedemo E2E Test",
+  "status": "running",
+  "trigger_type": "manual",
+  "schedule_id": null,
+  "started_at": "2026-07-09T05:39:24.841576+00:00",
+  "ended_at": null,
+  "duration_ms": null,
+  "pages_executed": 0,
+  "pages_total": 10,
+  "error": null,
+  "screenshots": [
+    "screenshots/001_login_start.png"
+  ],
+  "has_video": false,
+  "video_file": null,
+  "variables_at_end": {}
+}
